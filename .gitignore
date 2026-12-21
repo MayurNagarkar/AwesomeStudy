@@ -1,0 +1,23 @@
+.DS_Store
+
+# Dependencies and generated build output
+node_modules/
+.docusaurus/
+build/
+dist/
+target/
+coverage/
+.next/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local editor and compiler output
+.idea/
+.vscode/
+*.tsbuildinfo
+*.log

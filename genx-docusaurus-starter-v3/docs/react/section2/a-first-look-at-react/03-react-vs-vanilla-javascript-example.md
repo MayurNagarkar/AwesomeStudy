@@ -1,0 +1,68 @@
+---
+id: 03-react-vs-vanilla-javascript-example
+title: "React vs. Vanilla JavaScript Example"
+sidebar_label: "React vs. Vanilla JavaScript Example"
+sidebar_position: 3
+slug: /react/section2/a-first-look-at-react/03-react-vs-vanilla-javascript-example
+description: "React vs. Vanilla JavaScript Example"
+last_update:
+  date: 2026-12-19
+---
+
+# React vs. Vanilla JavaScript Example
+
+## [10] React vs. Vanilla JavaScript
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Vanilla JS Advice</title>
+</head>
+<body>
+  <h1 class="advice"></h1>
+  <button class="btn">Get advice</button>
+  <p>You have read <strong class="count"></strong> pieces of advice</p>
+
+  <script>
+    // Manually selecting DOM elements (which require a class or ID in markup)
+    const adviceEl = document.querySelector(".advice");
+    const btnEl = document.querySelector(".btn");
+    const countEl = document.querySelector(".count");
+
+    const getAdvice = async function () {
+      const res = await fetch("https://api.adviceslip.com/advice");
+      const data = await res.json();
+
+      // Updating values
+      advice = data.slip.advice;
+      count = count + 1;
+
+      // Manually updating DOM elements
+      countEl.textContent = count;
+      adviceEl.textContent = advice;
+    };
+
+    // Setting initial values
+    let count = 0;
+    let advice;
+    getAdvice();
+
+    // Attaching an event listener
+    btnEl.addEventListener("click", getAdvice);
+  </script>
+</body>
+</html>
+```
+
+---
+
+<details className="accr">
+<summary>Source Image</summary>
+
+![React vs. Vanilla JavaScript Example](/img/react/section2/a-first-look-at-react/03-react-vs-vanilla-javascript-example/section2_page-0003.jpg)
+
+</details>

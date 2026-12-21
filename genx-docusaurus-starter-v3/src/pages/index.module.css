@@ -1,0 +1,104 @@
+.pageWrapper {
+  background-color: #ffffff;
+  min-height: calc(100vh - var(--ifm-navbar-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+.cardGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 560px));
+  justify-content: center;
+  gap: 2rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  min-height: 360px;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(15, 107, 53, 0.22);
+  display: flex;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(15, 107, 53, 0.28);
+}
+
+.cardOverlay {
+  width: 100%;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 56, 26, 0.35) 0%,
+    rgba(6, 56, 26, 0.65) 100%
+  );
+  color: #ffffff;
+}
+
+.cardTag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.cardTitle {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+}
+
+.cardText {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 1.75rem;
+  max-width: 420px;
+}
+
+.cardButton {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #0f6b35;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cardButton:hover {
+  background-color: #eaf5ee;
+  color: #0a5228;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 996px) {
+  .cardGrid {
+    grid-template-columns: minmax(0, 560px);
+  }
+}
