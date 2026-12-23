@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Conditional Rendering With Ternaries in React
-
-## [48] Conditional Rendering With Ternaries
+## Conditional Rendering With Ternaries in React
 
 ```jsx
 function Menu() {

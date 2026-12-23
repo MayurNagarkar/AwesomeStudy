@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Asynchronous JavaScript: Async Function and Await Keyword
-
-## [31] Asynchronous JavaScript: Async function/Await keyword
+## Asynchronous JavaScript: Async Function and Await Keyword
 
 ```js
 // return value of async function is always Promise

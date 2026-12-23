@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# React vs. Vanilla JavaScript Example
-
-## [10] React vs. Vanilla JavaScript
+## React vs. Vanilla JavaScript Example
 
 ```html
 <!DOCTYPE html>

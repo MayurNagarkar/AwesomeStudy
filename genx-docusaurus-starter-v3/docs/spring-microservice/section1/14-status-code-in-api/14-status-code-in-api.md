@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-21
 ---
 
-# Status Code in API
+## Status Code in API
 
 :::note
 **Result of request i.e response with ack, this ack are status code**

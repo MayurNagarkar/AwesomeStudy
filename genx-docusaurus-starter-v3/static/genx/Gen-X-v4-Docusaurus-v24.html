@@ -6,7 +6,8 @@
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
- <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+ <script>window.__genxHtml2CanvasIsPro = false;</script>
+ <script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.11/dist/html2canvas-pro.min.js" crossorigin="anonymous" onload="window.__genxHtml2CanvasIsPro = true;" onerror="window.__genxHtml2CanvasIsPro = false;"></script>
  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
  <style>
@@ -623,6 +624,9 @@
  .el-move-btn:disabled { opacity: 0.32; cursor: not-allowed; }
  .el-move-btn.el-drag-btn { cursor: grab; font-size: 12px; width: 22px; }
  .el-move-btn.el-drag-btn:active { cursor: grabbing; }
+ .el-move-divider { width: 1px; height: 12px; background: rgba(255, 255, 255, 0.22); margin: 0 2px; flex-shrink: 0; }
+ .el-move-btn.el-delete-btn { color: #fca5a5; }
+ .el-move-btn.el-delete-btn:hover:not(:disabled) { background: #dc2626; color: #ffffff; }
  #previewStageInner.is-dragging-element #elementMoveBar,
  #previewStageInner.is-dragging-element .corner-resize-handle,
  #previewStageInner.is-dragging-element #quoteDragHandle,
@@ -742,6 +746,160 @@
  flex-shrink: 0;
  display: inline-block;
  }
+ /* ================= NON-ADJACENT TAB PICKER & MANAGER ================= */
+ .tab-picker-bar {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 7px;
+ padding: 8px 10px;
+ background: #eef2ff;
+ border: 1px solid #c7d2fe;
+ border-radius: 6px;
+ font-size: 0.78rem;
+ }
+ .tab-picker-bar.picking-active {
+ background: #dbeafe;
+ border-color: #2563eb;
+ box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+ }
+ .tab-picker-bar select, .tab-picker-bar input[type="text"] {
+ height: 28px;
+ font-size: 0.78rem;
+ padding: 2px 7px;
+ width: auto;
+ }
+ .tab-pick-toggle-btn {
+ height: 28px;
+ padding: 0 11px;
+ border-radius: 5px;
+ border: 1px solid #2563eb;
+ background: #ffffff;
+ color: #1d4ed8;
+ font-size: 0.78rem;
+ font-weight: 700;
+ cursor: pointer;
+ white-space: nowrap;
+ }
+ .tab-pick-toggle-btn:hover { background: #eff6ff; }
+ .tab-pick-toggle-btn.active {
+ background: #2563eb;
+ color: #ffffff;
+ }
+ .tab-pick-hint {
+ font-size: 0.74rem;
+ color: #1e40af;
+ font-weight: 600;
+ }
+ #richPreviewCard.tab-pick-mode #richInput .code-block-container {
+ cursor: pointer !important;
+ transition: transform 0.1s ease, box-shadow 0.12s ease;
+ }
+ #richPreviewCard.tab-pick-mode #richInput .code-block-container:hover {
+ box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.35) !important;
+ }
+ #richPreviewCard.tab-pick-mode #richInput .code-block-body,
+ #richPreviewCard.tab-pick-mode #richInput .code-block-tab {
+ pointer-events: none;
+ }
+ .doc-tab-manager {
+ display: flex;
+ flex-direction: column;
+ gap: 7px;
+ width: 100%;
+ }
+ .doc-tab-group-card {
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ padding: 7px 9px;
+ background: #ffffff;
+ border: 1px solid #cbd5e1;
+ border-left: 4px solid #2563eb;
+ border-radius: 6px;
+ }
+ .doc-tab-group-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ flex-wrap: wrap;
+ }
+ .doc-tab-group-title {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ font-weight: 700;
+ color: #1e293b;
+ font-size: 0.78rem;
+ }
+ .doc-tab-group-warn {
+ font-size: 0.7rem;
+ font-weight: 700;
+ padding: 1px 6px;
+ border-radius: 999px;
+ background: #fef3c7;
+ color: #b45309;
+ }
+ .doc-tab-group-actions {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ flex-wrap: wrap;
+ }
+ .doc-tab-mini-btn {
+ padding: 2px 7px;
+ border: 1px solid #cbd5e1;
+ background: #f8fafc;
+ color: #334155;
+ border-radius: 4px;
+ font-size: 0.7rem;
+ font-weight: 600;
+ cursor: pointer;
+ line-height: 1.35;
+ }
+ .doc-tab-mini-btn:hover { background: #e2e8f0; }
+ .doc-tab-mini-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+ .doc-tab-mini-btn.danger:hover { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+ .doc-tab-members-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 5px;
+ align-items: center;
+ }
+ .doc-tab-member-chip {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 2px 6px;
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 5px;
+ font-size: 0.72rem;
+ font-family: 'JetBrains Mono', monospace;
+ color: #1e293b;
+ }
+ .doc-tab-member-chip.is-anchor {
+ background: #eff6ff;
+ border-color: #93c5fd;
+ }
+ .doc-tab-member-name {
+ cursor: pointer;
+ font-weight: 600;
+ }
+ .doc-tab-member-name:hover { text-decoration: underline; }
+ .doc-tab-icon-btn {
+ border: none;
+ background: transparent;
+ cursor: pointer;
+ padding: 0 2px;
+ font-size: 0.72rem;
+ line-height: 1;
+ color: #64748b;
+ }
+ .doc-tab-icon-btn:hover { color: #0f172a; }
+ .doc-tab-icon-btn.active { color: #d97706; font-weight: 700; }
+ .doc-tab-icon-btn.anchor-active { color: #2563eb; font-weight: 700; }
 
  #richInput .code-block-body {
  display: block !important; padding: 8px 10px 10px 10px; margin: 0;
@@ -1349,6 +1507,20 @@
  </div>
  <div class="group-body">
  <div class="doc-path-box" id="tabDocMdSummary">Ready to generate Docusaurus .md with frontmatter, externalized assets, and &lt;Tabs&gt; checks.</div>
+ <div class="tab-picker-bar" id="tabPickerBar">
+ <span style="font-weight:700; color:#1e3a8a;">Tab Picker:</span>
+ <select id="tabPickerGroupSelect" title="Target Tab Group for canvas picking">
+ <option value="group-1">Tab Group 1</option>
+ <option value="group-2">Tab Group 2</option>
+ <option value="group-3">Tab Group 3</option>
+ <option value="group-4">Tab Group 4</option>
+ <option value="group-5">Tab Group 5</option>
+ <option value="group-6">Tab Group 6</option>
+ </select>
+ <button type="button" class="tab-pick-toggle-btn" id="tabPickToggleBtn" onclick="toggleTabPickMode()">🎯 Pick Code on Canvas: OFF</button>
+ <button type="button" class="doc-tab-mini-btn" onclick="createNewNamedTabGroup()" title="Create a new custom or numbered Tab Group">+ New Group</button>
+ <span class="tab-pick-hint" id="tabPickHint">Assign non-adjacent code blocks anywhere on canvas into the same &lt;Tabs&gt; group.</span>
+ </div>
  <div class="doc-tab-legend" id="docTabLegend"></div>
  <div class="inline-input-row">
  <button type="button" class="btn doc-btn" onclick="createDocusaurusMdAndPreview()">Generate &amp; Download .md</button>
@@ -1571,18 +1743,37 @@
  </div>
  <div class="inspector-group">
  <label>Tabs:</label>
- <select id="codeTabGroupSelect" title="Choose whether this code block groups into Docusaurus Tabs">
+ <select id="codeTabGroupSelect" title="Group this code block with any other code blocks anywhere on the canvas">
  <option value="auto" selected="">Auto (Adjacent)</option>
  <option value="none">No Tab (Standalone)</option>
  <option value="group-1">Tab Group 1</option>
  <option value="group-2">Tab Group 2</option>
  <option value="group-3">Tab Group 3</option>
  <option value="group-4">Tab Group 4</option>
+ <option value="group-5">Tab Group 5</option>
+ <option value="group-6">Tab Group 6</option>
+ <option value="__new__">+ New Tab Group...</option>
  </select>
+ </div>
+ <div class="inspector-group hidden" id="codeTabAdvancedWrap">
+ <label title="Order of this tab inside its Tab Group (1, 2, 3...)">Ord:</label>
+ <input type="number" id="codeTabOrderNumber" min="1" max="99" value="1" style="width:44px;" title="Tab order within group">
+ <label style="cursor:pointer; display:flex; align-items:center; gap:3px;" title="Place the merged <Tabs> block at this code block's position in exported Markdown">
+ <input type="checkbox" id="codeTabAnchorCheck" style="width:auto; height:auto;"> 📌 Anchor
+ </label>
+ <label style="cursor:pointer; display:flex; align-items:center; gap:3px;" title="Make this tab the default active tab in Docusaurus">
+ <input type="checkbox" id="codeTabDefaultCheck" style="width:auto; height:auto;"> ★ Default
+ </label>
+ <button type="button" class="tool-btn" style="height:25px; font-size:0.74rem;" onclick="startPickingFromActiveCodeBlock()" title="Click other code blocks anywhere on the canvas to add/remove them from this Tab Group">🎯 Pick More</button>
  </div>
  <div class="inspector-group">
  <label style="cursor:pointer; display:flex; align-items:center; gap:3px;">
  <input type="checkbox" id="codeWrapCheck" checked="" style="width:auto; height:auto;"> Wrap
+ </label>
+ </div>
+ <div class="inspector-group">
+ <label style="cursor:pointer; display:flex; align-items:center; gap:3px;" title="Preserve syntax colors when pasting from VS Code, IntelliJ, etc.">
+ <input type="checkbox" id="codeKeepPasteColorsCheck" checked="" style="width:auto; height:auto;"> Keep Paste Colors
  </label>
  </div>
  <button type="button" class="tool-btn" style="height:27px;" onclick="rehighlightActiveCodeBlock()">✨ Highlight</button>
@@ -1710,7 +1901,7 @@
  </table>
  <div class="code-block-container" contenteditable="false" data-flow="side-by-side" data-lang="java" data-font-size="12" data-wrap="true" data-custom-width="348" style="width: 348px; float: none; display: inline-block; vertical-align: top; margin: 6px 12px calc(var(--para-gap, 0px) + 12px) 0;">
  <div class="code-block-header" contenteditable="false">
- <span class="code-block-drag-grip" contenteditable="false" title="Drag to reorder">⠿</span>
+ <span class="code-block-drag-grip" contenteditable="false" data-html2canvas-ignore="true" title="Drag to reorder">⠿</span>
  <div class="code-block-tab" contenteditable="true" spellcheck="false" style="font-size: 12px;">OrderController.java</div>
  <div class="code-block-header-spacer"></div>
  </div>
@@ -1723,7 +1914,7 @@ public class OrderController {
  </div>
  <div class="code-block-container" contenteditable="false" data-flow="side-by-side" data-lang="javascript" data-font-size="12" data-wrap="true" data-custom-width="348" style="width: 348px; float: none; display: inline-block; vertical-align: top; margin: 6px 12px calc(var(--para-gap, 0px) + 12px) 0;">
  <div class="code-block-header" contenteditable="false">
- <span class="code-block-drag-grip" contenteditable="false" title="Drag to reorder">⠿</span>
+ <span class="code-block-drag-grip" contenteditable="false" data-html2canvas-ignore="true" title="Drag to reorder">⠿</span>
  <div class="code-block-tab" contenteditable="true" spellcheck="false" style="font-size: 12px;">main.js</div>
  <div class="code-block-header-spacer"></div>
  </div>
@@ -1737,10 +1928,12 @@ public class OrderController {
  </div>
 
  <div id="cardWidthResizeHandle" title="Drag left/right to resize Card Width (px)"></div>
- <div id="elementMoveBar" title="Drag or move element up / down">
+ <div id="elementMoveBar" title="Drag, move up / down, or delete element">
  <button type="button" class="el-move-btn el-drag-btn" id="elBarDragBtn" title="Drag to reorder">⠿</button>
  <button type="button" class="el-move-btn" id="elBarUpBtn" title="Move Up">▲</button>
  <button type="button" class="el-move-btn" id="elBarDownBtn" title="Move Down">▼</button>
+ <span class="el-move-divider" aria-hidden="true"></span>
+ <button type="button" class="el-move-btn el-delete-btn" id="elBarDeleteBtn" title="Delete element" aria-label="Delete element"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
  </div>
  <div id="imgDragHandle" title="Drag image">⠿ Drag</div>
  <div class="corner-resize-handle img-resize-handle" data-corner="nw"></div>
@@ -2361,7 +2554,12 @@ public class OrderController {
  const codeFlowSelect = document.getElementById('codeFlowSelect');
  const codeFontSizeNumber = document.getElementById('codeFontSizeNumber');
  const codeWrapCheck = document.getElementById('codeWrapCheck');
+ const codeKeepPasteColorsCheck = document.getElementById('codeKeepPasteColorsCheck');
  const codeTabGroupSelect = document.getElementById('codeTabGroupSelect');
+ const codeTabAdvancedWrap = document.getElementById('codeTabAdvancedWrap');
+ const codeTabOrderNumber = document.getElementById('codeTabOrderNumber');
+ const codeTabAnchorCheck = document.getElementById('codeTabAnchorCheck');
+ const codeTabDefaultCheck = document.getElementById('codeTabDefaultCheck');
  const codeResizeHandles = Array.from(document.querySelectorAll('.code-resize-handle'));
  const codeDropIndicator = document.getElementById('codeDropIndicator');
 
@@ -2376,6 +2574,7 @@ public class OrderController {
  const elBarDragBtn = document.getElementById('elBarDragBtn');
  const elBarUpBtn = document.getElementById('elBarUpBtn');
  const elBarDownBtn = document.getElementById('elBarDownBtn');
+ const elBarDeleteBtn = document.getElementById('elBarDeleteBtn');
 
  const masonryInspector = document.getElementById('masonryInspector');
  const masonryGapNumber = document.getElementById('masonryGapNumber');
@@ -2469,6 +2668,295 @@ public class OrderController {
  '#b45309'  // Amber
  ];
  const DOC_STANDALONE_COLOR = '#111827'; // Black for No Tab / Standalone
+ const tabPickState = { active: false, groupId: 'group-1' };
+
+ function isNamedTabGroup(tg) {
+ const val = (tg || 'auto').trim();
+ return !!val && val !== 'auto' && val !== 'none' && val !== '__new__';
+ }
+
+ function formatTabGroupLabel(groupId) {
+ if (!groupId || groupId === 'auto') return 'Auto (Adjacent)';
+ if (groupId === 'none') return 'No Tab';
+ const m = groupId.match(/^group-(\d+)$/);
+ if (m) return `Tab Group ${m[1]}`;
+ return humanizeSlug(groupId);
+ }
+
+ function getAllCanvasCodeBlocks(rootEl = richInput) {
+ if (!rootEl) return [];
+ return Array.from(rootEl.querySelectorAll('.code-block-container')).filter(cb => !cb.closest('td, th'));
+ }
+
+ function getOrderedGroupMembers(groupId, rootEl = richInput) {
+ const all = getAllCanvasCodeBlocks(rootEl);
+ const members = [];
+ all.forEach((el, domIndex) => {
+ if ((el.dataset.tabGroup || 'auto') === groupId) {
+ const ordRaw = parseInt(el.dataset.tabOrder, 10);
+ members.push({
+ el,
+ domIndex,
+ order: Number.isNaN(ordRaw) ? 999999 : ordRaw,
+ isAnchor: el.dataset.tabAnchor === 'true',
+ isDefault: el.dataset.tabDefault === 'true'
+ });
+ }
+ });
+ members.sort((a, b) => (a.order - b.order) || (a.domIndex - b.domIndex));
+ return members;
+ }
+
+ function resolveGroupAnchor(members) {
+ if (!members.length) return null;
+ const explicit = members.find(m => m.isAnchor);
+ if (explicit) return explicit;
+ // Default anchor = first member in natural DOM order
+ return members.reduce((best, cur) => (cur.domIndex < best.domIndex ? cur : best), members[0]);
+ }
+
+ function getTabGroupColor(groupId, colorRegistry) {
+ if (colorRegistry.has(groupId)) return colorRegistry.get(groupId);
+ const m = groupId.match(/^group-(\d+)$/);
+ const idx = m ? (Math.max(0, parseInt(m[1], 10) - 1)) : colorRegistry.size;
+ const color = DOC_TAB_COLORS[idx % DOC_TAB_COLORS.length];
+ colorRegistry.set(groupId, color);
+ return color;
+ }
+
+ function syncTabGroupSelectOptions() {
+ const usedGroups = new Set(['group-1', 'group-2', 'group-3', 'group-4', 'group-5', 'group-6']);
+ getAllCanvasCodeBlocks(richInput).forEach(cb => {
+ const tg = cb.dataset.tabGroup || 'auto';
+ if (isNamedTabGroup(tg)) usedGroups.add(tg);
+ });
+ if (isNamedTabGroup(tabPickState.groupId)) usedGroups.add(tabPickState.groupId);
+ const sortedGroups = Array.from(usedGroups).sort((a, b) => {
+ const ma = a.match(/^group-(\d+)$/);
+ const mb = b.match(/^group-(\d+)$/);
+ if (ma && mb) return parseInt(ma[1], 10) - parseInt(mb[1], 10);
+ if (ma) return -1;
+ if (mb) return 1;
+ return a.localeCompare(b);
+ });
+
+ if (codeTabGroupSelect) {
+ const prev = codeTabGroupSelect.value;
+ codeTabGroupSelect.innerHTML =
+ '<option value="auto">Auto (Adjacent)</option>' +
+ '<option value="none">No Tab (Standalone)</option>' +
+ sortedGroups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(formatTabGroupLabel(g))}</option>`).join('') +
+ '<option value="__new__">+ New Tab Group...</option>';
+ if (Array.from(codeTabGroupSelect.options).some(o => o.value === prev)) codeTabGroupSelect.value = prev;
+ }
+ const pickerSel = document.getElementById('tabPickerGroupSelect');
+ if (pickerSel) {
+ const prev = tabPickState.groupId || pickerSel.value;
+ pickerSel.innerHTML = sortedGroups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(formatTabGroupLabel(g))}</option>`).join('');
+ if (Array.from(pickerSel.options).some(o => o.value === prev)) pickerSel.value = prev;
+ tabPickState.groupId = pickerSel.value || 'group-1';
+ }
+ }
+
+ function createNewNamedTabGroup(forCodeBlock = null) {
+ const existing = new Set();
+ getAllCanvasCodeBlocks(richInput).forEach(cb => {
+ if (isNamedTabGroup(cb.dataset.tabGroup)) existing.add(cb.dataset.tabGroup);
+ });
+ let nextNum = 1;
+ while (existing.has(`group-${nextNum}`)) nextNum++;
+ const suggested = `Tab Group ${nextNum}`;
+ const raw = window.prompt('Enter a name for the new Tab Group (e.g. "Backend API" or "Tab Group ' + nextNum + '"):', suggested);
+ if (raw === null) return null;
+ const trimmed = raw.trim();
+ if (!trimmed) return null;
+ const numMatch = trimmed.match(/^tab\s*group\s*(\d+)$/i);
+ const groupId = numMatch ? `group-${numMatch[1]}` : (sanitizeFilename(trimmed) || `group-${nextNum}`);
+ tabPickState.groupId = groupId;
+ syncTabGroupSelectOptions();
+ if (forCodeBlock) {
+ assignCodeBlockToNamedGroup(forCodeBlock, groupId);
+ }
+ setTabPickMode(true, groupId);
+ showStatusMessage(`Created "${formatTabGroupLabel(groupId)}" — click code blocks anywhere on canvas to add them.`);
+ return groupId;
+ }
+
+ function assignCodeBlockToNamedGroup(cb, groupId) {
+ if (!cb) return;
+ cb.dataset.tabGroup = groupId;
+ const members = getOrderedGroupMembers(groupId, richInput).filter(m => m.el !== cb);
+ const maxOrd = members.reduce((m, item) => Math.max(m, item.order < 999999 ? item.order : 0), 0);
+ cb.dataset.tabOrder = String(maxOrd + 1);
+ if (members.length === 0) {
+ cb.dataset.tabAnchor = 'true';
+ } else {
+ delete cb.dataset.tabAnchor;
+ }
+ applyCodeBlockStyles(cb);
+ syncTabGroupSelectOptions();
+ refreshAllTabVisuals();
+ scheduleAutoSave();
+ }
+
+ function removeCodeBlockFromNamedGroup(cb) {
+ if (!cb) return;
+ const prevGroup = cb.dataset.tabGroup || 'auto';
+ const wasAnchor = cb.dataset.tabAnchor === 'true';
+ cb.dataset.tabGroup = 'auto';
+ delete cb.dataset.tabOrder;
+ delete cb.dataset.tabAnchor;
+ delete cb.dataset.tabDefault;
+ applyCodeBlockStyles(cb);
+ if (wasAnchor && isNamedTabGroup(prevGroup)) {
+ const rem = getOrderedGroupMembers(prevGroup, richInput);
+ if (rem.length) rem[0].el.dataset.tabAnchor = 'true';
+ }
+ normalizeNamedGroupOrders(prevGroup);
+ refreshAllTabVisuals();
+ scheduleAutoSave();
+ }
+
+ function normalizeNamedGroupOrders(groupId) {
+ if (!isNamedTabGroup(groupId)) return;
+ const members = getOrderedGroupMembers(groupId, richInput);
+ members.forEach((m, idx) => {
+ m.el.dataset.tabOrder = String(idx + 1);
+ applyCodeBlockStyles(m.el);
+ });
+ }
+
+ function moveMemberInTabGroup(groupId, targetEl, delta) {
+ const members = getOrderedGroupMembers(groupId, richInput);
+ const idx = members.findIndex(m => m.el === targetEl);
+ const nextIdx = idx + delta;
+ if (idx < 0 || nextIdx < 0 || nextIdx >= members.length) return;
+ const orderedEls = members.map(m => m.el);
+ const [moved] = orderedEls.splice(idx, 1);
+ orderedEls.splice(nextIdx, 0, moved);
+ orderedEls.forEach((el, i) => {
+ el.dataset.tabOrder = String(i + 1);
+ applyCodeBlockStyles(el);
+ });
+ if (activeCodeBlock === targetEl && codeTabOrderNumber) {
+ codeTabOrderNumber.value = targetEl.dataset.tabOrder || '1';
+ }
+ refreshAllTabVisuals();
+ scheduleAutoSave();
+ }
+
+ function setMemberAsGroupAnchor(groupId, targetEl) {
+ const members = getOrderedGroupMembers(groupId, richInput);
+ members.forEach(m => {
+ if (m.el === targetEl) m.el.dataset.tabAnchor = 'true';
+ else delete m.el.dataset.tabAnchor;
+ applyCodeBlockStyles(m.el);
+ });
+ if (activeCodeBlock && codeTabAnchorCheck) {
+ codeTabAnchorCheck.checked = activeCodeBlock.dataset.tabAnchor === 'true';
+ }
+ refreshAllTabVisuals();
+ scheduleAutoSave();
+ showStatusMessage(`Set <Tabs> anchor for ${formatTabGroupLabel(groupId)}.`);
+ }
+
+ function setMemberAsGroupDefault(groupId, targetEl) {
+ const members = getOrderedGroupMembers(groupId, richInput);
+ const already = targetEl.dataset.tabDefault === 'true';
+ members.forEach(m => {
+ if (m.el === targetEl && !already) m.el.dataset.tabDefault = 'true';
+ else delete m.el.dataset.tabDefault;
+ applyCodeBlockStyles(m.el);
+ });
+ if (activeCodeBlock && codeTabDefaultCheck) {
+ codeTabDefaultCheck.checked = activeCodeBlock.dataset.tabDefault === 'true';
+ }
+ refreshAllTabVisuals();
+ scheduleAutoSave();
+ }
+
+ function unlinkNamedTabGroup(groupId) {
+ const members = getOrderedGroupMembers(groupId, richInput);
+ members.forEach(m => {
+ m.el.dataset.tabGroup = 'auto';
+ delete m.el.dataset.tabOrder;
+ delete m.el.dataset.tabAnchor;
+ delete m.el.dataset.tabDefault;
+ applyCodeBlockStyles(m.el);
+ });
+ if (activeCodeBlock && codeTabGroupSelect) selectCodeBlock(activeCodeBlock);
+ refreshAllTabVisuals();
+ scheduleAutoSave();
+ showStatusMessage(`Unlinked ${formatTabGroupLabel(groupId)}.`);
+ }
+
+ function setTabPickMode(active, groupId = null) {
+ if (groupId && isNamedTabGroup(groupId)) tabPickState.groupId = groupId;
+ tabPickState.active = !!active;
+ syncTabGroupSelectOptions();
+ const bar = document.getElementById('tabPickerBar');
+ const btn = document.getElementById('tabPickToggleBtn');
+ const hint = document.getElementById('tabPickHint');
+ const pickerSel = document.getElementById('tabPickerGroupSelect');
+ if (pickerSel && tabPickState.groupId) pickerSel.value = tabPickState.groupId;
+ if (bar) bar.classList.toggle('picking-active', tabPickState.active);
+ if (btn) {
+ btn.classList.toggle('active', tabPickState.active);
+ btn.textContent = tabPickState.active
+ ? `🎯 Picking for ${formatTabGroupLabel(tabPickState.groupId)} (Done)`
+ : '🎯 Pick Code on Canvas: OFF';
+ }
+ if (hint) {
+ hint.textContent = tabPickState.active
+ ? `Click any code block anywhere on the canvas to add/remove it from ${formatTabGroupLabel(tabPickState.groupId)}. Press Esc when done.`
+ : 'Assign non-adjacent code blocks anywhere on canvas into the same <Tabs> group.';
+ }
+ if (richPreviewCard) {
+ richPreviewCard.classList.toggle('tab-pick-mode', tabPickState.active);
+ if (tabPickState.active) richPreviewCard.classList.add('docusaurus-tab-viz');
+ else if (currentMode !== 'docusaurus-md') richPreviewCard.classList.remove('docusaurus-tab-viz');
+ }
+ refreshAllTabVisuals();
+ }
+
+ function toggleTabPickMode(forceGroupId = null) {
+ if (forceGroupId && (!tabPickState.active || tabPickState.groupId !== forceGroupId)) {
+ setTabPickMode(true, forceGroupId);
+ return;
+ }
+ setTabPickMode(!tabPickState.active, forceGroupId || document.getElementById('tabPickerGroupSelect')?.value || tabPickState.groupId);
+ }
+
+ function startPickingFromActiveCodeBlock() {
+ if (!activeCodeBlock) return;
+ const tg = activeCodeBlock.dataset.tabGroup || 'auto';
+ if (!isNamedTabGroup(tg)) {
+ const newG = createNewNamedTabGroup(activeCodeBlock);
+ if (!newG) return;
+ return;
+ }
+ setTabPickMode(true, tg);
+ showStatusMessage(`Pick Mode ON for ${formatTabGroupLabel(tg)} — click other code blocks anywhere on canvas.`);
+ }
+
+ function handleTabPickClick(cb) {
+ const targetGroup = tabPickState.groupId || 'group-1';
+ const currentGroup = cb.dataset.tabGroup || 'auto';
+ if (currentGroup === targetGroup) {
+ removeCodeBlockFromNamedGroup(cb);
+ showStatusMessage(`Removed "${(cb.querySelector('.code-block-tab')?.textContent || 'code').trim()}" from ${formatTabGroupLabel(targetGroup)}.`, 1600);
+ } else {
+ assignCodeBlockToNamedGroup(cb, targetGroup);
+ showStatusMessage(`Added "${(cb.querySelector('.code-block-tab')?.textContent || 'code').trim()}" to ${formatTabGroupLabel(targetGroup)}.`, 1600);
+ }
+ }
+
+ function refreshAllTabVisuals() {
+ syncTabGroupSelectOptions();
+ getAllCanvasCodeBlocks(richInput).forEach(applyCodeBlockStyles);
+ if (currentMode === 'docusaurus-md') refreshDocusaurusMdTabSummary();
+ else refreshDocusaurusTabOutlines();
+ }
 
  function applyTabVizToContainer(container, color, labelText) {
  container.style.setProperty('--tab-viz-color', color);
@@ -2482,17 +2970,58 @@ public class OrderController {
  pill.setAttribute('contenteditable', 'false');
  header.appendChild(pill);
  }
+ pill.setAttribute('data-html2canvas-ignore', 'true');
  pill.style.backgroundColor = color;
  pill.textContent = labelText;
  }
 
  function refreshDocusaurusTabOutlines() {
  const groupTabsEnabled = docGroupTabs ? docGroupTabs.checked : true;
- const legendItems = [];
- let tabSetIndex = 0;
+ const colorRegistry = new Map();
+ const namedGroupCards = [];
+ const autoGroupCards = [];
  let standaloneCount = 0;
  let firstStandaloneEl = null;
 
+ // 1. Resolve all non-adjacent named Tab Groups across the entire canvas
+ const allBlocks = getAllCanvasCodeBlocks(richInput);
+ const namedGroupIds = [];
+ allBlocks.forEach(el => {
+ const tg = el.dataset.tabGroup || 'auto';
+ if (isNamedTabGroup(tg) && !namedGroupIds.includes(tg)) namedGroupIds.push(tg);
+ });
+
+ const handledEls = new Set();
+ namedGroupIds.forEach(groupId => {
+ const members = getOrderedGroupMembers(groupId, richInput);
+ const anchor = resolveGroupAnchor(members);
+ const color = getTabGroupColor(groupId, colorRegistry);
+ const labelName = formatTabGroupLabel(groupId);
+ const isValidTabSet = groupTabsEnabled && members.length > 1;
+
+ members.forEach((m, idx) => {
+ handledEls.add(m.el);
+ const isAnc = anchor && m.el === anchor.el;
+ const star = m.isDefault ? ' ★' : '';
+ const pin = isAnc ? ' 📌' : '';
+ if (!groupTabsEnabled) {
+ applyTabVizToContainer(m.el, DOC_STANDALONE_COLOR, `${labelName} (Tabs Off)`);
+ } else if (members.length === 1) {
+ applyTabVizToContainer(m.el, color, `${labelName} · 1/2 needed`);
+ } else {
+ applyTabVizToContainer(m.el, color, `${labelName} · #${idx + 1}${pin}${star}`);
+ }
+ });
+
+ namedGroupCards.push({ groupId, labelName, color, members, anchor, isValidTabSet });
+ if (!isValidTabSet) {
+ standaloneCount += members.length;
+ if (!firstStandaloneEl && members[0]) firstStandaloneEl = members[0].el;
+ }
+ });
+
+ // 2. Resolve adjacent 'auto' groups & 'none' standalone blocks
+ let autoSetIndex = 0;
  const scanContainer = rootEl => {
  const children = Array.from(rootEl.children);
  for (let i = 0; i < children.length; i++) {
@@ -2502,15 +3031,16 @@ public class OrderController {
  continue;
  }
  if (!el.classList.contains('code-block-container')) continue;
+ if (handledEls.has(el)) continue;
 
  const tabGroup = el.dataset.tabGroup || 'auto';
  const group = [el];
- if (groupTabsEnabled && tabGroup !== 'none') {
+ if (groupTabsEnabled && tabGroup === 'auto') {
  let scan = i + 1;
  while (scan < children.length) {
  if (isEmptySpacerNode(children[scan])) { scan++; continue; }
  const nextEl = children[scan];
- if (nextEl.classList.contains('code-block-container') && (nextEl.dataset.tabGroup || 'auto') === tabGroup) {
+ if (nextEl.classList.contains('code-block-container') && !handledEls.has(nextEl) && (nextEl.dataset.tabGroup || 'auto') === 'auto') {
  group.push(nextEl);
  i = scan;
  scan++;
@@ -2521,12 +3051,11 @@ public class OrderController {
  }
 
  if (group.length > 1) {
- const color = DOC_TAB_COLORS[tabSetIndex % DOC_TAB_COLORS.length];
- tabSetIndex++;
- const groupTag = tabGroup.startsWith('group-') ? ` (${tabGroup.replace('group-', 'G')})` : '';
- const label = `Tab Set #${tabSetIndex}${groupTag} · ${group.length}`;
- group.forEach(c => applyTabVizToContainer(c, color, label));
- legendItems.push({ color, label, target: group[0] });
+ autoSetIndex++;
+ const color = getTabGroupColor(`__auto_${autoSetIndex}`, colorRegistry);
+ const label = `Auto Tab #${autoSetIndex} · ${group.length}`;
+ group.forEach((c, idx) => applyTabVizToContainer(c, color, `${label} (#${idx + 1})`));
+ autoGroupCards.push({ color, label, members: group });
  } else {
  standaloneCount++;
  if (!firstStandaloneEl) firstStandaloneEl = el;
@@ -2535,43 +3064,144 @@ public class OrderController {
  }
  }
  };
-
  scanContainer(richInput);
 
+ // 3. Render interactive Tab Group Manager in #docTabLegend
  const legendEl = document.getElementById('docTabLegend');
  if (legendEl) {
- const parts = [];
- if (legendItems.length === 0 && standaloneCount === 0) {
+ if (namedGroupCards.length === 0 && autoGroupCards.length === 0 && standaloneCount === 0) {
  legendEl.innerHTML = '<span style="color:#64748b;">No code blocks on canvas yet. Click <strong>&lt;/&gt; Code</strong> to add code blocks.</span>';
  } else {
  legendEl.innerHTML = '';
- const titleSpan = document.createElement('span');
- titleSpan.style.cssText = 'font-weight:700; color:#475569; margin-right:2px;';
- titleSpan.textContent = 'Code Outlines:';
- legendEl.appendChild(titleSpan);
+ const manager = document.createElement('div');
+ manager.className = 'doc-tab-manager';
 
- legendItems.forEach(item => {
+ // Render each Named Non-Adjacent Tab Group card
+ namedGroupCards.forEach(card => {
+ const box = document.createElement('div');
+ box.className = 'doc-tab-group-card';
+ box.style.borderLeftColor = card.color;
+
+ const head = document.createElement('div');
+ head.className = 'doc-tab-group-head';
+
+ const title = document.createElement('span');
+ title.className = 'doc-tab-group-title';
+ title.innerHTML = `<span class="doc-tab-swatch" style="background:${card.color};"></span><span>${escapeHtml(card.labelName)} (${card.members.length} tab${card.members.length === 1 ? '' : 's'})</span>` +
+ (card.members.length < 2 ? '<span class="doc-tab-group-warn">Add 1+ more block to export as &lt;Tabs&gt;</span>' : '');
+ head.appendChild(title);
+
+ const actions = document.createElement('span');
+ actions.className = 'doc-tab-group-actions';
+
+ const pickBtn = document.createElement('button');
+ pickBtn.type = 'button';
+ pickBtn.className = `doc-tab-mini-btn${tabPickState.active && tabPickState.groupId === card.groupId ? ' active' : ''}`;
+ pickBtn.textContent = (tabPickState.active && tabPickState.groupId === card.groupId) ? '🎯 Picking...' : '🎯 Pick';
+ pickBtn.title = 'Click code blocks anywhere on canvas to add/remove from this group';
+ pickBtn.onclick = () => toggleTabPickMode(card.groupId);
+ actions.appendChild(pickBtn);
+
+ const unlinkBtn = document.createElement('button');
+ unlinkBtn.type = 'button';
+ unlinkBtn.className = 'doc-tab-mini-btn danger';
+ unlinkBtn.textContent = 'Unlink';
+ unlinkBtn.title = 'Reset all blocks in this group back to Auto';
+ unlinkBtn.onclick = () => unlinkNamedTabGroup(card.groupId);
+ actions.appendChild(unlinkBtn);
+
+ head.appendChild(actions);
+ box.appendChild(head);
+
+ const membersRow = document.createElement('div');
+ membersRow.className = 'doc-tab-members-row';
+ card.members.forEach((m, idx) => {
+ const isAnc = card.anchor && m.el === card.anchor.el;
+ const fname = (m.el.querySelector('.code-block-tab')?.textContent || `File ${idx + 1}`).trim();
+ const chip = document.createElement('span');
+ chip.className = `doc-tab-member-chip${isAnc ? ' is-anchor' : ''}`;
+
+ const nameBtn = document.createElement('span');
+ nameBtn.className = 'doc-tab-member-name';
+ nameBtn.textContent = `#${idx + 1} ${fname}`;
+ nameBtn.title = 'Click to select & scroll to this code block';
+ nameBtn.onclick = () => { selectCodeBlock(m.el); m.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+ chip.appendChild(nameBtn);
+
+ if (idx > 0) {
+ const leftBtn = document.createElement('button');
+ leftBtn.type = 'button'; leftBtn.className = 'doc-tab-icon-btn'; leftBtn.textContent = '◀';
+ leftBtn.title = 'Move tab earlier';
+ leftBtn.onclick = () => moveMemberInTabGroup(card.groupId, m.el, -1);
+ chip.appendChild(leftBtn);
+ }
+ if (idx < card.members.length - 1) {
+ const rightBtn = document.createElement('button');
+ rightBtn.type = 'button'; rightBtn.className = 'doc-tab-icon-btn'; rightBtn.textContent = '▶';
+ rightBtn.title = 'Move tab later';
+ rightBtn.onclick = () => moveMemberInTabGroup(card.groupId, m.el, 1);
+ chip.appendChild(rightBtn);
+ }
+
+ const ancBtn = document.createElement('button');
+ ancBtn.type = 'button';
+ ancBtn.className = `doc-tab-icon-btn${isAnc ? ' anchor-active' : ''}`;
+ ancBtn.textContent = '📌';
+ ancBtn.title = isAnc ? 'Anchor: <Tabs> will be emitted at this block\'s location in .md' : 'Set as Anchor (emit <Tabs> at this block\'s location)';
+ ancBtn.onclick = () => setMemberAsGroupAnchor(card.groupId, m.el);
+ chip.appendChild(ancBtn);
+
+ const defBtn = document.createElement('button');
+ defBtn.type = 'button';
+ defBtn.className = `doc-tab-icon-btn${m.isDefault ? ' active' : ''}`;
+ defBtn.textContent = m.isDefault ? '★' : '☆';
+ defBtn.title = m.isDefault ? 'Default active tab in Docusaurus' : 'Mark as default active tab';
+ defBtn.onclick = () => setMemberAsGroupDefault(card.groupId, m.el);
+ chip.appendChild(defBtn);
+
+ const rmBtn = document.createElement('button');
+ rmBtn.type = 'button'; rmBtn.className = 'doc-tab-icon-btn'; rmBtn.textContent = '✕';
+ rmBtn.title = 'Remove from this Tab Group';
+ rmBtn.onclick = () => removeCodeBlockFromNamedGroup(m.el);
+ chip.appendChild(rmBtn);
+
+ membersRow.appendChild(chip);
+ });
+ box.appendChild(membersRow);
+ manager.appendChild(box);
+ });
+
+ // Summary row for Auto Adjacent Tab Sets & Standalone blocks
+ if (autoGroupCards.length > 0 || standaloneCount > 0) {
+ const chipRow = document.createElement('div');
+ chipRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; align-items:center;';
+ autoGroupCards.forEach(item => {
  const chip = document.createElement('button');
  chip.type = 'button';
  chip.className = 'doc-tab-legend-item';
- chip.title = 'Click to select first code block in this Tab Set';
+ chip.title = 'Adjacent Auto Tab Set — click to select first block';
  chip.innerHTML = `<span class="doc-tab-swatch" style="background:${item.color};"></span><span>${escapeHtml(item.label)}</span>`;
- chip.onclick = () => { selectCodeBlock(item.target); item.target.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
- legendEl.appendChild(chip);
+ chip.onclick = () => { selectCodeBlock(item.members[0]); item.members[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+ chipRow.appendChild(chip);
  });
-
  if (standaloneCount > 0) {
  const chip = document.createElement('button');
  chip.type = 'button';
  chip.className = 'doc-tab-legend-item';
  chip.title = 'Standalone code blocks (exported without <Tabs>)';
- chip.innerHTML = `<span class="doc-tab-swatch" style="background:${DOC_STANDALONE_COLOR};"></span><span>No Tab / Standalone · ${standaloneCount}</span>`;
+ chip.innerHTML = `<span class="doc-tab-swatch" style="background:${DOC_STANDALONE_COLOR};"></span><span>Standalone · ${standaloneCount}</span>`;
  chip.onclick = () => { if (firstStandaloneEl) { selectCodeBlock(firstStandaloneEl); firstStandaloneEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
- legendEl.appendChild(chip);
+ chipRow.appendChild(chip);
+ }
+ manager.appendChild(chipRow);
+ }
+
+ legendEl.appendChild(manager);
  }
  }
- }
- return { tabSets: legendItems.length, standaloneCount };
+
+ const validNamedCount = namedGroupCards.filter(c => c.isValidTabSet).length;
+ return { tabSets: validNamedCount + autoGroupCards.length, standaloneCount };
  }
 
  function refreshDocusaurusMdTabSummary() {
@@ -2635,6 +3265,7 @@ public class OrderController {
  if (groupOutputThumbnail) groupOutputThumbnail.classList.toggle('hidden', !isRich);
 
  if (normalized === 'image-to-md') {
+ if (tabPickState.active) setTabPickMode(false);
  deselectAll();
  richEls.forEach(el => el.classList.add('hidden'));
  richPreviewCard.classList.add('hidden');
@@ -3365,26 +3996,305 @@ public class OrderController {
  function deleteActiveTable() { if (!activeTable) return; activeTable.remove(); deselectTable(); scheduleAutoSave(); }
 
  /* =========================================================================
- CODE BLOCKS & SYNTAX HIGHLIGHTING
+ CODE BLOCKS, ATOM ONE LIGHT HIGHLIGHTER & PASTED COLOR PRESERVATION
  ========================================================================= */
  function detectCodeLanguage(filename, explicitLang, rawCode = '') {
  if (explicitLang && explicitLang !== 'auto') {
  if (explicitLang === 'neutral' || explicitLang === 'plain') return 'text';
  return explicitLang;
  }
- const ext = (filename || '').trim().split('.').pop().toLowerCase();
+ const cleanName = (filename || '').trim();
+ const isDefaultPlaceholder = !cleanName || cleanName.toLowerCase() === 'snippet.js';
+ const ext = cleanName.includes('.') ? cleanName.split('.').pop().toLowerCase() : '';
  const map = {
  js: 'javascript', jsx: 'javascript', ts: 'typescript', tsx: 'typescript',
  java: 'java', html: 'html', xml: 'xml', css: 'css', py: 'python',
  json: 'json', sql: 'sql', sh: 'bash', bash: 'bash', md: 'markdown',
  yml: 'yaml', yaml: 'yaml', txt: 'text'
  };
+ if (!isDefaultPlaceholder && map[ext]) return map[ext];
+ const code = (rawCode || '').trim();
+ if (code) {
+ if (/\b(public|private|protected)\s+(class|interface|enum|static|void)\b|@Override\b|@RestController\b|System\.out\.println\b/.test(code)) return 'java';
+ if (/^\s*(def|class)\s+\w+.*:|\bimport\s+\w+|\bfrom\s+\w+\s+import\b/m.test(code) && !/;\s*$/m.test(code)) return 'python';
+ if (/^\s*<[a-zA-Z!][\s\S]*>\s*$/.test(code)) return 'html';
+ if (/\b(SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+TABLE)\b/i.test(code)) return 'sql';
+ if (/^\s*[{\[][\s\S]*[}\]]\s*$/.test(code)) { try { JSON.parse(code); return 'json'; } catch (e) {} }
+ if (/^\s*#!\s*\/bin\/(?:ba)?sh\b|\b(echo|export|curl|git|npm|docker)\s+/m.test(code) && !/[{};]\s*$/m.test(code)) return 'bash';
+ }
  return map[ext] || 'javascript';
  }
+
+ function getCaretCharacterOffsetWithin(el) {
+ const sel = window.getSelection();
+ if (!sel || !sel.rangeCount || !el.contains(sel.anchorNode)) return null;
+ const range = sel.getRangeAt(0);
+ const preRange = range.cloneRange();
+ preRange.selectNodeContents(el);
+ preRange.setEnd(range.endContainer, range.endOffset);
+ return preRange.toString().length;
+ }
+
+ function setCaretCharacterOffsetWithin(el, targetOffset) {
+ if (targetOffset === null || targetOffset === undefined) return;
+ const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+ let current = 0;
+ let node;
+ while ((node = walker.nextNode())) {
+ const len = node.nodeValue.length;
+ if (current + len >= targetOffset) {
+ const range = document.createRange();
+ range.setStart(node, Math.max(0, targetOffset - current));
+ range.collapse(true);
+ const sel = window.getSelection();
+ sel.removeAllRanges();
+ sel.addRange(range);
+ return;
+ }
+ current += len;
+ }
+ }
+
+ function highlightCodeToHtml(rawCode, lang) {
+ const code = (rawCode || '').replace(/\r\n?/g, '\n');
+ const normLang = (lang || 'text').toLowerCase();
+ if (!code || normLang === 'text' || normLang === 'plain' || normLang === 'neutral') {
+ return escapeHtml(code);
+ }
+
+ // HTML / XML tokenizer
+ if (normLang === 'html' || normLang === 'xml') {
+ const htmlRe = /(<!--[\s\S]*?-->)|(<\/?)([a-zA-Z][\w:-]*)([\s\S]*?)(\/?>)/g;
+ let out = '', last = 0, m;
+ while ((m = htmlRe.exec(code)) !== null) {
+ if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+ if (m[1]) {
+ out += `<span class="aol-comment">${escapeHtml(m[1])}</span>`;
+ } else {
+ const attrs = m[4].replace(/([a-zA-Z_:][\w:.-]*)(\s*=\s*)("[^"]*"|'[^']*'|[^\s>]+)/g,
+ (_, a, eq, v) => `<span class="aol-type">${escapeHtml(a)}</span><span class="aol-operator">${escapeHtml(eq)}</span><span class="aol-string">${escapeHtml(v)}</span>`
+ );
+ out += `<span class="aol-punctuation">${escapeHtml(m[2])}</span><span class="aol-property">${escapeHtml(m[3])}</span>${attrs}<span class="aol-punctuation">${escapeHtml(m[5])}</span>`;
+ }
+ last = htmlRe.lastIndex;
+ }
+ if (last < code.length) out += escapeHtml(code.slice(last));
+ return out;
+ }
+
+ // JSON tokenizer
+ if (normLang === 'json') {
+ const jsonRe = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/g;
+ let out = '', last = 0, m;
+ while ((m = jsonRe.exec(code)) !== null) {
+ if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+ if (m[1] && m[2]) out += `<span class="aol-property">${escapeHtml(m[1])}</span>${escapeHtml(m[2])}`;
+ else if (m[1]) out += `<span class="aol-string">${escapeHtml(m[1])}</span>`;
+ else if (m[3]) out += `<span class="aol-keyword">${escapeHtml(m[3])}</span>`;
+ else out += `<span class="aol-number">${escapeHtml(m[0])}</span>`;
+ last = jsonRe.lastIndex;
+ }
+ if (last < code.length) out += escapeHtml(code.slice(last));
+ return out;
+ }
+
+ // CSS tokenizer
+ if (normLang === 'css') {
+ const cssRe = /(\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(@[a-zA-Z-]+)|([a-zA-Z-]+)(\s*:)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|em|rem|%|vh|vw|s|ms|deg)?\b)/g;
+ let out = '', last = 0, m;
+ while ((m = cssRe.exec(code)) !== null) {
+ if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+ if (m[1]) out += `<span class="aol-comment">${escapeHtml(m[1])}</span>`;
+ else if (m[2]) out += `<span class="aol-string">${escapeHtml(m[2])}</span>`;
+ else if (m[3]) out += `<span class="aol-keyword">${escapeHtml(m[3])}</span>`;
+ else if (m[4]) out += `<span class="aol-property">${escapeHtml(m[4])}</span>${escapeHtml(m[5])}`;
+ else if (m[6]) out += `<span class="aol-number">${escapeHtml(m[6])}</span>`;
+ last = cssRe.lastIndex;
+ }
+ if (last < code.length) out += escapeHtml(code.slice(last));
+ return out;
+ }
+
+ // General-purpose tokenizer (JS/TS, Java, Python, SQL, Bash)
+ const kwSets = {
+ javascript: new Set(['const','let','var','function','return','if','else','for','while','do','switch','case','break','continue','default','class','extends','new','this','super','import','export','from','as','async','await','try','catch','finally','throw','typeof','instanceof','in','of','void','delete','true','false','null','undefined','interface','type','enum','implements','public','private','protected','readonly']),
+ typescript: new Set(['const','let','var','function','return','if','else','for','while','do','switch','case','break','continue','default','class','extends','new','this','super','import','export','from','as','async','await','try','catch','finally','throw','typeof','instanceof','in','of','void','delete','true','false','null','undefined','interface','type','enum','implements','public','private','protected','readonly','string','number','boolean','any','unknown','never']),
+ java: new Set(['public','private','protected','class','interface','enum','extends','implements','static','final','void','return','if','else','for','while','do','switch','case','break','continue','default','new','this','super','import','package','try','catch','finally','throw','throws','boolean','byte','char','short','int','long','float','double','true','false','null','abstract','synchronized','volatile','record','var']),
+ python: new Set(['def','class','return','if','elif','else','for','while','break','continue','pass','import','from','as','try','except','finally','raise','with','yield','lambda','and','or','not','in','is','None','True','False','async','await','global','nonlocal']),
+ sql: new Set(['SELECT','FROM','WHERE','INSERT','INTO','VALUES','UPDATE','SET','DELETE','CREATE','TABLE','ALTER','DROP','JOIN','INNER','LEFT','RIGHT','OUTER','ON','GROUP','BY','ORDER','ASC','DESC','HAVING','LIMIT','OFFSET','AS','AND','OR','NOT','NULL','IS','IN','LIKE','DISTINCT','PRIMARY','KEY','FOREIGN','REFERENCES']),
+ bash: new Set(['if','then','else','elif','fi','for','in','do','done','while','case','esac','function','return','local','export','echo','cd','ls','grep','awk','sed','cat','curl','git','npm','node','docker','sudo','chmod','mkdir','rm','cp','mv'])
+ };
+ const kw = kwSets[normLang] || kwSets.javascript;
+ const isSql = normLang === 'sql';
+ const commentPart = (normLang === 'python' || normLang === 'bash')
+ ? '(#[^\\n]*)'
+ : (isSql ? '(--[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)' : '(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)');
+
+ const tokenRe = new RegExp(
+ `${commentPart}|(\`(?:\\\\.|[^\`\\\\])*\`|"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*')|(@[A-Za-z_][\\w.]*)|\\b(\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?[fFdDlL]?)\\b|\\b([A-Za-z_$][\\w$]*)\\b(\\s*\\()?|([+\\-*/%=!<>&|^~?:]+)`,
+ 'g'
+ );
+
+ let out = '', last = 0, m;
+ while ((m = tokenRe.exec(code)) !== null) {
+ if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+ const [full, comment, str, annotation, num, ident, callParen, op] = m;
+ if (comment) {
+ out += `<span class="aol-comment">${escapeHtml(comment)}</span>`;
+ } else if (str) {
+ out += `<span class="aol-string">${escapeHtml(str)}</span>`;
+ } else if (annotation) {
+ out += `<span class="aol-type">${escapeHtml(annotation)}</span>`;
+ } else if (num) {
+ out += `<span class="aol-number">${escapeHtml(num)}</span>`;
+ } else if (ident) {
+ const checkIdent = isSql ? ident.toUpperCase() : ident;
+ if (kw.has(checkIdent)) {
+ out += `<span class="aol-keyword">${escapeHtml(ident)}</span>${callParen ? escapeHtml(callParen) : ''}`;
+ } else if (callParen) {
+ out += `<span class="aol-function">${escapeHtml(ident)}</span>${escapeHtml(callParen)}`;
+ } else if (/^[A-Z][A-Za-z0-9_]*$/.test(ident) && !isSql) {
+ out += `<span class="aol-type">${escapeHtml(ident)}</span>`;
+ } else {
+ out += escapeHtml(ident);
+ }
+ } else if (op) {
+ out += `<span class="aol-operator">${escapeHtml(op)}</span>`;
+ } else {
+ out += escapeHtml(full);
+ }
+ last = tokenRe.lastIndex;
+ }
+ if (last < code.length) out += escapeHtml(code.slice(last));
+ return out;
+ }
+
+ function parseRgbColor(colorStr) {
+ if (!colorStr) return null;
+ const s = colorStr.trim().toLowerCase();
+ if (s === 'transparent' || s === 'inherit' || s === 'initial' || s === 'none') return null;
+ const hex = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+ if (hex) {
+ let h = hex[1];
+ if (h.length === 3) h = h.split('').map(c => c + c).join('');
+ return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+ }
+ const rgb = s.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+ if (rgb) return { r: +rgb[1], g: +rgb[2], b: +rgb[3] };
+ return null;
+ }
+
+ function getLuminance(rgb) {
+ return (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
+ }
+
+ function adjustColorForLightBg(colorStr, fromDarkTheme) {
+ const rgb = parseRgbColor(colorStr);
+ if (!rgb) return colorStr;
+ const lum = getLuminance(rgb);
+ if (fromDarkTheme && lum > 0.62) {
+ const factor = lum > 0.82 ? 0.32 : 0.58;
+ return `rgb(${Math.round(rgb.r * factor)}, ${Math.round(rgb.g * factor)}, ${Math.round(rgb.b * factor)})`;
+ }
+ return `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+ }
+
+ function sanitizePastedCodeHtml(htmlStr) {
+ const parser = new DOMParser();
+ const doc = parser.parseFromString(htmlStr, 'text/html');
+ const root = doc.body;
+ if (!root) return null;
+
+ let fromDarkTheme = false;
+ let hasStyledColor = false;
+ root.querySelectorAll('*').forEach(el => {
+ const bg = parseRgbColor(el.style?.backgroundColor);
+ if (bg && getLuminance(bg) < 0.45) fromDarkTheme = true;
+ if (el.style?.color || el.getAttribute('color')) hasStyledColor = true;
+ });
+ if (!hasStyledColor) return null;
+
+ const frag = document.createDocumentFragment();
+ const walk = (node, inheritedStyle = {}) => {
+ if (node.nodeType === 3) {
+ const txt = node.nodeValue.replace(/\r\n?/g, '\n').replace(/\u00A0/g, ' ');
+ if (!txt) return;
+ if (inheritedStyle.color || inheritedStyle.bold || inheritedStyle.italic) {
+ const span = document.createElement('span');
+ if (inheritedStyle.color) span.style.color = inheritedStyle.color;
+ if (inheritedStyle.bold) span.style.fontWeight = '700';
+ if (inheritedStyle.italic) span.style.fontStyle = 'italic';
+ span.textContent = txt;
+ frag.appendChild(span);
+ } else {
+ frag.appendChild(document.createTextNode(txt));
+ }
+ return;
+ }
+ if (node.nodeType !== 1) return;
+ const tag = node.tagName.toLowerCase();
+ if (tag === 'br') {
+ frag.appendChild(document.createTextNode('\n'));
+ return;
+ }
+
+ const nextStyle = { ...inheritedStyle };
+ const rawColor = node.style?.color || node.getAttribute('color');
+ if (rawColor) nextStyle.color = adjustColorForLightBg(rawColor, fromDarkTheme);
+ const fw = (node.style?.fontWeight || '').toLowerCase();
+ if (tag === 'b' || tag === 'strong' || fw === 'bold' || parseInt(fw, 10) >= 600) nextStyle.bold = true;
+ const fs = (node.style?.fontStyle || '').toLowerCase();
+ if (tag === 'i' || tag === 'em' || fs === 'italic') nextStyle.italic = true;
+
+ const isBlock = tag === 'div' || tag === 'p' || tag === 'li';
+ if (isBlock && frag.childNodes.length > 0) {
+ const last = frag.lastChild;
+ const lastTxt = last?.textContent || '';
+ if (!lastTxt.endsWith('\n')) frag.appendChild(document.createTextNode('\n'));
+ }
+
+ const children = Array.from(node.childNodes);
+ if (isBlock && children.length === 1 && children[0].nodeName === 'BR') {
+ frag.appendChild(document.createTextNode('\n'));
+ return;
+ }
+ children.forEach((child, idx) => {
+ if (isBlock && idx === children.length - 1 && children.length > 1 && child.nodeName === 'BR') return;
+ walk(child, nextStyle);
+ });
+ };
+
+ Array.from(root.childNodes).forEach(n => walk(n));
+ return frag;
+ }
+
+ function applySyntaxHighlightToCodeBlock(container, force = false) {
+ if (!container) return;
+ const body = container.querySelector('.code-block-body');
+ if (!body) return;
+ if (!force && container.dataset.pastedColors === 'true') return;
+
+ const isFocused = document.activeElement === body || body.contains(document.activeElement);
+ const caretOffset = isFocused ? getCaretCharacterOffsetWithin(body) : null;
+
+ const tabName = (container.querySelector('.code-block-tab')?.textContent || '').trim();
+ const rawCode = extractCodeBlockText(body);
+ const lang = detectCodeLanguage(tabName, container.dataset.lang || 'auto', rawCode);
+
+ if (force) delete container.dataset.pastedColors;
+ body.innerHTML = highlightCodeToHtml(rawCode, lang);
+
+ if (isFocused && caretOffset !== null) {
+ setCaretCharacterOffsetWithin(body, caretOffset);
+ }
+ }
+
  function normalizeCodeBlocks() {
  richInput.querySelectorAll('.code-block-container').forEach(c => {
  c.setAttribute('contenteditable', 'false');
+ c.querySelectorAll('.code-block-drag-grip, .code-block-viz-pill, .code-block-tab-badge').forEach(el => el.setAttribute('data-html2canvas-ignore', 'true'));
  applyCodeBlockStyles(c);
+ applySyntaxHighlightToCodeBlock(c, false);
  });
  }
  function applyCodeBlockStyles(container) {
@@ -3413,12 +4323,16 @@ public class OrderController {
  badge.setAttribute('contenteditable', 'false');
  header.appendChild(badge);
  }
+ badge.setAttribute('data-html2canvas-ignore', 'true');
  if (tg === 'none') {
  badge.className = 'code-block-tab-badge badge-none';
  badge.textContent = 'No Tab';
  } else {
  badge.className = 'code-block-tab-badge badge-group';
- badge.textContent = tg.replace('group-', 'Tab Group ');
+ const ord = container.dataset.tabOrder ? ` #${container.dataset.tabOrder}` : '';
+ const pin = container.dataset.tabAnchor === 'true' ? ' 📌' : '';
+ const star = container.dataset.tabDefault === 'true' ? ' ★' : '';
+ badge.textContent = `${formatTabGroupLabel(tg)}${ord}${pin}${star}`;
  }
  }
  }
@@ -3427,7 +4341,7 @@ public class OrderController {
  const c = document.createElement('div'); c.className = 'code-block-container'; c.setAttribute('contenteditable', 'false');
  c.dataset.flow = 'side-by-side'; c.dataset.lang = 'auto'; c.dataset.fontSize = '12'; c.dataset.wrap = 'true';
  c.dataset.customWidth = `${Math.max(180, Math.floor((getInnerEditorWidth() - 16) / 2))}`;
- c.innerHTML = `<div class="code-block-header" contenteditable="false"><span class="code-block-drag-grip" contenteditable="false">⠿</span><div class="code-block-tab" contenteditable="true" spellcheck="false">snippet.js</div><div class="code-block-header-spacer"></div></div><div class="code-block-body" contenteditable="true" spellcheck="false"></div>`;
+ c.innerHTML = `<div class="code-block-header" contenteditable="false"><span class="code-block-drag-grip" contenteditable="false" data-html2canvas-ignore="true">⠿</span><div class="code-block-tab" contenteditable="true" spellcheck="false">snippet.js</div><div class="code-block-header-spacer"></div></div><div class="code-block-body" contenteditable="true" spellcheck="false"></div>`;
  insertNodeAtCursor(c); applyCodeBlockStyles(c); selectCodeBlock(c); if (currentMode === 'docusaurus-md') refreshDocusaurusMdTabSummary(); refreshOverlayHandles(); updateDimensionsBadge(); scheduleAutoSave();
  }
  function selectCodeBlock(c) {
@@ -3438,12 +4352,29 @@ public class OrderController {
  codeLangSelect.value = c.dataset.lang || 'auto';
  codeFontSizeNumber.value = c.dataset.fontSize || 12;
  codeWrapCheck.checked = c.dataset.wrap !== 'false';
- if (codeTabGroupSelect) codeTabGroupSelect.value = c.dataset.tabGroup || 'auto';
+ syncTabGroupSelectOptions();
+ const tgVal = c.dataset.tabGroup || 'auto';
+ if (codeTabGroupSelect) codeTabGroupSelect.value = tgVal;
+ const isNamed = isNamedTabGroup(tgVal);
+ if (codeTabAdvancedWrap) codeTabAdvancedWrap.classList.toggle('hidden', !isNamed);
+ if (isNamed) {
+ const members = getOrderedGroupMembers(tgVal, richInput);
+ const idx = members.findIndex(m => m.el === c);
+ const anchor = resolveGroupAnchor(members);
+ if (codeTabOrderNumber) codeTabOrderNumber.value = c.dataset.tabOrder || String(idx >= 0 ? idx + 1 : 1);
+ if (codeTabAnchorCheck) codeTabAnchorCheck.checked = !!(anchor && anchor.el === c);
+ if (codeTabDefaultCheck) codeTabDefaultCheck.checked = c.dataset.tabDefault === 'true';
+ }
  positionCodeResizeHandle();
  }
  function deselectCodeBlock() { if (activeCodeBlock) { activeCodeBlock.classList.remove('active-code-block'); activeCodeBlock = null; } codeInspector.classList.remove('active'); codeResizeHandles.forEach(h => h.style.display = 'none'); }
  function positionCodeResizeHandle() { if (!activeCodeBlock || !isCardCanvasMode() || !richInput.contains(activeCodeBlock)) { codeResizeHandles.forEach(h => h.style.display = 'none'); return; } positionAllFourCorners(codeResizeHandles, activeCodeBlock.getBoundingClientRect(), 6.5); }
- function rehighlightActiveCodeBlock() { showStatusMessage('Code ready for export.'); }
+ function rehighlightActiveCodeBlock() {
+ if (!activeCodeBlock) return;
+ applySyntaxHighlightToCodeBlock(activeCodeBlock, true);
+ scheduleAutoSave();
+ showStatusMessage('Applied Atom One Light syntax highlight.');
+ }
  function deleteActiveCodeBlock() { if (!activeCodeBlock) return; activeCodeBlock.remove(); deselectCodeBlock(); if (currentMode === 'docusaurus-md') refreshDocusaurusMdTabSummary(); scheduleAutoSave(); }
 
  /* =========================================================================
@@ -3465,6 +4396,7 @@ public class OrderController {
  function updateDimensionsBadge() { if (isCardCanvasMode()) dimensionsBadge.textContent = `${parseIntOrDefault(cardWidth.value, 760)}px × ${richPreviewCard.offsetHeight}px`; }
  function syncFooterUI() {
  const show = footerToggle.checked; footerControls.classList.toggle('hidden', !show); cardFooter.classList.toggle('visible', show);
+ cardFooter.style.display = show ? 'block' : 'none';
  cardFooter.style.textAlign = footerAlignSelect.value; cardFooter.style.color = footerTextColor.value;
  cardFooter.style.padding = `10px ${parseIntOrDefault(sidePadding.value, 22)}px`;
  }
@@ -3567,8 +4499,14 @@ public class OrderController {
  }
 
  function dataUrlToBlob(dataUrl) {
- const [header, base64] = dataUrl.split(',');
- const mimeMatch = header.match(/data:(image\/[a-zA-Z0-9.+-]+);base64/);
+ if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.includes(',') || dataUrl === 'data:,') {
+ throw new Error('Invalid or empty image data URL.');
+ }
+ const commaIdx = dataUrl.indexOf(',');
+ const header = dataUrl.slice(0, commaIdx);
+ const base64 = dataUrl.slice(commaIdx + 1);
+ if (!base64) throw new Error('Empty base64 image payload.');
+ const mimeMatch = header.match(/data:(image\/[a-zA-Z0-9.+-]+);base64/i);
  const mime = mimeMatch ? mimeMatch[1] : 'image/png';
  const ext = mime === 'image/jpeg' ? 'jpg' : mime === 'image/webp' ? 'webp' : mime === 'image/svg+xml' ? 'svg' : 'png';
  const binary = atob(base64);
@@ -3615,7 +4553,7 @@ public class OrderController {
  const assets = [];
  imgs.forEach((img, index) => {
  const src = img.getAttribute('src') || '';
- if (!src.startsWith('data:image/')) return;
+ if (!src.startsWith('data:image/') || !src.includes(',')) return;
  const jpgConv = imageElementToHighQualityJpg(liveImgs[index], 0.96);
  const fallback = jpgConv ? null : dataUrlToBlob(src);
  const blob = jpgConv ? jpgConv.blob : fallback.blob;
@@ -3760,11 +4698,47 @@ public class OrderController {
  return '`'.repeat(maxLen + 1);
  }
 
- function renderCodeBlocksAsTabs(containers) {
+ function extractCodeBlockText(bodyEl) {
+ if (!bodyEl) return '';
+ let result = '';
+ const walk = node => {
+ if (node.nodeType === 3) {
+ result += node.nodeValue.replace(/\u00A0/g, ' ').replace(/\u200B/g, '');
+ return;
+ }
+ if (node.nodeType !== 1) return;
+ const tag = node.tagName.toLowerCase();
+ if (tag === 'br') {
+ result += '\n';
+ return;
+ }
+ const isBlock = tag === 'div' || tag === 'p' || tag === 'li' || tag === 'pre';
+ if (isBlock && result.length > 0 && !result.endsWith('\n')) {
+ result += '\n';
+ }
+ const children = Array.from(node.childNodes);
+ if (isBlock && children.length === 1 && children[0].nodeType === 1 && children[0].tagName.toLowerCase() === 'br') {
+ result += '\n';
+ return;
+ }
+ children.forEach((child, idx) => {
+ if (isBlock && idx === children.length - 1 && children.length > 1 && child.nodeType === 1 && child.tagName.toLowerCase() === 'br') {
+ return;
+ }
+ walk(child);
+ });
+ };
+ Array.from(bodyEl.childNodes).forEach(walk);
+ return result.replace(/\r\n?/g, '\n').replace(/\n+$/, '');
+ }
+
+ function renderCodeBlocksAsTabs(containers, syncGroupId = '') {
  const usedValues = new Set();
+ const explicitDefaultIdx = containers.findIndex(c => c.dataset.tabDefault === 'true');
+ const defaultIdx = explicitDefaultIdx >= 0 ? explicitDefaultIdx : 0;
  const items = containers.map((container, idx) => {
  const tabName = (container.querySelector('.code-block-tab')?.textContent || `File ${idx + 1}`).trim();
- const body = (container.querySelector('.code-block-body')?.textContent || '').replace(/\r\n/g, '\n');
+ const body = extractCodeBlockText(container.querySelector('.code-block-body'));
  const lang = detectCodeLanguage(tabName, container.dataset.lang || 'auto', body);
  const fence = getSafeCodeFence(body);
  const baseVal = sanitizeTabValue(tabName, idx);
@@ -3773,14 +4747,16 @@ public class OrderController {
  while (usedValues.has(value)) value = `${baseVal}-${suffix++}`;
  usedValues.add(value);
  const safeLabel = tabName.replace(/"/g, '\\"');
- return [`  <TabItem value="${value}" label="${safeLabel}"${idx === 0 ? ' default' : ''}>`, '', `${fence}${lang}${tabName ? ` title="${safeLabel}"` : ''}`, body, fence, '', '  </TabItem>'].join('\n');
+ return [`  <TabItem value="${value}" label="${safeLabel}"${idx === defaultIdx ? ' default' : ''}>`, '', `${fence}${lang}${tabName ? ` title="${safeLabel}"` : ''}`, body, fence, '', '  </TabItem>'].join('\n');
  });
- return `<Tabs>\n${items.join('\n')}\n</Tabs>`;
+ const safeSync = (syncGroupId || '').trim().replace(/"/g, '\\"');
+ const openTag = safeSync ? `<Tabs groupId="${safeSync}">` : '<Tabs>';
+ return `${openTag}\n${items.join('\n')}\n</Tabs>`;
  }
 
  function renderCodeBlockToMdx(container) {
  const tab = (container.querySelector('.code-block-tab')?.textContent || '').trim();
- const body = (container.querySelector('.code-block-body')?.textContent || '').replace(/\r\n/g, '\n');
+ const body = extractCodeBlockText(container.querySelector('.code-block-body'));
  const lang = detectCodeLanguage(tab, container.dataset.lang || 'auto', body);
  const fence = getSafeCodeFence(body);
  const safeTab = tab.replace(/"/g, '\\"');
@@ -3965,12 +4941,12 @@ public class OrderController {
  return [`| ${hdr.join(' | ')} |`, `| ${hdr.map(() => sep).join(' | ')} |`, ...rows.slice(1).map(r => `| ${toCells(r).join(' | ')} |`)].join('\n');
  }
 
- function renderMasonryToMdx(grid, meta) {
+ function renderMasonryToMdx(grid, meta, tabContext = null) {
  const cols = Array.from(grid.querySelectorAll(':scope > .masonry-col'));
  let nestedTabs = false;
  const colParts = [];
  cols.forEach(col => {
- const res = convertNodeToMarkdown(col, meta);
+ const res = convertNodeToMarkdown(col, meta, tabContext);
  if (res.usesTabs) nestedTabs = true;
  if (res.markdown && res.markdown.trim()) colParts.push(res.markdown.trim());
  });
@@ -4063,7 +5039,54 @@ public class OrderController {
  .filter(Boolean);
  }
 
- function convertNodeToMarkdown(rootEl, meta) {
+ function buildNamedTabContext(rootEl, groupTabsEnabled) {
+ const anchorMap = new Map();
+ const consumedUids = new Set();
+ const taggedEls = [];
+ const blocks = getAllCanvasCodeBlocks(rootEl);
+ const grouped = new Map();
+
+ blocks.forEach((el, domIndex) => {
+ const uid = `tb-${domIndex}`;
+ el.dataset.tabUid = uid;
+ taggedEls.push(el);
+ const tg = (el.dataset.tabGroup || 'auto').trim();
+ if (groupTabsEnabled && isNamedTabGroup(tg)) {
+ if (!grouped.has(tg)) grouped.set(tg, []);
+ const ordRaw = parseInt(el.dataset.tabOrder, 10);
+ grouped.get(tg).push({
+ el,
+ uid,
+ domIndex,
+ order: Number.isNaN(ordRaw) ? 999999 : ordRaw,
+ isAnchor: el.dataset.tabAnchor === 'true',
+ isDefault: el.dataset.tabDefault === 'true'
+ });
+ }
+ });
+
+ grouped.forEach((members, groupName) => {
+ if (members.length < 2) return;
+ const ordered = [...members].sort((a, b) => (a.order - b.order) || (a.domIndex - b.domIndex));
+ const anchor = resolveGroupAnchor(members);
+ const syncId = ordered.map(m => (m.el.dataset.tabSyncId || '').trim()).find(Boolean) || '';
+ anchorMap.set(anchor.uid, {
+ groupName,
+ containers: ordered.map(m => m.el),
+ syncGroupId: syncId
+ });
+ members.forEach(m => {
+ if (m.uid !== anchor.uid) consumedUids.add(m.uid);
+ });
+ });
+
+ return { anchorMap, consumedUids, taggedEls };
+ }
+
+ function convertNodeToMarkdown(rootEl, meta, tabContext = null) {
+ const isRootCall = !tabContext;
+ const ctx = tabContext || buildNamedTabContext(rootEl, !!(meta && meta.groupTabs));
+ try {
  const parts = [];
  const nodes = Array.from(rootEl.childNodes).filter(n => {
  if (n.nodeType === 1) return true;
@@ -4137,8 +5160,18 @@ public class OrderController {
  const tag = el.tagName.toLowerCase();
 
  if (el.classList.contains('code-block-container')) {
+ const uid = el.dataset.tabUid;
+ if (uid && ctx.consumedUids.has(uid)) {
+ continue;
+ }
+ if (uid && ctx.anchorMap.has(uid)) {
+ const gInfo = ctx.anchorMap.get(uid);
+ usesTabs = true;
+ pushBlock(renderCodeBlocksAsTabs(gInfo.containers, gInfo.syncGroupId));
+ continue;
+ }
  const tabGroup = el.dataset.tabGroup || 'auto';
- if (meta.groupTabs && tabGroup !== 'none') {
+ if (meta.groupTabs && tabGroup === 'auto') {
  const group = [el];
  let scan = i + 1;
  while (scan < nodes.length) {
@@ -4147,7 +5180,7 @@ public class OrderController {
  continue;
  }
  const nextEl = nodes[scan];
- if (nextEl.nodeType === 1 && nextEl.classList.contains('code-block-container') && (nextEl.dataset.tabGroup || 'auto') === tabGroup) {
+ if (nextEl.nodeType === 1 && nextEl.classList.contains('code-block-container') && (nextEl.dataset.tabGroup || 'auto') === 'auto' && !(nextEl.dataset.tabUid && ctx.consumedUids.has(nextEl.dataset.tabUid))) {
  group.push(nextEl);
  i = scan;
  scan++;
@@ -4167,7 +5200,7 @@ public class OrderController {
  const rawCode = (codeEl ? codeEl.textContent : el.textContent || '').replace(/\r\n/g, '\n').trimEnd();
  if (rawCode) pushBlock(`\`\`\`\n${rawCode}\n\`\`\``);
  } else if (el.classList.contains('masonry-grid')) {
- const res = renderMasonryToMdx(el, meta);
+ const res = renderMasonryToMdx(el, meta, ctx);
  if (res.usesTabs) usesTabs = true;
  if (res.mdx) pushBlock(res.mdx);
  } else if (tag === 'table') {
@@ -4201,7 +5234,7 @@ public class OrderController {
 
  if (!lines.length) {
  if (hasNestedBlocks || el.querySelector('div, p, img')) {
- const nestedRes = convertNodeToMarkdown(el, meta);
+ const nestedRes = convertNodeToMarkdown(el, meta, ctx);
  if (nestedRes.usesTabs) usesTabs = true;
  if (nestedRes.markdown) pushBlock(nestedRes.markdown);
  }
@@ -4236,7 +5269,7 @@ public class OrderController {
  if (otherBlocks.length) {
  const tmp = document.createElement('div');
  otherBlocks.forEach(b => tmp.appendChild(b.cloneNode(true)));
- const extraRes = convertNodeToMarkdown(tmp, meta);
+ const extraRes = convertNodeToMarkdown(tmp, meta, ctx);
  if (extraRes.usesTabs) usesTabs = true;
  if (extraRes.markdown) pushBlock(extraRes.markdown);
  }
@@ -4260,6 +5293,11 @@ public class OrderController {
  }
  }
  return { markdown, usesTabs };
+ } finally {
+ if (isRootCall && ctx && ctx.taggedEls) {
+ ctx.taggedEls.forEach(el => { delete el.dataset.tabUid; });
+ }
+ }
  }
 
  function buildEofSourceImageBlock(altText, publicPath) {
@@ -6065,15 +7103,16 @@ public class OrderController {
  showStatusMessage('Could not capture current card image.');
  return;
  }
- const dataUrl = renderedCanvas.toDataURL('image/jpeg', 0.96);
+ const { dataUrl } = await canvasToBlobSafe(renderedCanvas, 'image/jpeg', 0.96, true);
  const base = sanitizeFilename(exportFileName.value || titleText.textContent) || 'current-card';
  setImageToMdProgress(false);
  loadImageToMdFromDataUrl(dataUrl, `${base}.jpg`, 0);
  } catch (err) {
+ console.error('Capture current card image failed:', err);
  setImageToMdProgress(false);
- showStatusMessage('Failed to capture current card image.');
+ showStatusMessage(`Failed to capture current card image: ${formatImageExportError(err)}`, 6000);
  } finally {
- if (btn) { btn.disabled = false; btn.textContent = '🖼️ Use Current Image'; }
+ if (btn) { btn.disabled = false; btn.textContent = '🖼️ Capture Current Card Image'; }
  }
  }
 
@@ -6220,22 +7259,25 @@ public class OrderController {
  }
 
  let cardRenderWarn = '';
+ let cardImgCount = 0;
  if (!isImgToMd && (meta.includeCardPng || meta.showSourceImageEof)) {
  try {
  const c = await generateExportCanvas();
  if (c) {
- const jpgBlob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.96))
- || dataUrlToBlob(c.toDataURL('image/jpeg', 0.96)).blob;
+ const { blob: jpgBlob } = await canvasToBlobSafe(c, 'image/jpeg', 0.96, false);
  zip.file(meta.staticFolder, jpgBlob);
+ cardImgCount = 1;
  }
  } catch (err) {
- cardRenderWarn = ' (card screenshot skipped)';
+ console.error('ZIP card screenshot failed:', err);
+ cardRenderWarn = ` (card screenshot skipped: ${formatImageExportError(err)})`;
  }
  }
 
  const zipBlob = await zip.generateAsync({ type: 'blob' });
  triggerBlobDownload(zipBlob, `${meta.baseName}-docusaurus.zip`);
- showStatusMessage(`Exported ${meta.baseName}-docusaurus.zip (${assets.length} img)${cardRenderWarn}`);
+ const imgSummary = isImgToMd ? `${assets.length} img` : `${assets.length} inline + ${cardImgCount} card img`;
+ showStatusMessage(`Exported ${meta.baseName}-docusaurus.zip (${imgSummary})${cardRenderWarn}`, cardRenderWarn ? 6500 : 3500);
  }
 
  /* =========================================================================
@@ -6257,40 +7299,586 @@ public class OrderController {
  downloadBtn.textContent = `Download ${label} Image`;
  exportFileExtBadge.textContent = `.${ext}`;
  }
+ const HTML2CANVAS_CDNS = [
+ { url: 'https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.11/dist/html2canvas-pro.min.js', isPro: true },
+ { url: 'https://cdn.jsdelivr.net/npm/html2canvas-pro/dist/html2canvas-pro.min.js', isPro: true },
+ { url: 'https://unpkg.com/html2canvas-pro/dist/html2canvas-pro.min.js', isPro: true },
+ { url: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', isPro: false }
+ ];
+ const UNSUPPORTED_COLOR_FN_RE = /(?:^|[^a-zA-Z0-9_-])(?:oklch|oklab|lch|lab|color-mix|color)\s*\(/i;
+ const UNSUPPORTED_COLOR_ERR_RE = /unsupported color function|oklch|oklab|color-mix|\blch\(|\blab\(/i;
+ const COLOR_SYNC_PROPS = [
+ ['color', 'color'],
+ ['backgroundColor', 'background-color'],
+ ['borderTopColor', 'border-top-color'],
+ ['borderRightColor', 'border-right-color'],
+ ['borderBottomColor', 'border-bottom-color'],
+ ['borderLeftColor', 'border-left-color'],
+ ['outlineColor', 'outline-color'],
+ ['textDecorationColor', 'text-decoration-color'],
+ ['caretColor', 'caret-color'],
+ ['columnRuleColor', 'column-rule-color'],
+ ['fill', 'fill'],
+ ['stroke', 'stroke'],
+ ['boxShadow', 'box-shadow'],
+ ['textShadow', 'text-shadow'],
+ ['backgroundImage', 'background-image']
+ ];
+
+ function formatImageExportError(err) {
+ if (!err) return 'Unknown error';
+ if (err.name === 'SecurityError') {
+ return 'External image without CORS blocked export. Re-upload the image locally instead of pasting a web URL.';
+ }
+ return err.message || 'Unknown error';
+ }
+
+ function detectHtml2CanvasPro() {
+ if (window.__genxHtml2CanvasIsPro === true) return true;
+ const scripts = Array.from(document.querySelectorAll('script[src]'));
+ return scripts.some(s => /html2canvas-pro/i.test(s.getAttribute('src') || ''));
+ }
+
+ function loadScriptWithTimeout(url, timeoutMs = 10000) {
+ return new Promise((resolve, reject) => {
+ const s = document.createElement('script');
+ let settled = false;
+ const done = (fn, arg) => {
+ if (settled) return;
+ settled = true;
+ clearTimeout(timer);
+ fn(arg);
+ };
+ const timer = setTimeout(() => {
+ s.remove();
+ done(reject, new Error(`Timed out loading ${url}`));
+ }, timeoutMs);
+ s.src = url;
+ s.crossOrigin = 'anonymous';
+ s.onload = () => done(resolve, true);
+ s.onerror = () => {
+ s.remove();
+ done(reject, new Error(`Failed to load ${url}`));
+ };
+ document.head.appendChild(s);
+ });
+ }
+
+ async function ensureHtml2CanvasLoaded() {
+ if (typeof window.html2canvas === 'function') {
+ if (!window.__genxHtml2CanvasIsPro && detectHtml2CanvasPro()) {
+ window.__genxHtml2CanvasIsPro = true;
+ }
+ return window.html2canvas;
+ }
+ let lastErr = null;
+ for (const cdn of HTML2CANVAS_CDNS) {
+ try {
+ await loadScriptWithTimeout(cdn.url, 10000);
+ if (typeof window.html2canvas === 'function') {
+ window.__genxHtml2CanvasIsPro = !!cdn.isPro;
+ return window.html2canvas;
+ }
+ } catch (err) {
+ lastErr = err;
+ }
+ }
+ throw new Error(lastErr ? `Could not load html2canvas from CDN (${lastErr.message}). Check your internet connection or adblocker.` : 'html2canvas library failed to load.');
+ }
+
+ function convertCssColorToRgba(colorExpr, cache, probeCtx, fallbackColor = 'rgb(51, 51, 51)') {
+ const key = (colorExpr || '').trim();
+ if (!key) return fallbackColor;
+ if (cache.has(key)) return cache.get(key);
+ if (/\bvar\s*\(/i.test(key)) {
+ cache.set(key, fallbackColor);
+ return fallbackColor;
+ }
+ let out = fallbackColor;
+ try {
+ probeCtx.clearRect(0, 0, 1, 1);
+ probeCtx.fillStyle = '#010203';
+ probeCtx.fillStyle = key;
+ if (probeCtx.fillStyle !== '#010203' || key.toLowerCase() === '#010203') {
+ probeCtx.fillRect(0, 0, 1, 1);
+ const d = probeCtx.getImageData(0, 0, 1, 1).data;
+ const a = Math.round((d[3] / 255) * 1000) / 1000;
+ out = a >= 1 ? `rgb(${d[0]}, ${d[1]}, ${d[2]})` : `rgba(${d[0]}, ${d[1]}, ${d[2]}, ${a})`;
+ }
+ } catch (e) {
+ out = fallbackColor;
+ }
+ cache.set(key, out);
+ return out;
+ }
+
+ function replaceUnsupportedColorFuncs(cssText, cache, probeCtx, fallbackColor = 'rgb(51, 51, 51)') {
+ if (!cssText || !UNSUPPORTED_COLOR_FN_RE.test(cssText)) return cssText;
+ const fnRe = /(?:oklch|oklab|lch|lab|color-mix|color)\s*\(/gi;
+ let result = '';
+ let lastIdx = 0;
+ let m;
+ while ((m = fnRe.exec(cssText)) !== null) {
+ const start = m.index;
+ if (start > 0 && /[a-zA-Z0-9_-]/.test(cssText[start - 1])) continue;
+ let depth = 1;
+ let pos = fnRe.lastIndex;
+ while (pos < cssText.length && depth > 0) {
+ const ch = cssText[pos++];
+ if (ch === '(') depth++;
+ else if (ch === ')') depth--;
+ }
+ if (depth !== 0) break;
+ const expr = cssText.slice(start, pos);
+ result += cssText.slice(lastIdx, start) + convertCssColorToRgba(expr, cache, probeCtx, fallbackColor);
+ lastIdx = pos;
+ fnRe.lastIndex = pos;
+ }
+ result += cssText.slice(lastIdx);
+ return result;
+ }
+
+ function sanitizeStylesheetText(cssText, cache, probeCtx) {
+ if (!cssText || !UNSUPPORTED_COLOR_FN_RE.test(cssText)) return cssText;
+ return cssText.replace(/([a-zA-Z-]+\s*:\s*)([^;{}]+)/g, (full, propPart, valPart) => {
+ if (!UNSUPPORTED_COLOR_FN_RE.test(valPart)) return full;
+ const isBgOrShadow = /background|shadow|outline|glow|fill/i.test(propPart);
+ const fallback = isBgOrShadow ? 'transparent' : 'rgb(36, 41, 47)';
+ return propPart + replaceUnsupportedColorFuncs(valPart, cache, probeCtx, fallback);
+ });
+ }
+
+ function sanitizeUnsupportedCssColors(clonedDoc, sourceCard) {
+ const probeCanvas = document.createElement('canvas');
+ probeCanvas.width = 1;
+ probeCanvas.height = 1;
+ const probeCtx = probeCanvas.getContext('2d', { willReadFrequently: true });
+ if (!probeCtx) return;
+ const cache = new Map();
+
+ // 1. Sanitize inline <style> tags (covers :root custom props and pseudo-elements)
+ clonedDoc.querySelectorAll('style').forEach(styleEl => {
+ if (styleEl.textContent && UNSUPPORTED_COLOR_FN_RE.test(styleEl.textContent)) {
+ styleEl.textContent = sanitizeStylesheetText(styleEl.textContent, cache, probeCtx);
+ }
+ });
+
+ // 2. Sanitize same-origin <link rel="stylesheet"> sheets if they contain unsupported color functions
+ try {
+ const sheets = Array.from(clonedDoc.styleSheets || []);
+ sheets.forEach(sheet => {
+ const owner = sheet.ownerNode;
+ if (!owner || owner.tagName !== 'LINK') return;
+ let rules;
+ try { rules = sheet.cssRules; } catch (e) { return; }
+ if (!rules) return;
+ const cssChunks = [];
+ let hasUnsupported = false;
+ for (let i = 0; i < rules.length; i++) {
+ const rt = rules[i].cssText || '';
+ if (UNSUPPORTED_COLOR_FN_RE.test(rt)) hasUnsupported = true;
+ cssChunks.push(rt);
+ }
+ if (hasUnsupported) {
+ const replacement = clonedDoc.createElement('style');
+ replacement.textContent = sanitizeStylesheetText(cssChunks.join('\n'), cache, probeCtx);
+ owner.parentNode?.insertBefore(replacement, owner);
+ owner.disabled = true;
+ }
+ });
+ } catch (e) {}
+
+ // 3. Sanitize inline style attributes across clonedDoc
+ clonedDoc.querySelectorAll('[style]').forEach(el => {
+ const rawStyle = el.getAttribute('style') || '';
+ if (UNSUPPORTED_COLOR_FN_RE.test(rawStyle)) {
+ el.setAttribute('style', sanitizeStylesheetText(rawStyle, cache, probeCtx));
+ }
+ });
+
+ // 4. Copy exact browser-resolved rgb()/rgba() values from live DOM onto cloned card elements
+ const clonedCard = clonedDoc.getElementById('richPreviewCard');
+ const pairs = [];
+ if (clonedDoc.documentElement) pairs.push([document.documentElement, clonedDoc.documentElement]);
+ if (clonedDoc.body) pairs.push([document.body, clonedDoc.body]);
+ if (sourceCard && clonedCard) {
+ pairs.push([sourceCard, clonedCard]);
+ const liveKids = sourceCard.querySelectorAll('*');
+ const clonedKids = clonedCard.querySelectorAll('*');
+ const count = Math.min(liveKids.length, clonedKids.length);
+ for (let i = 0; i < count; i++) {
+ if (liveKids[i].tagName === clonedKids[i].tagName) {
+ pairs.push([liveKids[i], clonedKids[i]]);
+ }
+ }
+ }
+
+ pairs.forEach(([liveEl, clonedEl]) => {
+ const cs = window.getComputedStyle(liveEl);
+ COLOR_SYNC_PROPS.forEach(([jsProp, cssProp]) => {
+ const val = cs[jsProp];
+ if (val && UNSUPPORTED_COLOR_FN_RE.test(val)) {
+ const isBgOrShadow = /background|shadow|outline|fill/i.test(cssProp);
+ const fallback = isBgOrShadow ? 'transparent' : 'rgb(36, 41, 47)';
+ const converted = replaceUnsupportedColorFuncs(val, cache, probeCtx, fallback);
+ clonedEl.style.setProperty(cssProp, converted, 'important');
+ }
+ });
+ });
+ }
+
+ async function waitForCardAssetsReady(cardEl) {
+ if (document.fonts && document.fonts.ready) {
+ await Promise.race([
+ document.fonts.ready.catch(() => {}),
+ new Promise(res => setTimeout(res, 2000))
+ ]);
+ }
+ const imgs = Array.from(cardEl.querySelectorAll('img')).filter(img => !img.complete);
+ if (!imgs.length) return;
+ await Promise.race([
+ Promise.all(imgs.map(img => new Promise(res => {
+ img.addEventListener('load', res, { once: true });
+ img.addEventListener('error', res, { once: true });
+ }))),
+ new Promise(res => setTimeout(res, 3000))
+ ]);
+ }
+
+ async function canvasToBlobSafe(c, mime = 'image/png', quality = undefined, needDataUrl = false) {
+ if (!c || c.width === 0 || c.height === 0) {
+ throw new Error('Rendered canvas is empty (0x0).');
+ }
+ let blob = null;
+ if (typeof c.toBlob === 'function') {
+ blob = await new Promise(res => {
+ try { c.toBlob(res, mime, quality); } catch (e) { res(null); }
+ });
+ }
+ let dataUrl = '';
+ if (needDataUrl || !blob || blob.size === 0) {
+ dataUrl = c.toDataURL(mime, quality);
+ if (!dataUrl || dataUrl === 'data:,' || dataUrl.length < 32) {
+ throw new Error('Canvas export returned empty image data (card may be too tall or contain a blocked external image).');
+ }
+ if (!blob || blob.size === 0) {
+ blob = dataUrlToBlob(dataUrl).blob;
+ }
+ }
+ if (!blob || blob.size === 0) {
+ throw new Error('Encoded image blob is empty (0 bytes).');
+ }
+ return { blob, dataUrl };
+ }
+
+ const EXPORT_SKIP_STYLE_TAGS = new Set(['BR', 'WBR', 'COL', 'COLGROUP', 'SOURCE', 'SCRIPT', 'STYLE']);
+ const EXPORT_EDITOR_ONLY_SELECTOR = '.code-block-viz-pill, .code-block-tab-badge, .code-block-drag-grip';
+ const EXPORT_ACTIVE_CLASSES = ['active-quote', 'active-code-block', 'active-table', 'active-cell', 'selected-img', 'selected-char-line', 'active-masonry', 'drop-target-cell', 'drop-target-col', 'dragging-quote', 'dragging-img'];
+ const EXPORT_STYLE_PROPS = [
+ ['boxSizing', 'box-sizing'],
+ ['display', 'display'],
+ ['position', 'position'],
+ ['float', 'float'],
+ ['clear', 'clear'],
+ ['verticalAlign', 'vertical-align'],
+ ['flexDirection', 'flex-direction'],
+ ['flexWrap', 'flex-wrap'],
+ ['alignItems', 'align-items'],
+ ['justifyContent', 'justify-content'],
+ ['alignSelf', 'align-self'],
+ ['flexGrow', 'flex-grow'],
+ ['flexShrink', 'flex-shrink'],
+ ['flexBasis', 'flex-basis'],
+ ['rowGap', 'row-gap'],
+ ['columnGap', 'column-gap'],
+ ['overflowX', 'overflow-x'],
+ ['overflowY', 'overflow-y'],
+ ['tableLayout', 'table-layout'],
+ ['borderCollapse', 'border-collapse'],
+ ['borderSpacing', 'border-spacing'],
+ ['marginTop', 'margin-top'],
+ ['marginRight', 'margin-right'],
+ ['marginBottom', 'margin-bottom'],
+ ['marginLeft', 'margin-left'],
+ ['paddingTop', 'padding-top'],
+ ['paddingRight', 'padding-right'],
+ ['paddingBottom', 'padding-bottom'],
+ ['paddingLeft', 'padding-left'],
+ ['borderTopLeftRadius', 'border-top-left-radius'],
+ ['borderTopRightRadius', 'border-top-right-radius'],
+ ['borderBottomRightRadius', 'border-bottom-right-radius'],
+ ['borderBottomLeftRadius', 'border-bottom-left-radius'],
+ ['color', 'color'],
+ ['backgroundColor', 'background-color'],
+ ['backgroundImage', 'background-image'],
+ ['boxShadow', 'box-shadow'],
+ ['textShadow', 'text-shadow'],
+ ['opacity', 'opacity'],
+ ['fontFamily', 'font-family'],
+ ['fontSize', 'font-size'],
+ ['fontWeight', 'font-weight'],
+ ['fontStyle', 'font-style'],
+ ['lineHeight', 'line-height'],
+ ['letterSpacing', 'letter-spacing'],
+ ['textAlign', 'text-align'],
+ ['whiteSpace', 'white-space'],
+ ['overflowWrap', 'overflow-wrap'],
+ ['wordBreak', 'word-break'],
+ ['tabSize', 'tab-size'],
+ ['listStyleType', 'list-style-type'],
+ ['listStylePosition', 'list-style-position']
+ ];
+
+ function tagLiveCardForExport(sourceCard) {
+ const map = new Map();
+ const tagged = [];
+ let seq = 0;
+ const assign = el => {
+ const id = String(seq++);
+ el.setAttribute('data-genx-cid', id);
+ map.set(id, el);
+ tagged.push(el);
+ };
+ assign(sourceCard);
+ sourceCard.querySelectorAll('*').forEach(assign);
+ return { map, tagged };
+ }
+
+ function untagLiveCardAfterExport(tagged) {
+ tagged.forEach(el => el.removeAttribute('data-genx-cid'));
+ }
+
+ function ensureClonedCardStylesheets(clonedDoc, sourceCard, cache, probeCtx, sanitizeColors) {
+ const head = clonedDoc.head || clonedDoc.documentElement;
+ if (!head) return;
+ const hasCardRules = Array.from(clonedDoc.querySelectorAll('style')).some(s => (s.textContent || '').includes('#richPreviewCard'));
+ if (hasCardRules) return;
+ const roots = [document];
+ const rootNode = sourceCard.getRootNode && sourceCard.getRootNode();
+ if (rootNode && rootNode !== document) roots.push(rootNode);
+ roots.forEach(root => {
+ root.querySelectorAll('style').forEach(srcStyle => {
+ const css = srcStyle.textContent || '';
+ if (!css.trim()) return;
+ const copy = clonedDoc.createElement('style');
+ copy.textContent = sanitizeColors ? sanitizeStylesheetText(css, cache, probeCtx) : css;
+ head.appendChild(copy);
+ });
+ });
+ }
+
+ function prepareClonedCardForExport(clonedDoc, sourceCard, liveById, cardW, wasHidden, sanitizeColors) {
+ const clonedCard = clonedDoc.getElementById('richPreviewCard');
+ if (!clonedCard) return;
+
+ const probeCanvas = document.createElement('canvas');
+ probeCanvas.width = 1;
+ probeCanvas.height = 1;
+ const probeCtx = probeCanvas.getContext('2d', { willReadFrequently: true });
+ const colorCache = new Map();
+
+ ensureClonedCardStylesheets(clonedDoc, sourceCard, colorCache, probeCtx, sanitizeColors);
+
+ const resolveVal = (cssProp, val) => {
+ if (!val) return val;
+ if (cssProp === 'white-space' && val === 'break-spaces') return 'pre-wrap';
+ if (probeCtx && UNSUPPORTED_COLOR_FN_RE.test(val)) {
+ const isBgOrShadow = /background|shadow|outline|fill/i.test(cssProp);
+ return replaceUnsupportedColorFuncs(val, colorCache, probeCtx, isBgOrShadow ? 'transparent' : 'rgb(36, 41, 47)');
+ }
+ return val;
+ };
+
+ const applyComputedToClone = (liveEl, clonedEl, isRootCard) => {
+ const cs = window.getComputedStyle(liveEl);
+ EXPORT_STYLE_PROPS.forEach(([jsProp, cssProp]) => {
+ if (isRootCard && (cssProp === 'position' || cssProp === 'opacity' || cssProp === 'box-shadow')) return;
+ const rawVal = cs[jsProp];
+ if (!rawVal) return;
+ if (cssProp === 'background-image' && rawVal === 'none') return;
+ if (cssProp === 'box-shadow' && rawVal === 'none') return;
+ if (cssProp === 'text-shadow' && rawVal === 'none') return;
+ clonedEl.style.setProperty(cssProp, resolveVal(cssProp, rawVal), 'important');
+ });
+
+ ['Top', 'Right', 'Bottom', 'Left'].forEach(side => {
+ const lower = side.toLowerCase();
+ const bStyle = cs[`border${side}Style`];
+ const bWidth = cs[`border${side}Width`];
+ const bColor = cs[`border${side}Color`];
+ if (!bStyle || bStyle === 'none' || bWidth === '0px') {
+ clonedEl.style.setProperty(`border-${lower}`, '0px none transparent', 'important');
+ } else {
+ clonedEl.style.setProperty(`border-${lower}-width`, bWidth, 'important');
+ clonedEl.style.setProperty(`border-${lower}-style`, bStyle, 'important');
+ clonedEl.style.setProperty(`border-${lower}-color`, resolveVal(`border-${lower}-color`, bColor), 'important');
+ }
+ });
+
+ if (cs.textDecorationLine && cs.textDecorationLine !== 'none') {
+ clonedEl.style.setProperty('text-decoration-line', cs.textDecorationLine, 'important');
+ if (cs.textDecorationStyle) clonedEl.style.setProperty('text-decoration-style', cs.textDecorationStyle, 'important');
+ if (cs.textDecorationColor) clonedEl.style.setProperty('text-decoration-color', resolveVal('text-decoration-color', cs.textDecorationColor), 'important');
+ }
+
+ if (clonedEl.tagName === 'HR') {
+ clonedEl.style.setProperty('height', '0px', 'important');
+ } else if (clonedEl.tagName === 'IMG') {
+ if (cs.objectFit) clonedEl.style.setProperty('object-fit', cs.objectFit, 'important');
+ }
+
+ clonedEl.style.setProperty('outline', 'none', 'important');
+ };
+
+ const toRemove = [];
+ const footerVisible = cardFooter ? cardFooter.classList.contains('visible') : false;
+
+ // 1. Inline live computed styles onto every cloned element matched by data-genx-cid
+ const allCloned = [clonedCard, ...Array.from(clonedCard.querySelectorAll('*'))];
+ allCloned.forEach(clonedEl => {
+ const isRootCard = clonedEl === clonedCard;
+ const cid = clonedEl.getAttribute('data-genx-cid');
+ clonedEl.removeAttribute('data-genx-cid');
+
+ if (clonedEl.hasAttribute('contenteditable')) clonedEl.setAttribute('contenteditable', 'false');
+ clonedEl.setAttribute('spellcheck', 'false');
+ EXPORT_ACTIVE_CLASSES.forEach(cls => clonedEl.classList.remove(cls));
+
+ if (!isRootCard) {
+ if (clonedEl.matches(EXPORT_EDITOR_ONLY_SELECTOR)) {
+ toRemove.push(clonedEl);
+ return;
+ }
+ if (clonedEl.id === 'cardFooter' && !footerVisible) {
+ toRemove.push(clonedEl);
+ return;
+ }
+ }
+
+ const liveEl = cid ? liveById.get(cid) : null;
+ if (!liveEl) return;
+
+ const cs = window.getComputedStyle(liveEl);
+ if (!isRootCard && (cs.display === 'none' || cs.visibility === 'hidden')) {
+ toRemove.push(clonedEl);
+ return;
+ }
+ if (!isRootCard && EXPORT_SKIP_STYLE_TAGS.has(clonedEl.tagName)) return;
+
+ applyComputedToClone(liveEl, clonedEl, isRootCard);
+ });
+
+ // 2. Remove hidden & editor-only nodes (e.g. .code-block-viz-pill "Standalone" black box, drag grip, hidden footer)
+ toRemove.forEach(el => el.remove());
+
+ // 3. Guarantee clean root card geometry & visibility (especially when captured from hidden tab)
+ clonedCard.classList.remove('hidden', 'docusaurus-tab-viz', 'tab-pick-mode');
+ clonedCard.style.setProperty('width', `${cardW}px`, 'important');
+ clonedCard.style.setProperty('min-width', `${cardW}px`, 'important');
+ clonedCard.style.setProperty('max-width', `${cardW}px`, 'important');
+ clonedCard.style.setProperty('opacity', '1', 'important');
+ clonedCard.style.setProperty('position', wasHidden ? 'static' : 'relative', 'important');
+ clonedCard.style.setProperty('left', 'auto', 'important');
+ clonedCard.style.setProperty('top', 'auto', 'important');
+ clonedCard.style.setProperty('z-index', 'auto', 'important');
+ clonedCard.style.setProperty('transform', 'none', 'important');
+ clonedCard.style.setProperty('box-shadow', 'none', 'important');
+ clonedCard.style.setProperty('outline', 'none', 'important');
+ }
+
  async function generateExportCanvas() {
  if (currentMode === 'image') return (currentImage.src && currentImage.naturalWidth > 0) ? canvas : null;
- if (typeof html2canvas === 'undefined') {
- throw new Error('html2canvas library failed to load. Check your internet connection.');
- }
+ const h2c = await ensureHtml2CanvasLoaded();
+
  deselectAll();
  cardWidthResizeHandle.style.display = 'none';
  const hadTabViz = richPreviewCard.classList.contains('docusaurus-tab-viz');
  if (hadTabViz) richPreviewCard.classList.remove('docusaurus-tab-viz');
+
  const wasHidden = richPreviewCard.classList.contains('hidden');
  const prevStyles = wasHidden ? {
  position: richPreviewCard.style.position,
  left: richPreviewCard.style.left,
  top: richPreviewCard.style.top,
+ opacity: richPreviewCard.style.opacity,
  pointerEvents: richPreviewCard.style.pointerEvents,
  zIndex: richPreviewCard.style.zIndex
  } : null;
+
  if (wasHidden) {
  richPreviewCard.classList.remove('hidden');
  richPreviewCard.style.position = 'fixed';
- richPreviewCard.style.left = '-10000px';
+ richPreviewCard.style.left = '0px';
  richPreviewCard.style.top = '0px';
+ richPreviewCard.style.opacity = '0.01';
  richPreviewCard.style.pointerEvents = 'none';
  richPreviewCard.style.zIndex = '-1';
  void richPreviewCard.offsetHeight;
  }
+
+ const { map: liveById, tagged: taggedLiveNodes } = tagLiveCardForExport(richPreviewCard);
+
+ const runCapture = async (forceSanitizeColors) => {
+ const requestedScale = parseIntOrDefault(exportScaleSelect.value, 2);
+ const cardW = Math.max(1, richPreviewCard.scrollWidth || richPreviewCard.offsetWidth || 760);
+ const cardH = Math.max(1, richPreviewCard.scrollHeight || richPreviewCard.offsetHeight || 600);
+ const maxDim = Math.max(cardW, cardH);
+ const dimScaleLimit = 14000 / maxDim;
+ const areaScaleLimit = Math.sqrt(180000000 / (cardW * cardH));
+ const safeScale = Math.max(0.5, Math.min(requestedScale, Math.floor(Math.min(dimScaleLimit, areaScaleLimit) * 100) / 100));
+
+ const opts = {
+ scale: safeScale,
+ backgroundColor: bgColor.value || '#ffffff',
+ useCORS: true,
+ allowTaint: false,
+ logging: false,
+ scrollX: wasHidden ? 0 : -window.scrollX,
+ scrollY: wasHidden ? 0 : -window.scrollY,
+ windowWidth: Math.max(document.documentElement.clientWidth, cardW + 64),
+ windowHeight: Math.max(document.documentElement.clientHeight, cardH + 64),
+ onclone: clonedDoc => {
+ prepareClonedCardForExport(clonedDoc, richPreviewCard, liveById, cardW, wasHidden, forceSanitizeColors);
+ if (forceSanitizeColors) {
+ sanitizeUnsupportedCssColors(clonedDoc, richPreviewCard);
+ }
+ }
+ };
+ if (wasHidden) {
+ opts.x = 0;
+ opts.y = 0;
+ opts.width = cardW;
+ opts.height = cardH;
+ }
+ const rendered = await h2c(richPreviewCard, opts);
+ if (!rendered || rendered.width === 0 || rendered.height === 0) {
+ throw new Error('Rendered canvas is empty (0x0).');
+ }
+ rendered._genxScaleUsed = safeScale;
+ rendered._genxScaleRequested = requestedScale;
+ return rendered;
+ };
+
  try {
- return await html2canvas(richPreviewCard, { scale: parseIntOrDefault(exportScaleSelect.value, 2), backgroundColor: bgColor.value, useCORS: true });
+ await waitForCardAssetsReady(richPreviewCard);
+ const sanitizeFirst = !window.__genxHtml2CanvasIsPro;
+ try {
+ return await runCapture(sanitizeFirst);
+ } catch (firstErr) {
+ if (!sanitizeFirst && UNSUPPORTED_COLOR_ERR_RE.test(firstErr?.message || '')) {
+ console.warn('Unsupported CSS color detected during capture; retrying with RGB sanitizer...', firstErr);
+ return await runCapture(true);
+ }
+ throw firstErr;
+ }
  } finally {
+ untagLiveCardAfterExport(taggedLiveNodes);
  if (wasHidden) {
  richPreviewCard.classList.add('hidden');
  richPreviewCard.style.position = prevStyles.position;
  richPreviewCard.style.left = prevStyles.left;
  richPreviewCard.style.top = prevStyles.top;
+ richPreviewCard.style.opacity = prevStyles.opacity;
  richPreviewCard.style.pointerEvents = prevStyles.pointerEvents;
  richPreviewCard.style.zIndex = prevStyles.zIndex;
  }
@@ -6304,24 +7892,31 @@ public class OrderController {
  const c = await generateExportCanvas(); if (!c) return null;
  const { mime, label } = getExportMimeAndExt();
  const quality = mime === 'image/png' ? undefined : 0.94;
- const blob = await new Promise(res => c.toBlob(res, mime, quality));
- const dataUrl = c.toDataURL(mime, quality);
+ const { blob, dataUrl } = await canvasToBlobSafe(c, mime, quality, true);
  outputThumbnailImg.src = dataUrl; outputThumbnailImg.style.display = 'block'; outputThumbPlaceholder.style.display = 'none';
- outputThumbInfo.textContent = `${label} · ${c.width}×${c.height}px`;
- return { dataUrl, blob: blob || dataUrlToBlob(dataUrl).blob, width: c.width, height: c.height, label };
+ const scaleNote = (c._genxScaleUsed && c._genxScaleRequested && c._genxScaleUsed < c._genxScaleRequested)
+ ? ` · clamped ${c._genxScaleUsed}x`
+ : '';
+ outputThumbInfo.textContent = `${label} · ${c.width}×${c.height}px${scaleNote}`;
+ return { dataUrl, blob, width: c.width, height: c.height, label };
  } catch (err) {
- showStatusMessage(`Image render failed: ${err?.message || 'Unknown error'}`, 4500);
+ console.error('Image generation failed:', err);
+ const msg = formatImageExportError(err);
+ if (outputThumbInfo) outputThumbInfo.textContent = `Render failed: ${msg}`;
+ showStatusMessage(`Image render failed: ${msg}`, 6000);
  return null;
  } finally { if (showBusy) { refreshThumbBtn.textContent = 'Refresh Preview'; refreshThumbBtn.disabled = false; } }
  }
  async function copyPngToClipboard() {
  try {
  const c = await generateExportCanvas(); if (!c) return;
- const blob = await new Promise(res => c.toBlob(res, 'image/png'));
- if (!blob) throw new Error('Could not encode PNG blob.');
+ const { blob } = await canvasToBlobSafe(c, 'image/png', undefined, false);
  await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
  showStatusMessage('Copied PNG to clipboard.');
- } catch (e) { showStatusMessage('Clipboard image copy unavailable.'); }
+ } catch (err) {
+ console.error('Copy PNG failed:', err);
+ showStatusMessage(`Clipboard image copy unavailable: ${formatImageExportError(err)}`, 4500);
+ }
  }
  function collectProjectState() {
  return {
@@ -6444,7 +8039,38 @@ public class OrderController {
  const sel = window.getSelection();
  if (!sel || !sel.rangeCount || !richInput.contains(sel.anchorNode)) return;
  const anchorEl = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
- if (anchorEl && anchorEl.closest('.code-block-body')) return;
+ const codeBody = anchorEl ? anchorEl.closest('.code-block-body') : null;
+ if (codeBody && richInput.contains(codeBody)) {
+ if (e.key === 'Tab') {
+ e.preventDefault();
+ const range = sel.getRangeAt(0);
+ range.deleteContents();
+ const spaces = document.createTextNode('  ');
+ range.insertNode(spaces);
+ range.setStartAfter(spaces);
+ range.collapse(true);
+ sel.removeAllRanges();
+ sel.addRange(range);
+ scheduleAutoSave();
+ return;
+ }
+ if (e.key === 'Enter') {
+ e.preventDefault();
+ const range = sel.getRangeAt(0);
+ range.deleteContents();
+ const nl = document.createTextNode('\n');
+ range.insertNode(nl);
+ range.setStartAfter(nl);
+ range.collapse(true);
+ sel.removeAllRanges();
+ sel.addRange(range);
+ refreshOverlayHandles();
+ updateDimensionsBadge();
+ scheduleAutoSave();
+ return;
+ }
+ return;
+ }
 
  // Prevent Enter inside <blockquote> from splitting the quote into two separate boxes
  const bq = anchorEl ? anchorEl.closest('blockquote') : null;
@@ -6494,7 +8120,48 @@ public class OrderController {
  const sel = window.getSelection();
  if (!sel || !sel.rangeCount || !richInput.contains(sel.anchorNode)) return;
  const anchorEl = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
- if (anchorEl && anchorEl.closest('.code-block-body')) return;
+ const codeBody = anchorEl ? anchorEl.closest('.code-block-body') : null;
+ if (codeBody && richInput.contains(codeBody)) {
+ e.preventDefault();
+ const container = codeBody.closest('.code-block-container');
+ const keepColors = !codeKeepPasteColorsCheck || codeKeepPasteColorsCheck.checked;
+ const htmlCode = e.clipboardData?.getData('text/html') || '';
+ const plainCode = e.clipboardData?.getData('text/plain') || '';
+ const range = sel.getRangeAt(0);
+ range.deleteContents();
+
+ const coloredFrag = (keepColors && htmlCode) ? sanitizePastedCodeHtml(htmlCode) : null;
+ if (coloredFrag && coloredFrag.childNodes.length > 0) {
+ const lastNode = coloredFrag.lastChild;
+ range.insertNode(coloredFrag);
+ if (lastNode) {
+ const after = document.createRange();
+ after.setStartAfter(lastNode);
+ after.collapse(true);
+ sel.removeAllRanges();
+ sel.addRange(after);
+ savedRange = after.cloneRange();
+ }
+ if (container) container.dataset.pastedColors = 'true';
+ showStatusMessage('Pasted code with editor colors preserved.');
+ } else {
+ const normalizedCode = plainCode.replace(/\r\n?/g, '\n');
+ const tn = document.createTextNode(normalizedCode);
+ range.insertNode(tn);
+ const after = document.createRange();
+ after.setStartAfter(tn);
+ after.collapse(true);
+ sel.removeAllRanges();
+ sel.addRange(after);
+ savedRange = after.cloneRange();
+ if (container) applySyntaxHighlightToCodeBlock(container, true);
+ }
+ if (currentMode === 'docusaurus-md') refreshDocusaurusMdTabSummary();
+ refreshOverlayHandles();
+ updateDimensionsBadge();
+ scheduleAutoSave();
+ return;
+ }
  const bq = anchorEl ? anchorEl.closest('blockquote') : null;
  if (!bq || !richInput.contains(bq)) return;
 
@@ -6536,11 +8203,17 @@ public class OrderController {
  scheduleAutoSave();
  });
  richInput.addEventListener('input', () => { if (currentMode === 'docusaurus-md') refreshDocusaurusMdTabSummary(); refreshOverlayHandles(); updateDimensionsBadge(); scheduleAutoSave(); });
+ richInput.addEventListener('focusout', e => {
+ const cb = e.target?.closest?.('.code-block-container');
+ if (cb && richInput.contains(cb)) {
+ applySyntaxHighlightToCodeBlock(cb, false);
+ }
+ });
 
  richInput.addEventListener('click', e => {
  if (e.target.tagName === 'IMG') { selectEditorImage(e.target); return; }
  const cl = e.target.closest('.char-line-block'); if (cl) { deselectAll(); selectCharLineElement(cl); return; }
- const cb = e.target.closest('.code-block-container'); if (cb) { selectCodeBlock(cb); return; }
+ const cb = e.target.closest('.code-block-container'); if (cb) { if (tabPickState.active) { e.preventDefault(); handleTabPickClick(cb); return; } selectCodeBlock(cb); return; }
  const bq = e.target.closest('blockquote'); if (bq) { selectQuote(bq); return; }
  const mg = e.target.closest('.masonry-grid'); if (mg && (e.target === mg || e.target.classList.contains('masonry-col'))) { selectMasonryGrid(mg); return; }
  const tbl = e.target.closest('table.custom-table'); if (tbl) { selectTable(tbl, e.target.closest('td, th')); return; }
@@ -6642,18 +8315,54 @@ public class OrderController {
  el.addEventListener('change', syncTableFromInspector);
  });
 
- [codeLangSelect, codeWidthNumber, codeFlowSelect, codeFontSizeNumber, codeWrapCheck, codeTabGroupSelect].filter(Boolean).forEach(el => {
+ [codeLangSelect, codeWidthNumber, codeFlowSelect, codeFontSizeNumber, codeWrapCheck, codeTabGroupSelect, codeTabOrderNumber, codeTabAnchorCheck, codeTabDefaultCheck].filter(Boolean).forEach(el => {
  const syncCodeBlockFromInspector = () => {
  if (!activeCodeBlock) return;
+ if (el === codeTabGroupSelect && codeTabGroupSelect.value === '__new__') {
+ const created = createNewNamedTabGroup(activeCodeBlock);
+ if (!created) {
+ codeTabGroupSelect.value = activeCodeBlock.dataset.tabGroup || 'auto';
+ } else {
+ selectCodeBlock(activeCodeBlock);
+ }
+ return;
+ }
  activeCodeBlock.dataset.lang = codeLangSelect.value; activeCodeBlock.dataset.customWidth = codeWidthNumber.value;
  activeCodeBlock.dataset.flow = codeFlowSelect.value; activeCodeBlock.dataset.fontSize = codeFontSizeNumber.value;
  activeCodeBlock.dataset.wrap = codeWrapCheck.checked ? 'true' : 'false';
- if (codeTabGroupSelect) activeCodeBlock.dataset.tabGroup = codeTabGroupSelect.value;
- applyCodeBlockStyles(activeCodeBlock); if (currentMode === 'docusaurus-md') refreshDocusaurusMdTabSummary(); refreshOverlayHandles(); scheduleAutoSave();
+ if (el === codeTabGroupSelect) {
+ const nextGroup = codeTabGroupSelect.value;
+ if (isNamedTabGroup(nextGroup)) {
+ assignCodeBlockToNamedGroup(activeCodeBlock, nextGroup);
+ } else {
+ const prevGroup = activeCodeBlock.dataset.tabGroup || 'auto';
+ activeCodeBlock.dataset.tabGroup = nextGroup;
+ delete activeCodeBlock.dataset.tabOrder;
+ delete activeCodeBlock.dataset.tabAnchor;
+ delete activeCodeBlock.dataset.tabDefault;
+ if (isNamedTabGroup(prevGroup)) normalizeNamedGroupOrders(prevGroup);
+ }
+ selectCodeBlock(activeCodeBlock);
+ } else if (el === codeTabOrderNumber && isNamedTabGroup(activeCodeBlock.dataset.tabGroup)) {
+ activeCodeBlock.dataset.tabOrder = String(Math.max(1, parseIntOrDefault(codeTabOrderNumber.value, 1)));
+ } else if (el === codeTabAnchorCheck && isNamedTabGroup(activeCodeBlock.dataset.tabGroup)) {
+ if (codeTabAnchorCheck.checked) setMemberAsGroupAnchor(activeCodeBlock.dataset.tabGroup, activeCodeBlock);
+ else delete activeCodeBlock.dataset.tabAnchor;
+ } else if (el === codeTabDefaultCheck && isNamedTabGroup(activeCodeBlock.dataset.tabGroup)) {
+ setMemberAsGroupDefault(activeCodeBlock.dataset.tabGroup, activeCodeBlock);
+ }
+ applyCodeBlockStyles(activeCodeBlock); if (el === codeLangSelect) applySyntaxHighlightToCodeBlock(activeCodeBlock, true); refreshAllTabVisuals(); refreshOverlayHandles(); scheduleAutoSave();
  };
  el.addEventListener('input', syncCodeBlockFromInspector);
  el.addEventListener('change', syncCodeBlockFromInspector);
  });
+ const tabPickerGroupSelectEl = document.getElementById('tabPickerGroupSelect');
+ if (tabPickerGroupSelectEl) {
+ tabPickerGroupSelectEl.addEventListener('change', () => {
+ tabPickState.groupId = tabPickerGroupSelectEl.value || 'group-1';
+ if (tabPickState.active) setTabPickMode(true, tabPickState.groupId);
+ });
+ }
 
  inlineImageInput.addEventListener('change', e => { if (e.target.files?.[0]) readImageFileAsDataUrl(e.target.files[0], url => insertInlineImageFromDataUrl(url)); });
  imageUpload.addEventListener('change', e => { if (e.target.files?.[0]) readImageFileAsDataUrl(e.target.files[0], url => { currentImage.onload = () => drawImageCanvas(); currentImage.src = url; }); });
@@ -6666,6 +8375,9 @@ public class OrderController {
  downloadImageToMdFile(false);
  return;
  }
+ const prevLabel = downloadBtn.textContent;
+ downloadBtn.disabled = true;
+ downloadBtn.textContent = 'Rendering...';
  try {
  const base = sanitizeFilename(exportFileName.value || titleText.textContent) || 'card';
  const { ext } = getExportMimeAndExt();
@@ -6674,7 +8386,11 @@ public class OrderController {
  triggerBlobDownload(res.blob, `${base}.${ext}`);
  showStatusMessage(`Downloaded ${base}.${ext}`);
  } catch (err) {
- showStatusMessage(`Download failed: ${err?.message || 'Unknown error'}`, 4500);
+ console.error('Download failed:', err);
+ showStatusMessage(`Download failed: ${formatImageExportError(err)}`, 5000);
+ } finally {
+ downloadBtn.disabled = false;
+ downloadBtn.textContent = prevLabel;
  }
  });
  importJsonInput.addEventListener('change', e => {
@@ -6783,9 +8499,9 @@ public class OrderController {
  const prompt = buildMasterPromptForExternalAi();
  assert(prompt.includes('NO BROKEN MDX') && prompt.includes('95–96%'), 'Master prompt missing high-res / terminal-safe path guardrail');
  });
- t('11. Cursor Insertion & Element Move Up/Down', () => {
- assert(typeof insertNodeAtCursor === 'function' && typeof moveElementVertical === 'function', 'Helper functions missing');
- assert(document.getElementById('elementMoveBar') && document.getElementById('elBarUpBtn') && document.getElementById('elBarDownBtn'), 'Element move bar buttons missing');
+ t('11. Cursor Insertion, Move Up/Down & Delete Element', () => {
+ assert(typeof insertNodeAtCursor === 'function' && typeof moveElementVertical === 'function' && typeof deleteElementFromMoveBar === 'function', 'Helper functions missing');
+ assert(document.getElementById('elementMoveBar') && document.getElementById('elBarUpBtn') && document.getElementById('elBarDownBtn') && document.getElementById('elBarDeleteBtn'), 'Element move bar buttons missing');
  const snap = richInput.innerHTML;
  try {
  richInput.innerHTML = '<p id="t_p1">First</p><p id="t_p2"><br></p><p id="t_p3">Third</p>';
@@ -6801,6 +8517,12 @@ public class OrderController {
  assert(richInput.children[0].tagName === 'BLOCKQUOTE', 'Move Up arrow failed to move quote to index 0');
  moveElementVertical(richInput.children[0], 1);
  assert(richInput.children[1].tagName === 'BLOCKQUOTE', 'Move Down arrow failed to move quote back to index 1');
+ deleteElementFromMoveBar(richInput.children[1]);
+ assert(richInput.children.length === 2 && !richInput.querySelector('blockquote'), 'Delete button helper failed to remove quote');
+ assert(elementMoveBar.style.display === 'none', 'Element move bar should hide after delete');
+ deleteElementFromMoveBar(richInput.children[0]);
+ deleteElementFromMoveBar(richInput.children[0]);
+ assert(richInput.children.length === 1 && richInput.children[0].tagName === 'P', 'Deleting last element should keep an editable paragraph placeholder');
  } finally {
  richInput.innerHTML = snap;
  deselectAll();
@@ -6863,6 +8585,92 @@ public class OrderController {
  assert(mdContent.includes('Col 1') && mdContent.includes('Col 2'), 'Masonry columns missing');
  } finally {
  richInput.innerHTML = snap;
+ }
+ });
+ t('14. Multi-line Code Block Formatting Preserved (div/br/p)', () => {
+ const host = document.createElement('div');
+ host.innerHTML = `
+  <div class="code-block-container" data-lang="auto"><div class="code-block-tab">File 1</div><div class="code-block-body"><div>public interface MessageService {</div><div>    String getMessage();</div><div>}</div><div><br></div><div>public class EmailService implements MessageService {</div><div>    public String getMessage() { return "Hi"; }</div><div>}</div></div></div>
+  <div class="code-block-container" data-lang="auto"><div class="code-block-tab">Regular</div><div class="code-block-body">public class SMSClient {<br>    private MessageService ms;<br>}</div></div>
+ `;
+ const res = convertNodeToMarkdown(host, { ...buildDocusaurusMeta(), groupTabs: true });
+ assert(res.usesTabs, 'Expected Tabs for adjacent multi-line code blocks');
+ assert(res.markdown.includes('```java title="File 1"\npublic interface MessageService {\n    String getMessage();\n}\n\npublic class EmailService implements MessageService {'), 'Multi-line div code block lost line breaks or indentation');
+ assert(res.markdown.includes('```java title="Regular"\npublic class SMSClient {\n    private MessageService ms;\n}'), 'Multi-line br code block lost line breaks');
+ });
+ t('15. Code Syntax Highlight, Pasted Colors & Clean MD Export', () => {
+ const hl = highlightCodeToHtml('const x = "hi"; // note', 'javascript');
+ assert(hl.includes('class="aol-keyword"') && hl.includes('class="aol-string"') && hl.includes('class="aol-comment"'), 'Atom One Light highlighter did not emit token spans');
+ const darkHtml = '<div style="background-color:#1e1e1e;color:#d4d4d4"><span style="color:#569cd6">public</span> <span style="color:#d4d4d4">class</span> Demo {}</div>';
+ const frag = sanitizePastedCodeHtml(darkHtml);
+ assert(frag && frag.querySelector('span[style*="color"]'), 'Pasted editor colors were not preserved');
+ const host = document.createElement('div');
+ host.innerHTML = '<div class="code-block-container" data-lang="auto"><div class="code-block-tab">snippet.js</div><div class="code-block-body"></div></div>';
+ host.querySelector('.code-block-body').appendChild(frag);
+ const md = renderCodeBlockToMdx(host.querySelector('.code-block-container'));
+ assert(md.startsWith('```java title="snippet.js"') && md.includes('public class Demo {}') && !md.includes('<span'), 'Exported MD leaked HTML spans or failed Java auto-detection');
+ });
+ t('16. Non-Adjacent Multi-Group Tabs (Anchor, Order, Default & Single Fallback)', () => {
+ const host = document.createElement('div');
+ host.innerHTML = `
+  <p>Intro paragraph</p>
+  <div class="code-block-container" data-tab-group="group-1" data-tab-order="2"><div class="code-block-tab">B.js</div><div class="code-block-body">const b = 2;</div></div>
+  <p>Middle explanation</p>
+  <div class="code-block-container" data-tab-group="group-2"><div class="code-block-tab">First.java</div><div class="code-block-body">class First {}</div></div>
+  <p>Between groups</p>
+  <div class="code-block-container" data-tab-group="group-1" data-tab-order="1" data-tab-default="true"><div class="code-block-tab">A.js</div><div class="code-block-body">const a = 1;</div></div>
+  <p>After A</p>
+  <div class="code-block-container" data-tab-group="group-2" data-tab-anchor="true"><div class="code-block-tab">Second.java</div><div class="code-block-body">class Second {}</div></div>
+  <div class="code-block-container" data-tab-group="solo-group"><div class="code-block-tab">alone.py</div><div class="code-block-body">print(1)</div></div>
+ `;
+ const res = convertNodeToMarkdown(host, { ...buildDocusaurusMeta(), groupTabs: true });
+ assert(res.usesTabs, 'Expected usesTabs=true');
+ assert((res.markdown.match(/<Tabs>/g) || []).length === 2, 'Expected exactly 2 <Tabs> blocks for group-1 and group-2');
+ // group-1: ordered A.js (#1, default) before B.js (#2), anchored at B.js (first in DOM)
+ const idxA = res.markdown.indexOf('label="A.js" default');
+ const idxB = res.markdown.indexOf('label="B.js"');
+ assert(idxA > -1 && idxB > -1 && idxA < idxB, 'Expected A.js (order=1, default) before B.js (order=2)');
+ // group-2: custom anchor at Second.java (after "After A"), NOT before "Between groups"
+ const idxAfterA = res.markdown.indexOf('After A');
+ const idxSecond = res.markdown.indexOf('label="Second.java"');
+ assert(idxAfterA > -1 && idxSecond > idxAfterA, 'Expected group-2 <Tabs> emitted at custom anchor after "After A"');
+ // No duplicate code
+ assert((res.markdown.match(/const a = 1;/g) || []).length === 1, 'Code from pulled-in member A.js was duplicated');
+ assert((res.markdown.match(/class First \{\}/g) || []).length === 1, 'Code from pulled-in member First.java was duplicated');
+ // Single-member named group falls back to standalone fenced block
+ assert(res.markdown.includes('```python title="alone.py"') && !res.markdown.includes('label="alone.py"'), 'Single-member named group should fall back to standalone');
+ });
+ t('17. Image Export Guardrails, Style Inlining & Chrome Cleanup', () => {
+ assert(typeof ensureHtml2CanvasLoaded === 'function' && typeof canvasToBlobSafe === 'function' && typeof prepareClonedCardForExport === 'function', 'Image export helpers missing');
+ assert(typeof replaceUnsupportedColorFuncs === 'function' && typeof sanitizeStylesheetText === 'function', 'Color sanitizer helpers missing');
+ let threwEmpty = false;
+ try { dataUrlToBlob('data:,'); } catch (e) { threwEmpty = true; }
+ assert(threwEmpty, 'dataUrlToBlob should reject empty data:, URLs');
+ const probeC = document.createElement('canvas'); probeC.width = 1; probeC.height = 1;
+ const pCtx = probeC.getContext('2d', { willReadFrequently: true });
+ const cssSample = 'color: oklch(0.6 0.2 250); background: color-mix(in oklch, var(--bg), white); border-color: rgb(1, 2, 3);';
+ const cleaned = sanitizeStylesheetText(cssSample, new Map(), pCtx);
+ assert(!/oklch|color-mix/i.test(cleaned), `Sanitizer left unsupported colors: ${cleaned}`);
+ assert(cleaned.includes('rgb(1, 2, 3)'), 'Sanitizer altered standard rgb() color');
+ const bgFallbackCheck = sanitizeStylesheetText('background-color: oklch(from var(--c) l c h);', new Map(), pCtx);
+ assert(bgFallbackCheck.includes('transparent'), `Expected transparent fallback for unresolved var() background: ${bgFallbackCheck}`);
+ // Verify cloned card strips editor-only .code-block-viz-pill ("Standalone" black box), drag grip, and hidden footer while inlining computed styles
+ const { map, tagged } = tagLiveCardForExport(richPreviewCard);
+ try {
+ const mockDoc = document.implementation.createHTMLDocument('export-test');
+ mockDoc.body.appendChild(mockDoc.importNode(richPreviewCard, true));
+ prepareClonedCardForExport(mockDoc, richPreviewCard, map, richPreviewCard.offsetWidth || 760, false, true);
+ const clonedCard = mockDoc.getElementById('richPreviewCard');
+ assert(!clonedCard.querySelector('.code-block-viz-pill'), 'Editor .code-block-viz-pill ("Standalone" box) leaked into export clone');
+ assert(!clonedCard.querySelector('.code-block-drag-grip'), 'Editor drag grip leaked into export clone');
+ assert(!clonedCard.querySelector('.code-block-tab-badge'), 'Editor tab badge leaked into export clone');
+ if (!cardFooter.classList.contains('visible')) {
+ assert(!clonedCard.querySelector('#cardFooter'), 'Hidden footer leaked into export clone');
+ }
+ const hdr = clonedCard.querySelector('.code-block-header');
+ if (hdr) assert(hdr.style.display === 'flex', `Expected inlined flex on .code-block-header, got "${hdr.style.display}"`);
+ } finally {
+ untagLiveCardAfterExport(tagged);
  }
  });
    const passed = results.filter(r => r.pass).length;
@@ -7053,7 +8861,7 @@ public class OrderController {
  elementMoveBar.style.display = 'inline-flex';
  const rect = target.getBoundingClientRect();
  const innerRect = previewStageInner.getBoundingClientRect();
- const barW = elementMoveBar.offsetWidth || 68;
+ const barW = elementMoveBar.offsetWidth || 94;
  const barH = elementMoveBar.offsetHeight || 24;
  const left = Math.max(0, Math.min(innerRect.width - barW, rect.right - innerRect.left - barW - 4));
  const top = Math.max(0, rect.top - innerRect.top - Math.round(barH / 2) - 2);
@@ -7085,6 +8893,75 @@ public class OrderController {
  updateDimensionsBadge();
  scheduleAutoSave();
  showStatusMessage(direction < 0 ? 'Moved element up.' : 'Moved element down.', 1400);
+ return true;
+ }
+
+ function deleteElementFromMoveBar(el) {
+ if (!el || !richInput.contains(el)) return false;
+ const target = getMovableContainerTarget(el);
+ if (!target || !target.parentElement) return false;
+
+ const type = getElementDragType(el);
+ const labels = {
+ code: 'code block',
+ quote: 'quote',
+ image: 'image',
+ table: 'table',
+ masonry: 'grid',
+ 'char-line': 'divider line',
+ block: 'element'
+ };
+
+ const prevMasonry = target.parentElement.closest('.masonry-grid');
+ const removedCodeBlocks = [];
+ if (target.classList?.contains('code-block-container')) removedCodeBlocks.push(target);
+ if (target.querySelectorAll) {
+ target.querySelectorAll('.code-block-container').forEach(cb => removedCodeBlocks.push(cb));
+ }
+ const affectedTabGroups = new Map();
+ removedCodeBlocks.forEach(cb => {
+ const tg = cb.dataset.tabGroup || 'auto';
+ if (isNamedTabGroup(tg)) {
+ affectedTabGroups.set(tg, !!(affectedTabGroups.get(tg) || cb.dataset.tabAnchor === 'true'));
+ }
+ });
+
+ const sel = window.getSelection();
+ if (sel && sel.rangeCount > 0 && target.contains(sel.anchorNode)) {
+ sel.removeAllRanges();
+ }
+ if (savedRange && target.contains(savedRange.commonAncestorContainer)) {
+ savedRange = null;
+ }
+
+ target.remove();
+
+ if (prevMasonry && richInput.contains(prevMasonry)) {
+ cleanupMasonryGrid(prevMasonry);
+ }
+ if (affectedTabGroups.size > 0) {
+ affectedTabGroups.forEach((hadAnchor, groupId) => {
+ if (hadAnchor) {
+ const rem = getOrderedGroupMembers(groupId, richInput);
+ if (rem.length) rem[0].el.dataset.tabAnchor = 'true';
+ }
+ normalizeNamedGroupOrders(groupId);
+ });
+ }
+
+ if (!richInput.children.length && !richInput.textContent.trim()) {
+ const p = document.createElement('p');
+ p.innerHTML = '<br>';
+ richInput.appendChild(p);
+ }
+
+ deselectAll();
+ if (removedCodeBlocks.length > 0) refreshAllTabVisuals();
+ else if (currentMode === 'docusaurus-md') refreshDocusaurusMdTabSummary();
+ refreshOverlayHandles();
+ updateDimensionsBadge();
+ scheduleAutoSave();
+ showStatusMessage(`Deleted ${labels[type] || 'element'}.`, 1600);
  return true;
  }
 
@@ -7217,7 +9094,7 @@ public class OrderController {
  }
  });
 
- // Floating Element Move Bar button wiring (Drag, Move Up, Move Down)
+ // Floating Element Move Bar button wiring (Drag, Move Up, Move Down, Delete)
  if (elBarDragBtn) {
  elBarDragBtn.addEventListener('mousedown', e => {
  if (activeMoveTarget && richInput.contains(activeMoveTarget)) {
@@ -7237,6 +9114,13 @@ public class OrderController {
  elBarDownBtn.addEventListener('click', e => {
  e.preventDefault(); e.stopPropagation();
  if (activeMoveTarget) moveElementVertical(activeMoveTarget, 1);
+ });
+ }
+ if (elBarDeleteBtn) {
+ elBarDeleteBtn.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); });
+ elBarDeleteBtn.addEventListener('click', e => {
+ e.preventDefault(); e.stopPropagation();
+ if (activeMoveTarget) deleteElementFromMoveBar(activeMoveTarget);
  });
  }
 
@@ -7305,6 +9189,7 @@ public class OrderController {
 
  document.addEventListener('keydown', e => {
  if (e.key === 'Escape' && dragState) cancelActiveDrag();
+ if (e.key === 'Escape' && tabPickState.active) { setTabPickMode(false); showStatusMessage('Exited Tab Pick Mode.', 1400); }
  });
  window.addEventListener('blur', () => {
  if (dragState) cancelActiveDrag();

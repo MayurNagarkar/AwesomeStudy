@@ -9,10 +9,6 @@ last_update:
   date: 2026-12-19
 ---
 
-# Welcome, Welcome, Welcome
-
 ## Welcome, Welcome, Welcome
-
----
 
 ![Welcome, Welcome, Welcome](/img/react/section1/welcome/01-welcome-welcome-welcome/section1_page-0001.jpg)

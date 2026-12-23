@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-20
 ---
 
-# Basics of API
+## Basics of API
 
 :::note
 **API** is **A**pplication **P**rogramming **I**nterface

@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Rendering Lists in React
-
-## [46] Rendering Lists
+## Rendering Lists in React
 
 ```jsx
 function Menu() {

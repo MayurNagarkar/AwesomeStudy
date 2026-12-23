@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Section Overview and Sample Data
-
-## [17] Section Overview
+## Section Overview and Sample Data
 
 - Destructuring, spread operator, template literals, ternaries
 - Map, filter, reduce, sort

@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Rest/Spread Operator on Arrays and Objects
-
-## [19b] Rest/Spread Operator
+## Rest/Spread Operator on Arrays and Objects
 
 *(apply on right side variable expression(values))*
 

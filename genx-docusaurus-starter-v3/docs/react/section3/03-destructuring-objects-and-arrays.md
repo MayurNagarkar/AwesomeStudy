@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Destructuring Objects and Arrays
-
-## [18] Destructuring Objects and Arrays
+## Destructuring Objects and Arrays
 
 ```js
 // Object Destructuring

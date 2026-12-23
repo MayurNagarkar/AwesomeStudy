@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# React Component Reusability Example
+## React Component Reusability Example
 
 ```jsx title="src/App.js"
 import "./styles.css";

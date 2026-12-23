@@ -1,5 +1,6 @@
 /* Custom styling for Gen-X Docusaurus + React ⚛️ Book */
-:root {
+html:root {
+  --doc-sidebar-width: 330px;
   --ifm-color-primary: #0056b3;
   --ifm-color-primary-dark: #004d9f;
   --ifm-color-primary-darker: #004996;
@@ -39,6 +40,34 @@
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 10px;
   background: #ffffff;
+}
+
+.markdown > h2 {
+  margin: 1rem 0 2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px dashed red;
+}
+
+.markdown img {
+  border: 2px solid #000;
+}
+
+.markdown img + img {
+  margin-top: 1rem;
+}
+
+.theme-doc-markdown > header {
+  display: none;
+}
+
+main .row:has(.theme-doc-markdown) > .col:first-child {
+  flex: 0 0 100%;
+  max-width: 100% !important;
+  padding-right: 10rem;
+}
+
+main .row:has(.theme-doc-markdown) > .col--3 {
+  display: none;
 }
 
 .theme-doc-markdown table:has(th strong) {

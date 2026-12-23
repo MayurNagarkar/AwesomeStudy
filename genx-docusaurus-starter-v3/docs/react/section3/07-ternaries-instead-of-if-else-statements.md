@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Ternaries Instead of if/else Statements
-
-## [21] Ternaries Instead of `if/else` Statements
+## Ternaries Instead of if/else Statements
 
 ```js
 // conditon ? result1 : result2

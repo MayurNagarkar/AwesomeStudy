@@ -9,8 +9,6 @@ last_update:
   date: 2026-12-19
 ---
 
-# Stage 5: Async/Await
-
 ## ✨ STAGE 5 — ASYNC/AWAIT (same Promises, reads like sync code)
 
 - **Functions are dependent on each other**

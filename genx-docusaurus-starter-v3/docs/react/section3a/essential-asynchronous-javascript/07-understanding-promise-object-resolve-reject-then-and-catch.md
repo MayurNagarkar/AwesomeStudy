@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Understanding Promise Object, resolve, reject, then, and catch
+## Understanding Promise Object, resolve, reject, then, and catch
 
 ## Promise Lifecycle Examples
 

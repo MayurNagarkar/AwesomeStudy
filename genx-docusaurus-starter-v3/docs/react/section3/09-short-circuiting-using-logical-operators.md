@@ -9,11 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Short-Circuiting using Logical Operators: &&, ||, ??
-
-## [23] Short-Circuiting using Logical Operators: &&, ||, ??
-
----
+## Short-Circuiting using Logical Operators: &&, ||, ??
 
 ### Using `&&` (Logical AND)
 

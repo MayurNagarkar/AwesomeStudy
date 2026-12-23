@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Building Our First React App
-
-## [2] Building Our First React App!
+## Building Our First React App
 
 - First React App in **codesandbox.io**
 - Open `react.new` in a browser tab

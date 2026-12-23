@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# JavaScript Array Methods Summary
-
-## [*] Neo
+## JavaScript Array Methods Summary [*] Neo
 
 - `map` => return same length Array
 - `filter` => return less or same length Array

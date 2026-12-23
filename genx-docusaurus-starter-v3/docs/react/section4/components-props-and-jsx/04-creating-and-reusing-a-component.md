@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Creating And Reusing a Component
-
-## [36] Creating And Reusing a Component
+## Creating And Reusing a Component
 
 ```jsx title="src/index.js"
 // Using function we create a Component

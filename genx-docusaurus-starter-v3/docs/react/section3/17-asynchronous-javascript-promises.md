@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Asynchronous JavaScript Promises
-
-## [30] Asynchronous JavaScript: Promises
+## Asynchronous JavaScript Promises
 
 ```js
 // console.log(fetch('https://jsonplaceholder.typicode.com/todos'));

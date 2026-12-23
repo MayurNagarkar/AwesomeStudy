@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Understanding createElement and JSX Conversion
-
-## createElement vs JSX
+## Understanding createElement vs JSX
 
 `createElement` creates a React element. It is an alternative to writing JSX.
 

@@ -9,8 +9,6 @@ last_update:
   date: 2026-12-19
 ---
 
-# Differences Between JSX and HTML
-
 ## Differences Between JSX and HTML
 
 - `className` instead of HTML's `class`

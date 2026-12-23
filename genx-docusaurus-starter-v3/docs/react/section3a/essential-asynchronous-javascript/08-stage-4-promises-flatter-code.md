@@ -9,8 +9,6 @@ last_update:
   date: 2026-12-19
 ---
 
-# Stage 4 — Promises (Flatter Code)
-
 ## Stage 4 — Promises (same async, flatter code)
 
 - **Functions are dependent on each other**

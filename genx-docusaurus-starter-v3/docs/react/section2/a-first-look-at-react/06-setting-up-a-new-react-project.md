@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Setting Up a New React Project
+## Setting Up a New React Project
 
 ## [14] A Quick Look at React's Official Documentation
 

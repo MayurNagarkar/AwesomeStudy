@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Setting Classes and Text Conditionally
-
-## [53] Setting Classes and Text Conditionally
+## Setting Classes and Text Conditionally
 
 ```jsx
 function Pizza({pizzaObj}) {

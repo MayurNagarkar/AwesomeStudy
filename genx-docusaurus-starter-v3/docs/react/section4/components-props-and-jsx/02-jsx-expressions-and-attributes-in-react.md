@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# JSX Expressions and Attributes in React
+## JSX Expressions and Attributes in React
 
 ```jsx title="src/App.js"
 import "./styles.css";

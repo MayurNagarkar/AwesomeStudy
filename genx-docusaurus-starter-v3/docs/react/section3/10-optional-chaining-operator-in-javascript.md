@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Optional Chaining Operator in JavaScript
-
-## Optional Chaining Operator
+## Optional Chaining Operator in JavaScript
 
 ```js
 function getTotalReviewCount(book) {

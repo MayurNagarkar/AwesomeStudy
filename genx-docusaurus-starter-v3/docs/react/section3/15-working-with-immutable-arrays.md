@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Working With Immutable Arrays
-
-## [29] Working With Immutable Arrays
+## Working With Immutable Arrays
 
 *Add, update, delete elements without updating original array*
 

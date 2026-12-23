@@ -9,6 +9,6 @@ last_update:
   date: 2026-12-19
 ---
 
-# Page 1
+## Page 1
 
 ![Page 1](/img/react/section3a/essential-asynchronous-javascript/01-page-1/section3a_page-0001.jpg)

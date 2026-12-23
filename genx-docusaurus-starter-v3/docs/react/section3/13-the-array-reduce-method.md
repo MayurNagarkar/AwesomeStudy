@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# The Array reduce() Method
-
-## [27] The Array `reduce()` Method
+## The Array reduce() Method
 
 :::note
 `reduce()` does not mutate the original array.

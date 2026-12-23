@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# The Array filter Method in JavaScript
-
-## [26] The Array filter() Method (Do not muted the array)
+## The Array filter() Method (Do not muted the array)
 
 `filter()` allows you to extract elements from an array based on a specific condition without mutating the original array.
 

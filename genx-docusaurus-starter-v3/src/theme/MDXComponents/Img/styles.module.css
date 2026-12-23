@@ -1,0 +1,62 @@
+.trigger {
+  height: auto;
+  cursor: zoom-in;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+}
+
+.overlay:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.toolbar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.control {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 0.25rem;
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+  cursor: pointer;
+}
+
+.control:hover,
+.control:focus-visible {
+  background: rgb(255 255 255 / 20%);
+}
+
+.preview {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 5rem);
+  object-fit: contain;
+}
+
+.overlay:fullscreen .preview {
+  max-height: calc(100vh - 5rem);
+}
+
+.error {
+  margin: 0;
+  color: #fff;
+}

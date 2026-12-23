@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Template Literals in JavaScript
-
-## [20] Template Literals
+## Template Literals in JavaScript
 
 ```js
 // javascript expression placed inside ${}

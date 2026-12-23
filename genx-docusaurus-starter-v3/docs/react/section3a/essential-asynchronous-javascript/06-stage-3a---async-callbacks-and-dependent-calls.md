@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Stage 3A - Async Callbacks and Dependent Calls
-
-## STAGE 3A
+## Stage 3A - Async Callbacks and Dependent Calls
 
 - **Functions are dependent of each other**
 - **Each Function returns instantly even if it takes time for work** - by handoff its work to browser to do it later

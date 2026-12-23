@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Styling React Applications Code Examples
-
-## [41] Styling React Applications
+## Styling React Applications Code Examples
 
 ```javascript
 // Inline style

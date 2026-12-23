@@ -5,13 +5,13 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Gen-X Docs Hub',
   tagline: 'React ⚛️ and Spring🌱🧩 Books & Gen-X Workspace',
-  favicon: 'img/favicon.svg',
+  favicon: 'img/favicon.png',
 
-  url: 'https://MayurNagarkar.github.io',
-  baseUrl: '/AwesomeStudy/',
+  url: 'http://localhost:3000',
+  baseUrl: '/',
 
-  organizationName: 'MayurNagarkar',
-  projectName: 'AwesomeStudy',
+  organizationName: 'genx-docs',
+  projectName: 'genx-react-docusaurus',
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
@@ -48,7 +48,7 @@ const config: Config = {
       title: 'Gen-X Docs',
       logo: {
         alt: 'Gen-X Logo',
-        src: 'img/favicon.svg',
+        src: 'img/favicon.png',
       },
       items: [
         {

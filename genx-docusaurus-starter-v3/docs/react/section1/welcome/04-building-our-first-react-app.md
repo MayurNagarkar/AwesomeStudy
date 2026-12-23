@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Building Our First React App
-
-## Building Our First React App!
+## Building Our First React App
 
 :::note[Key Takeaways]
 - **Function call**: `onClick={getAdvice}`

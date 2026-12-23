@@ -9,10 +9,6 @@ last_update:
   date: 2026-12-19
 ---
 
-# Components, Props, and JSX
-
-# Components, Props, and JSX
-
----
+## Components, Props, and JSX
 
 ![Components, Props, and JSX](/img/react/section4/components-props-and-jsx/01-components-props-and-jsx/section4_page-0001.jpg)

@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Rest/Spread Operator in JavaScript Arrays
-
-## [19a] Rest/Spread Operator
+## Rest/Spread Operator in JavaScript Arrays
 (apply on left side variable expression)
 
 ```js

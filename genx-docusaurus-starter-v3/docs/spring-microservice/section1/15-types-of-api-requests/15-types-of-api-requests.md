@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-21
 ---
 
-# Types of API requests
+## Types of API requests
 
 - Types of API requests
   - GET Request

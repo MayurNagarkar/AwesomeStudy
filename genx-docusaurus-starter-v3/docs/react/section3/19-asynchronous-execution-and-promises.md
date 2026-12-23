@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Asynchronous Execution and Promises
-
-## Asynchronus:
+## Asynchronous Execution and Promises
 
 In runtime, exceution happen line by line and each line of code gets executed, but if that line of code is Promise then it will excute that Promise line and immediately move to next line without completly Promise line.
 

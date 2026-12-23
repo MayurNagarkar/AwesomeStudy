@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Arrow Functions in JavaScript
-
-## [22] Arrow Functions
+## Arrow Functions in JavaScript
 
 // New way of writing fucntion
 

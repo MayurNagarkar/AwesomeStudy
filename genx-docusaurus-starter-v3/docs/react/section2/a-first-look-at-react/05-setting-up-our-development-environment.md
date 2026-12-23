@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Setting Up Our Development Environment
+## Setting Up Our Development Environment
 
 ## Tools
 

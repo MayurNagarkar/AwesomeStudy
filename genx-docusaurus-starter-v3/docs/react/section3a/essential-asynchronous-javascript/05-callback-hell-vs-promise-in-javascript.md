@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Callback Hell vs Promise in JavaScript
+## Callback Hell vs Promise in JavaScript
 
 ## Idea:
 

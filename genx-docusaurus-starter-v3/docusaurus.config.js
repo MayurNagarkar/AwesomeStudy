@@ -4,7 +4,7 @@ var prism_react_renderer_1 = require("prism-react-renderer");
 var config = {
     title: 'Gen-X Docs Hub',
     tagline: 'React ⚛️ Book & Gen-X MD Generator Workspace',
-    favicon: 'img/favicon.svg',
+    favicon: 'img/favicon.png',
     url: 'http://localhost:3000',
     baseUrl: '/',
     organizationName: 'genx-docs',
@@ -36,7 +36,7 @@ var config = {
             title: 'Gen-X Docs',
             logo: {
                 alt: 'Gen-X Logo',
-                src: 'img/favicon.svg',
+                src: 'img/favicon.png',
             },
             items: [
                 {

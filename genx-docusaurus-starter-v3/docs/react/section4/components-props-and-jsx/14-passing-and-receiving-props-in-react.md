@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Passing and Receiving Props in React
-
-## [42] Passing and Receiving Props
+## Passing and Receiving Props in React
 
 **Passing data**
 - **from Parent:** `function Menu(){<Pizza var1=val1 />}`, `function App(){...}`

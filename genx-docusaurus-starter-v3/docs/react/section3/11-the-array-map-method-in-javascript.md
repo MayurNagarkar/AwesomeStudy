@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# The Array map Method in JavaScript
-
-## [25] The Array `map()` Method (Do not mutate the array)
+## The Array `map()` Method (Do not mutate the array)
 
 `// return new array with some operation applied to the array`
 

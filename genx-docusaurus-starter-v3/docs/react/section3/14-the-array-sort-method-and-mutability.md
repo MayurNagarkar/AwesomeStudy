@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# The Array sort Method and Mutability
-
-## [28] The Array sort Method (muted the orignal array)
+## The Array sort Method (muted the orignal array)
 
 ```js
 // sort an array

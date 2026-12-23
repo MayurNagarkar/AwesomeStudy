@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Stage 2: Async Callbacks and Independent Calls
-
-## STAGE 2
+## Stage 2: Async Callbacks and Independent Calls
 
 - Functions are independent of each other
 - Each Function returns instantly even if it takes time for work -> by handoff its work to browser to do it later

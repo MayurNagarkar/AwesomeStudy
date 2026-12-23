@@ -9,11 +9,6 @@ last_update:
   date: 2026-12-19
 ---
 
-# Page 4
-
-<details className="accr">
-<summary>Source Image</summary>
+## Page 4
 
 ![Page 4](/img/react/section2/a-first-look-at-react/04-page-4/section2_page-0004.jpg)
-
-</details>

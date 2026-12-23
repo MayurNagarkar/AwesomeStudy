@@ -9,11 +9,6 @@ last_update:
   date: 2026-12-19
 ---
 
-# Page 2
-
-<details className="accr">
-<summary>Source Image</summary>
+## Page 2
 
 ![Page 2](/img/react/section3a/essential-asynchronous-javascript/02-page-2/section3a_page-0002.jpg)
-
-</details>

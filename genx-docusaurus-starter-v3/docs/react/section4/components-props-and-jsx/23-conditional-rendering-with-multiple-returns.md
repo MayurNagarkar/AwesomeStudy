@@ -9,8 +9,6 @@ last_update:
   date: 2026-12-19
 ---
 
-# Conditional Rendering With Multiple Returns
-
 ## Conditional Rendering With Multiple Returns
 
 ```jsx

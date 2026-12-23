@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-21
 ---
 
-# What is a Web Framework?
+## What is a Web Framework?
 
 → **Why do you need Web Framework?**<br/>
 Websites have a lot in common<br/>

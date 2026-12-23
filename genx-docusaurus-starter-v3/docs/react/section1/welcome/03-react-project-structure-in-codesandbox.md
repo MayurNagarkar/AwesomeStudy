@@ -9,8 +9,6 @@ last_update:
   date: 2026-12-19
 ---
 
-# React Project Structure in CodeSandbox
-
 ## React Project Structure in CodeSandbox
 
 This page illustrates a standard React project template inside CodeSandbox, showing the directory structure and code for `index.html`, `index.js`, and `App.js`.

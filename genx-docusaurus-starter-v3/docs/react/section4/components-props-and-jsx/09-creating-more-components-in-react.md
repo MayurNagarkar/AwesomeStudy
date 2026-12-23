@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Creating More Components in React
-
-## [38] Creating More Components
+## Creating More Components in React
 
 ```jsx title="src/index.js"
 import React from 'react';

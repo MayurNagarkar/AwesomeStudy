@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Conditional Rendering With && Operator
-
-## [47] Conditional Rendering With &&
+## Conditional Rendering With && Operator
 
 ```jsx
 function Menu() {

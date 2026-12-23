@@ -1,16 +1,10 @@
-# Gen-X Docusaurus Starter (React ⚛️ Book + Embedded Gen-X Studio)
+## Gen-X Docusaurus Starter (React ⚛️ Book + Embedded Gen-X Studio)
 
 Ready-to-run Docusaurus v3 project preconfigured with:
 - **1 Book:** `React ⚛️` (`docs/react/`)
 - **Embedded Gen-X App:** `static/genx/Gen-X-v4-Docusaurus-v24.html`
 - **Gen-X Studio Page:** `/genx-studio` (`src/pages/genx-studio.tsx`)
 - **ZIP Merge Script:** `scripts/merge-genx-zip.mjs` (`npm run genx:merge -- <zip>`)
-
-## GitHub Pages
-
-The site is deployed from the `AwesomeStudy` repository using GitHub Actions:
-[Open Gen-X Docs Hub](https://MayurNagarkar.github.io/AwesomeStudy/).
-The workflow builds this project on pushes to `main`.
 
 ## Quick Start
 

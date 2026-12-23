@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Extracting JSX Into a New Component
-
-## [50] Extracting JSX Into a New Component
+## Extracting JSX Into a New Component
 
 ```jsx
 function Footer() {

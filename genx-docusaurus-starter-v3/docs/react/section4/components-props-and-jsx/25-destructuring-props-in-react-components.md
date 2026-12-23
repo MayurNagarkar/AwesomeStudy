@@ -9,9 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Destructuring Props in React Components
-
-## [51] Destructuring Props
+## Destructuring Props in React Components
 
 ```jsx title="Menu.jsx"
 function Menu() {

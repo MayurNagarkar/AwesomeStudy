@@ -9,7 +9,7 @@ last_update:
   date: 2026-12-19
 ---
 
-# Stage 0 and Stage 1: Synchronous vs Instant Execution
+## Stage 0 and Stage 1: Synchronous vs Instant Execution
 
 ## STAGE 0 -> Each Function returns instantly
 ## STAGE 1 -> Each Function returns in some time -> Blocks other functions execution
