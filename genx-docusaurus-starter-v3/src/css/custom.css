@@ -67,7 +67,7 @@ main .row:has(.theme-doc-markdown) > .col:first-child {
 
 @media (min-width: 997px) {
   main .row:has(.theme-doc-markdown) > .col:first-child {
-    padding-right: 10rem;
+    padding-right: 5%;
   }
 }
 
