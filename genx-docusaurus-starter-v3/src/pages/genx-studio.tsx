@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import Layout from '@theme/Layout';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 export default function GenXStudioPage(): JSX.Element {
+  const genxAppUrl = useBaseUrl('/genx/Gen-X-v4-Docusaurus-v24.html');
   const [statusMsg, setStatusMsg] = useState<string>(
     'Ready. Export a ZIP from Gen-X below, then run npm run genx:merge <path-to-zip>.'
   );
@@ -25,7 +27,7 @@ export default function GenXStudioPage(): JSX.Element {
       <main className="container margin-vert--md">
         <iframe
           className="genx-studio-frame"
-          src="/genx/Gen-X-v4-Docusaurus-v24.html"
+          src={genxAppUrl}
           title="Gen-X MD Generator"
         />
       </main>

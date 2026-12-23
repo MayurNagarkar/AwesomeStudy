@@ -5,10 +5,10 @@ var config = {
     title: 'Gen-X Docs Hub',
     tagline: 'React ⚛️ Book & Gen-X MD Generator Workspace',
     favicon: 'img/favicon.png',
-    url: 'http://localhost:3000',
-    baseUrl: '/',
-    organizationName: 'genx-docs',
-    projectName: 'genx-react-docusaurus',
+    url: 'https://MayurNagarkar.github.io',
+    baseUrl: process.env.DEPLOY === 'true' ? '/AwesomeStudy/' : '/',
+    organizationName: 'MayurNagarkar',
+    projectName: 'AwesomeStudy',
     onBrokenLinks: 'throw',
     onBrokenMarkdownLinks: 'warn',
     i18n: {
@@ -46,6 +46,12 @@ var config = {
                     label: 'React ⚛️ Book',
                 },
                 {
+                    type: 'docSidebar',
+                    sidebarId: 'springSidebar',
+                    position: 'left',
+                    label: 'Spring🌱🧩 Book',
+                },
+                {
                     to: '/genx-studio',
                     label: 'Gen-X Studio',
                     position: 'right',
@@ -56,6 +62,11 @@ var config = {
                     position: 'right',
                 },
             ],
+        },
+        colorMode: {
+            defaultMode: 'light',
+            disableSwitch: false,
+            respectPrefersColorScheme: false,
         },
         prism: {
             theme: prism_react_renderer_1.themes.github,

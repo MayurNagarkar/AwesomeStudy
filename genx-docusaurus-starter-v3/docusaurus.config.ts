@@ -7,11 +7,11 @@ const config: Config = {
   tagline: 'React ⚛️ and Spring🌱🧩 Books & Gen-X Workspace',
   favicon: 'img/favicon.png',
 
-  url: 'http://localhost:3000',
-  baseUrl: '/',
+  url: 'https://MayurNagarkar.github.io',
+  baseUrl: process.env.DEPLOY === 'true' ? '/AwesomeStudy/' : '/',
 
-  organizationName: 'genx-docs',
-  projectName: 'genx-react-docusaurus',
+  organizationName: 'MayurNagarkar',
+  projectName: 'AwesomeStudy',
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
@@ -80,7 +80,7 @@ const config: Config = {
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['java', 'bash', 'json', 'sql', 'yaml'],
     },
-  } satisfies Preset.Config,
+  } satisfies Preset.ThemeConfig,
 };
 
 export default config;
