@@ -63,12 +63,11 @@ html:root {
 main .row:has(.theme-doc-markdown) > .col:first-child {
   flex: 0 0 100%;
   max-width: 100% !important;
-  padding-right: 10rem;
 }
 
-@media (max-width: 996px) {
+@media (min-width: 997px) {
   main .row:has(.theme-doc-markdown) > .col:first-child {
-    padding-right: 0;
+    padding-right: 10rem;
   }
 }
 
