@@ -66,6 +66,12 @@ main .row:has(.theme-doc-markdown) > .col:first-child {
   padding-right: 10rem;
 }
 
+@media (max-width: 996px) {
+  main .row:has(.theme-doc-markdown) > .col:first-child {
+    padding-right: 0;
+  }
+}
+
 main .row:has(.theme-doc-markdown) > .col--3 {
   display: none;
 }
