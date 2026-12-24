@@ -5,42 +5,51 @@ import Layout from '@theme/Layout';
 import styles from './index.module.css';
 
 export default function Home(): ReactNode {
-  const reactCardBgUrl = useBaseUrl('/img/GreenLeaves.jpg');
+  const cardBgUrl = useBaseUrl('/img/GreenLeaves.jpg');
 
   return (
-    <Layout title="Gen-X Docs Hub" description="React and Spring Microservice book collection">
+    <Layout title="Gen-X Docs Hub" description="React, Spring, and Java book collection">
       <main className={styles.pageWrapper}>
         <div className={styles.cardGrid}>
-          <article
+          <Link
             className={styles.card}
-            style={{ backgroundImage: `url(${reactCardBgUrl})` }}
+            style={{ backgroundImage: `url(${cardBgUrl})` }}
+            to="/react/section1/welcome/01-welcome-welcome-welcome"
           >
-            <div className={styles.cardOverlay}>
-              <span className={styles.cardTag}>Documentation</span>
-              <h1 className={styles.cardTitle}>React ⚛️ Book</h1>
-              <p className={styles.cardText}>
-                A practical guide to building modern, fast, and maintainable user
-                interfaces with React.
-              </p>
-              <Link className={styles.cardButton} to="/react/section1/welcome/01-welcome-welcome-welcome">
-                Start Reading &rarr;
-              </Link>
-            </div>
-          </article>
+            <span className={styles.cardOverlay}>
+              <span className={styles.cardTitle}>React ⚛️ Book</span>
+            </span>
+          </Link>
 
-          <article className={`${styles.card}`} style={{ backgroundImage: `url(${reactCardBgUrl})` }}>
-            <div className={styles.cardOverlay}>
-              <span className={styles.cardTag}>Documentation</span>
-              <h1 className={styles.cardTitle}>Spring🌱🧩 Book</h1>
-              <p className={styles.cardText}>
-                A practical guide to designing, building, and operating Spring
-                Boot microservices.
-              </p>
-              <Link className={styles.cardButton} to="/spring-microservice/section1/13-basics-of-api">
-                Start Reading &rarr;
-              </Link>
-            </div>
-          </article>
+          <Link
+            className={styles.card}
+            style={{ backgroundImage: `url(${cardBgUrl})` }}
+            to="/spring-microservice/section1/13-basics-of-api"
+          >
+            <span className={styles.cardOverlay}>
+              <span className={styles.cardTitle}>Spring🌱🧩 Book</span>
+            </span>
+          </Link>
+
+          <Link
+            className={styles.card}
+            style={{ backgroundImage: `url(${cardBgUrl})` }}
+            to="/spring-codingninja/section1/00-index"
+          >
+            <span className={styles.cardOverlay}>
+              <span className={styles.cardTitle}>Spring🌱🥷 Book</span>
+            </span>
+          </Link>
+
+          <Link
+            className={styles.card}
+            style={{ backgroundImage: `url(${cardBgUrl})` }}
+            to="/java-codingninja/java/java_interview_qa_simple/01-java-dsa-interview-q-a-table-of-contents"
+          >
+            <span className={styles.cardOverlay}>
+              <span className={styles.cardTitle}>Java ♨️ Q&A Book</span>
+            </span>
+          </Link>
         </div>
       </main>
     </Layout>

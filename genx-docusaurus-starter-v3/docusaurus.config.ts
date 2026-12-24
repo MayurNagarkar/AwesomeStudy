@@ -4,7 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'Gen-X Docs Hub',
-  tagline: 'React ⚛️ and Spring🌱🧩 Books & Gen-X Workspace',
+  tagline: 'React ⚛️, Spring🌱🧩, Spring🌱🥷, Java ♨️ Books & Gen-X Workspace',
   favicon: 'img/favicon.png',
 
   url: 'https://MayurNagarkar.github.io',
@@ -62,6 +62,18 @@ const config: Config = {
           sidebarId: 'springSidebar',
           position: 'left',
           label: 'Spring🌱🧩 Book',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'springCNSidebar',
+          position: 'left',
+          label: 'Spring🌱🥷 Book',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'javaCNSidebar',
+          position: 'left',
+          label: 'Java ♨️ Q&A Book',
         },
         {
           to: '/genx-studio',
