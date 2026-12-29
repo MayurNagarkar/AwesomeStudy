@@ -39,6 +39,11 @@ const config: Config = {
   ],
 
   themeConfig: {
+    docs: {
+      sidebar: {
+        hideable: true,
+      },
+    },
     colorMode: {
       defaultMode: 'light',
       disableSwitch: false,
@@ -52,28 +57,46 @@ const config: Config = {
       },
       items: [
         {
-          type: 'docSidebar',
-          sidebarId: 'tutorialSidebar',
+          type: 'dropdown',
+          label: 'Books 📚',
           position: 'left',
-          label: 'React ⚛️ Book',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'springSidebar',
-          position: 'left',
-          label: 'Spring🌱🧩 Book',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'springCNSidebar',
-          position: 'left',
-          label: 'Spring🌱🥷 Book',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'javaCNSidebar',
-          position: 'left',
-          label: 'Java ♨️ Q&A Book',
+          items: [
+            {
+              type: 'docSidebar',
+              sidebarId: 'htmlSidebar',
+              label: 'HTML 📝',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'cssSidebar',
+              label: 'CSS 🎨',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'jsSidebar',
+              label: 'JavaScript 💻',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'tutorialSidebar',
+              label: 'React ⚛️',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'springSidebar',
+              label: 'Spring🌱🧩',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'springCNSidebar',
+              label: 'Spring🌱🥷',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'javaCNSidebar',
+              label: 'Java ♨️ Q&A',
+            }
+          ],
         },
         {
           to: '/genx-studio',
@@ -85,7 +108,7 @@ const config: Config = {
           label: 'ZIP Merger',
           position: 'right',
         },
-      ],
+      ]
     },
     prism: {
       theme: prismThemes.github,

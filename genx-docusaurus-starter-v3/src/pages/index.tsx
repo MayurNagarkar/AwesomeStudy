@@ -14,10 +14,37 @@ export default function Home(): ReactNode {
           <Link
             className={styles.card}
             style={{ backgroundImage: `url(${cardBgUrl})` }}
+            to="/html/01-fundamentals/01-html"
+          >
+            <span className={styles.cardOverlay}>
+              <span className={styles.cardTitle}>HTML 📝</span>
+            </span>
+          </Link>
+          <Link
+            className={styles.card}
+            style={{ backgroundImage: `url(${cardBgUrl})` }}
+            to="/css/01-how-css-works/01-css"
+          >
+            <span className={styles.cardOverlay}>
+              <span className={styles.cardTitle}>CSS 🎨</span>
+            </span>
+          </Link>
+          <Link
+            className={styles.card}
+            style={{ backgroundImage: `url(${cardBgUrl})` }}
+            to="/javascript/01-fundamentals/01-js"
+          >
+            <span className={styles.cardOverlay}>
+              <span className={styles.cardTitle}>JavaScript 💻</span>
+            </span>
+          </Link>
+          <Link
+            className={styles.card}
+            style={{ backgroundImage: `url(${cardBgUrl})` }}
             to="/react/section1/welcome/01-welcome-welcome-welcome"
           >
             <span className={styles.cardOverlay}>
-              <span className={styles.cardTitle}>React ⚛️ Book</span>
+              <span className={styles.cardTitle}>React ⚛️</span>
             </span>
           </Link>
 
@@ -27,7 +54,7 @@ export default function Home(): ReactNode {
             to="/spring-microservice/section1/13-basics-of-api"
           >
             <span className={styles.cardOverlay}>
-              <span className={styles.cardTitle}>Spring🌱🧩 Book</span>
+              <span className={styles.cardTitle}>Spring🌱🧩</span>
             </span>
           </Link>
 
@@ -37,7 +64,7 @@ export default function Home(): ReactNode {
             to="/spring-codingninja/section1/00-index"
           >
             <span className={styles.cardOverlay}>
-              <span className={styles.cardTitle}>Spring🌱🥷 Book</span>
+              <span className={styles.cardTitle}>Spring🌱🥷</span>
             </span>
           </Link>
 
@@ -47,7 +74,7 @@ export default function Home(): ReactNode {
             to="/java-codingninja/java/java_interview_qa_simple/01-java-dsa-interview-q-a-table-of-contents"
           >
             <span className={styles.cardOverlay}>
-              <span className={styles.cardTitle}>Java ♨️ Q&A Book</span>
+              <span className={styles.cardTitle}>Java ♨️ Q&A</span>
             </span>
           </Link>
         </div>

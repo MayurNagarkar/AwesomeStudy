@@ -1,17 +1,60 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
+import {useLocation} from '@docusaurus/router';
 import clsx from 'clsx';
 import type {Props} from '@theme/MDXComponents/Img';
 
 import styles from './styles.module.css';
 
+type ImageMode = 'fit' | 'original';
+
 export default function MDXImg(props: Props): JSX.Element {
   const [isOpen, setIsOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState('');
+  const [mode, setMode] = useState<ImageMode>('fit');
+  const [dimensions, setDimensions] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
   const imageRef = useRef<HTMLImageElement>(null);
+  const viewportRef = useRef<HTMLSpanElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const {pathname} = useLocation();
+
+  const closeModal = useCallback(() => {
+    if (
+      typeof document !== 'undefined' &&
+      document.fullscreenElement === modalRef.current
+    ) {
+      void document.exitFullscreen().catch(() => {});
+    }
+    setIsFullscreen(false);
+    setFullscreenError('');
+    setIsOpen(false);
+  }, []);
+
+  // Default to "fit to window" and close any open modal on page or image change.
+  useEffect(() => {
+    setMode('fit');
+    closeModal();
+    if (viewportRef.current) {
+      viewportRef.current.scrollTop = 0;
+      viewportRef.current.scrollLeft = 0;
+    }
+  }, [pathname, props.src, closeModal]);
+
+  // Populate natural dimensions when an image is already loaded from cache.
+  useEffect(() => {
+    const img = imageRef.current;
+    if (img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      setDimensions({width: img.naturalWidth, height: img.naturalHeight});
+    } else {
+      setDimensions(null);
+    }
+  }, [props.src]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -20,11 +63,15 @@ export default function MDXImg(props: Props): JSX.Element {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
+    closeButtonRef.current?.focus({preventScroll: true});
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setIsOpen(false);
+        if (document.fullscreenElement === modalRef.current) {
+          // Let Escape exit fullscreen first instead of dismissing the modal immediately.
+          return;
+        }
+        closeModal();
       }
     };
     const handleFullscreenChange = () => {
@@ -35,12 +82,15 @@ export default function MDXImg(props: Props): JSX.Element {
     document.addEventListener('fullscreenchange', handleFullscreenChange);
 
     return () => {
+      if (document.fullscreenElement === modalRef.current) {
+        void document.exitFullscreen().catch(() => {});
+      }
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      imageRef.current?.focus();
+      lastFocusedRef.current?.focus({preventScroll: true});
     };
-  }, [isOpen]);
+  }, [isOpen, closeModal]);
 
   const toggleFullscreen = async () => {
     const modal = modalRef.current;
@@ -71,8 +121,37 @@ export default function MDXImg(props: Props): JSX.Element {
     className,
     onDoubleClick,
     onKeyDown,
+    onLoad,
     ...imageProps
   } = props;
+
+  const handleLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = event.currentTarget;
+    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+      setDimensions({width: img.naturalWidth, height: img.naturalHeight});
+    }
+    onLoad?.(event);
+  };
+
+  const selectMode =
+    (nextMode: ImageMode) => (event: React.MouseEvent<HTMLButtonElement>) => {
+      event.preventDefault();
+      event.stopPropagation();
+      setMode(nextMode);
+
+      if (nextMode === 'fit' && viewportRef.current) {
+        viewportRef.current.scrollTop = 0;
+        viewportRef.current.scrollLeft = 0;
+      }
+    };
+
+  const openModal = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    lastFocusedRef.current = event.currentTarget;
+    setFullscreenError('');
+    setIsOpen(true);
+  };
 
   const openOnKeyDown = (event: React.KeyboardEvent<HTMLImageElement>) => {
     onKeyDown?.(event);
@@ -81,30 +160,95 @@ export default function MDXImg(props: Props): JSX.Element {
     }
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
+      lastFocusedRef.current = imageRef.current;
+      setFullscreenError('');
       setIsOpen(true);
     }
   };
 
   const image = (
-    <img
-      decoding="async"
-      loading="lazy"
-      {...imageProps}
-      alt={alt}
-      className={clsx(className, styles.trigger)}
-      role="button"
-      tabIndex={0}
-      aria-label={`Open image${alt ? `: ${alt}` : ''}`}
-      title="Double-click or press Enter to view image"
-      ref={imageRef}
-      onDoubleClick={(event) => {
-        onDoubleClick?.(event);
-        if (!event.defaultPrevented) {
-          setIsOpen(true);
-        }
-      }}
-      onKeyDown={openOnKeyDown}
-    />
+    <span className={styles.inlineWrapper} data-image-mode={mode}>
+      <span
+        className={styles.inlineToolbar}
+        role="group"
+        aria-label="Image view controls"
+      >
+        <button
+          type="button"
+          className={clsx(
+            styles.inlineButton,
+            mode === 'fit' && styles.inlineButtonActive,
+          )}
+          aria-pressed={mode === 'fit'}
+          onClick={selectMode('fit')}
+          onDoubleClick={(event) => event.stopPropagation()}
+        >
+          Fit to window
+        </button>
+        <button
+          type="button"
+          className={styles.inlineButton}
+          aria-haspopup="dialog"
+          title="Open image in modal"
+          onClick={openModal}
+          onDoubleClick={(event) => event.stopPropagation()}
+        >
+          Modal
+        </button>
+        <button
+          type="button"
+          className={clsx(
+            styles.inlineButton,
+            mode === 'original' && styles.inlineButtonActive,
+          )}
+          aria-pressed={mode === 'original'}
+          onClick={selectMode('original')}
+          onDoubleClick={(event) => event.stopPropagation()}
+        >
+          Original size
+        </button>
+        {dimensions && (
+          <span className={styles.dimensions}>
+            {dimensions.width} × {dimensions.height} px
+          </span>
+        )}
+      </span>
+
+      <span
+        ref={viewportRef}
+        className={clsx(
+          styles.inlineViewport,
+          mode === 'original' && styles.inlineViewportOriginal,
+        )}
+      >
+        <img
+          decoding="async"
+          loading="lazy"
+          {...imageProps}
+          alt={alt}
+          className={clsx(
+            className,
+            styles.trigger,
+            mode === 'fit' ? styles.imageFit : styles.imageOriginal,
+          )}
+          role="button"
+          tabIndex={0}
+          aria-label={`Open image${alt ? `: ${alt}` : ''}`}
+          title="Double-click or press Enter to view image"
+          ref={imageRef}
+          onLoad={handleLoad}
+          onDoubleClick={(event) => {
+            onDoubleClick?.(event);
+            if (!event.defaultPrevented) {
+              lastFocusedRef.current = imageRef.current;
+              setFullscreenError('');
+              setIsOpen(true);
+            }
+          }}
+          onKeyDown={openOnKeyDown}
+        />
+      </span>
+    </span>
   );
 
   return (
@@ -145,9 +289,13 @@ export default function MDXImg(props: Props): JSX.Element {
               }
             }}
             onClick={(event) => {
+              event.stopPropagation();
               if (event.target === event.currentTarget) {
-                setIsOpen(false);
+                closeModal();
               }
+            }}
+            onDoubleClick={(event) => {
+              event.stopPropagation();
             }}
           >
             <div className={styles.toolbar}>
@@ -162,13 +310,17 @@ export default function MDXImg(props: Props): JSX.Element {
                 ref={closeButtonRef}
                 type="button"
                 className={styles.control}
-                onClick={() => setIsOpen(false)}
+                onClick={closeModal}
                 aria-label="Close image preview"
               >
                 Close
               </button>
             </div>
-            <img className={styles.preview} src={props.src} alt={alt ?? ''} />
+            <img
+              className={styles.preview}
+              src={imageProps.src}
+              alt={alt ?? ''}
+            />
             {fullscreenError && (
               <p className={styles.error} role="alert">
                 {fullscreenError}

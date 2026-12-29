@@ -1,62 +1,163 @@
+/* Inline view controls and image modes */
+.inlineWrapper {
+  display: block;
+  margin: 0.75rem 0;
+  max-width: 100%;
+}
+
+.inlineToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.4rem;
+}
+
+.inlineButton {
+  appearance: none;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.3rem 0.65rem;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.inlineButton:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.inlineButton:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.inlineButtonActive,
+.inlineButtonActive:hover {
+  background: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: #ffffff;
+}
+
+.dimensions {
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.75rem;
+  margin-left: 0.25rem;
+}
+
+.inlineViewport {
+  display: block;
+  max-width: 100%;
+}
+
+.inlineViewportOriginal {
+  overflow: visible;
+  max-height: none;
+}
+
 .trigger {
-  height: auto;
   cursor: zoom-in;
 }
 
+.imageFit {
+  display: block;
+  max-width: 100% !important;
+  max-height: calc(100vh - var(--ifm-navbar-height, 60px) - 11.5rem) !important;
+  max-height: calc(100dvh - var(--ifm-navbar-height, 60px) - 11.5rem) !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+}
+
+/* Fits container width with full vertical height visible (no inner clipping/scrollbars).
+   Change `width: auto !important;` to `width: 100% !important;` if smaller images
+   should also stretch to the full content width. */
+.imageOriginal {
+  display: block;
+  max-width: 100% !important;
+  max-height: none !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Full modal preview (no Fit/Original controls inside the modal) */
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 2000;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  padding: 1rem;
-  background: rgb(0 0 0 / 60%);
-  color: #fff;
+  gap: 0.75rem;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  padding: 4.25rem 1rem 1rem;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.88);
 }
 
 .overlay:fullscreen {
   width: 100vw;
   height: 100vh;
-  box-sizing: border-box;
+  height: 100dvh;
+  background: #000000;
 }
 
 .toolbar {
   position: absolute;
-  top: 1rem;
+  top: 0.75rem;
   right: 1rem;
+  z-index: 2;
   display: flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
 .control {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid rgb(255 255 255 / 70%);
-  border-radius: 0.25rem;
-  background: rgb(0 0 0 / 60%);
-  color: #fff;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background: rgba(24, 24, 24, 0.85);
+  color: #ffffff;
   cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.45rem 0.8rem;
 }
 
-.control:hover,
+.control:hover {
+  background: rgba(55, 55, 55, 0.95);
+}
+
 .control:focus-visible {
-  background: rgb(255 255 255 / 20%);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .preview {
   display: block;
-  max-width: 100%;
-  max-height: calc(100vh - 5rem);
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 5.5rem);
+  max-height: calc(100dvh - 5.5rem);
+  width: auto;
+  height: auto;
   object-fit: contain;
-}
-
-.overlay:fullscreen .preview {
-  max-height: calc(100vh - 5rem);
 }
 
 .error {
   margin: 0;
-  color: #fff;
+  color: #ffb4b4;
+  font-size: 0.85rem;
+  text-align: center;
 }
