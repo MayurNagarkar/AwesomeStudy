@@ -27,6 +27,7 @@ export default function MDXImg(props: Props): JSX.Element {
   const closeModal = useCallback(() => {
     if (
       typeof document !== 'undefined' &&
+      modalRef.current !== null &&
       document.fullscreenElement === modalRef.current
     ) {
       void document.exitFullscreen().catch(() => {});
@@ -67,7 +68,10 @@ export default function MDXImg(props: Props): JSX.Element {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        if (document.fullscreenElement === modalRef.current) {
+        if (
+          modalRef.current !== null &&
+          document.fullscreenElement === modalRef.current
+        ) {
           // Let Escape exit fullscreen first instead of dismissing the modal immediately.
           return;
         }
@@ -75,20 +79,28 @@ export default function MDXImg(props: Props): JSX.Element {
       }
     };
     const handleFullscreenChange = () => {
-      setIsFullscreen(document.fullscreenElement === modalRef.current);
+      setIsFullscreen(
+        modalRef.current !== null &&
+          document.fullscreenElement === modalRef.current,
+      );
     };
 
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('fullscreenchange', handleFullscreenChange);
 
     return () => {
-      if (document.fullscreenElement === modalRef.current) {
+      if (
+        modalRef.current !== null &&
+        document.fullscreenElement === modalRef.current
+      ) {
         void document.exitFullscreen().catch(() => {});
       }
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      lastFocusedRef.current?.focus({preventScroll: true});
+      if (lastFocusedRef.current?.isConnected) {
+        lastFocusedRef.current.focus({preventScroll: true});
+      }
     };
   }, [isOpen, closeModal]);
 
