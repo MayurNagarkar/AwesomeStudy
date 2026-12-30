@@ -1,13 +1,13 @@
 ---
-id: 27-html
-title: "27-html"
-sidebar_label: "27-html"
-slug: /html/05-forms/27-html
-description: "27-html"
+id: index
+title: "index"
+sidebar_label: "index"
+slug: /html/05-forms/index
+description: "index"
 last_update:
   date: 2026-12-29
 ---
 
 ## Forms
 
-![05-forms](/img/html/05-forms/html-27.jpg)
+![05-forms](/img/html/00-qna/html5-qna-5.jpg)
