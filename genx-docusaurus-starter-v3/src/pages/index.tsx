@@ -14,7 +14,7 @@ export default function Home(): ReactNode {
           <Link
             className={styles.card}
             style={{ backgroundImage: `url(${cardBgUrl})` }}
-            to="/html/01-fundamentals/01-html"
+            to="/html/01-fundamentals/index"
           >
             <span className={styles.cardOverlay}>
               <span className={styles.cardTitle}>HTML 📝</span>
@@ -23,7 +23,7 @@ export default function Home(): ReactNode {
           <Link
             className={styles.card}
             style={{ backgroundImage: `url(${cardBgUrl})` }}
-            to="/css/01-how-css-works/01-css"
+            to="/css/01-how-css-works/index"
           >
             <span className={styles.cardOverlay}>
               <span className={styles.cardTitle}>CSS 🎨</span>
@@ -32,7 +32,7 @@ export default function Home(): ReactNode {
           <Link
             className={styles.card}
             style={{ backgroundImage: `url(${cardBgUrl})` }}
-            to="/javascript/01-fundamentals/01-js"
+            to="/javascript/01-fundamentals/index"
           >
             <span className={styles.cardOverlay}>
               <span className={styles.cardTitle}>JavaScript 💻</span>
