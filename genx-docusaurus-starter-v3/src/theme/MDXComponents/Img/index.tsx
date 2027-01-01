@@ -12,17 +12,35 @@ export default function MDXImg(props: Props): JSX.Element {
   const [isOpen, setIsOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState('');
-  const [mode, setMode] = useState<ImageMode>('fit');
+  const [mode, setMode] = useState<ImageMode>('original');
+  const [isToolbarPinned, setIsToolbarPinned] = useState(false);
+  const [isToolbarHovered, setIsToolbarHovered] = useState(false);
+  const [isHoverSuppressed, setIsHoverSuppressed] = useState(false);
+  const [isToolbarFocused, setIsToolbarFocused] = useState(false);
   const [dimensions, setDimensions] = useState<{
     width: number;
     height: number;
   } | null>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const viewportRef = useRef<HTMLSpanElement>(null);
+  const toolbarRef = useRef<HTMLSpanElement>(null);
+  const toolbarTriggerRef = useRef<HTMLButtonElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const {pathname} = useLocation();
+
+  const isToolbarOpen =
+    isToolbarPinned ||
+    (isToolbarHovered && !isHoverSuppressed) ||
+    (isToolbarFocused && !isHoverSuppressed);
+
+  const resetToolbar = useCallback(() => {
+    setIsToolbarPinned(false);
+    setIsToolbarHovered(false);
+    setIsHoverSuppressed(false);
+    setIsToolbarFocused(false);
+  }, []);
 
   const closeModal = useCallback(() => {
     if (
@@ -37,15 +55,46 @@ export default function MDXImg(props: Props): JSX.Element {
     setIsOpen(false);
   }, []);
 
-  // Default to "fit to window" and close any open modal on page or image change.
+  // Default to "original" and close any open modal/toolbar on page or image change.
   useEffect(() => {
-    setMode('fit');
+    setMode('original');
+    resetToolbar();
     closeModal();
     if (viewportRef.current) {
       viewportRef.current.scrollTop = 0;
       viewportRef.current.scrollLeft = 0;
     }
-  }, [pathname, props.src, closeModal]);
+  }, [pathname, props.src, closeModal, resetToolbar]);
+
+  useEffect(() => {
+    if (!isToolbarOpen) {
+      return undefined;
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        toolbarRef.current &&
+        !toolbarRef.current.contains(event.target as Node)
+      ) {
+        resetToolbar();
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !isOpen) {
+        setIsToolbarPinned(false);
+        setIsToolbarFocused(false);
+        setIsHoverSuppressed(true);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isToolbarOpen, isOpen, resetToolbar]);
 
   // Populate natural dimensions when an image is already loaded from cache.
   useEffect(() => {
@@ -160,9 +209,53 @@ export default function MDXImg(props: Props): JSX.Element {
   const openModal = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     event.stopPropagation();
-    lastFocusedRef.current = event.currentTarget;
+    lastFocusedRef.current = toolbarTriggerRef.current ?? event.currentTarget;
+    resetToolbar();
     setFullscreenError('');
     setIsOpen(true);
+  };
+
+  const toggleToolbar = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (isToolbarPinned) {
+      setIsToolbarPinned(false);
+      setIsHoverSuppressed(true);
+    } else {
+      setIsToolbarPinned(true);
+      setIsHoverSuppressed(false);
+    }
+  };
+
+  const handleToolbarMouseEnter = () => {
+    setIsToolbarHovered(true);
+  };
+
+  const handleToolbarMouseLeave = () => {
+    setIsToolbarHovered(false);
+    setIsHoverSuppressed(false);
+  };
+
+  const handleToolbarFocus = (event: React.FocusEvent<HTMLSpanElement>) => {
+    let isFocusVisible = false;
+    try {
+      isFocusVisible = event.target.matches(':focus-visible');
+    } catch {
+      isFocusVisible = false;
+    }
+    if (isFocusVisible) {
+      setIsToolbarFocused(true);
+      setIsHoverSuppressed(false);
+    }
+  };
+
+  const handleToolbarBlur = (event: React.FocusEvent<HTMLSpanElement>) => {
+    if (
+      toolbarRef.current &&
+      !toolbarRef.current.contains(event.relatedTarget as Node | null)
+    ) {
+      setIsToolbarFocused(false);
+    }
   };
 
   const openOnKeyDown = (event: React.KeyboardEvent<HTMLImageElement>) => {
@@ -181,49 +274,74 @@ export default function MDXImg(props: Props): JSX.Element {
   const image = (
     <span className={styles.inlineWrapper} data-image-mode={mode}>
       <span
-        className={styles.inlineToolbar}
+        ref={toolbarRef}
+        className={clsx(
+          styles.inlineToolbar,
+          isToolbarOpen && styles.inlineToolbarOpen,
+          isToolbarPinned && styles.inlineToolbarPinned,
+        )}
         role="group"
         aria-label="Image view controls"
+        onMouseEnter={handleToolbarMouseEnter}
+        onMouseLeave={handleToolbarMouseLeave}
+        onFocus={handleToolbarFocus}
+        onBlur={handleToolbarBlur}
       >
         <button
+          ref={toolbarTriggerRef}
           type="button"
-          className={clsx(
-            styles.inlineButton,
-            mode === 'fit' && styles.inlineButtonActive,
-          )}
-          aria-pressed={mode === 'fit'}
-          onClick={selectMode('fit')}
+          className={styles.inlineToolbarTrigger}
+          aria-label="Toggle image view controls"
+          aria-expanded={isToolbarOpen}
+          title={
+            isToolbarPinned ? 'Close image view controls' : 'Image view controls'
+          }
+          onClick={toggleToolbar}
           onDoubleClick={(event) => event.stopPropagation()}
         >
-          Fit to window
-        </button>
-        <button
-          type="button"
-          className={styles.inlineButton}
-          aria-haspopup="dialog"
-          title="Open image in modal"
-          onClick={openModal}
-          onDoubleClick={(event) => event.stopPropagation()}
-        >
-          Modal
-        </button>
-        <button
-          type="button"
-          className={clsx(
-            styles.inlineButton,
-            mode === 'original' && styles.inlineButtonActive,
-          )}
-          aria-pressed={mode === 'original'}
-          onClick={selectMode('original')}
-          onDoubleClick={(event) => event.stopPropagation()}
-        >
-          Original size
-        </button>
-        {dimensions && (
-          <span className={styles.dimensions}>
-            {dimensions.width} × {dimensions.height} px
+          <span className={styles.inlineToolbarIcon} aria-hidden="true">
+            {'\u2699\uFE0E'}
           </span>
-        )}
+        </button>
+
+        <span className={styles.inlineToolbarDrawer}>
+          <span className={styles.inlineToolbarButtons}>
+            <button
+              type="button"
+              className={clsx(
+                styles.inlineButton,
+                mode === 'fit' && styles.inlineButtonActive,
+              )}
+              aria-pressed={mode === 'fit'}
+              onClick={selectMode('fit')}
+              onDoubleClick={(event) => event.stopPropagation()}
+            >
+              Fit to window
+            </button>
+            <button
+              type="button"
+              className={styles.inlineButton}
+              aria-haspopup="dialog"
+              title="Open image in modal"
+              onClick={openModal}
+              onDoubleClick={(event) => event.stopPropagation()}
+            >
+              Modal
+            </button>
+            <button
+              type="button"
+              className={clsx(
+                styles.inlineButton,
+                mode === 'original' && styles.inlineButtonActive,
+              )}
+              aria-pressed={mode === 'original'}
+              onClick={selectMode('original')}
+              onDoubleClick={(event) => event.stopPropagation()}
+            >
+              Original size
+            </button>
+          </span>
+        </span>
       </span>
 
       <span

@@ -95,6 +95,11 @@ const config: Config = {
               type: 'docSidebar',
               sidebarId: 'javaCNSidebar',
               label: 'Java ♨️ Q&A',
+            },
+            {
+              type: 'docSidebar',
+              sidebarId: 'dsaSidebar',
+              label: 'DSA 📊',
             }
           ],
         },

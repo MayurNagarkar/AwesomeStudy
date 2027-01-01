@@ -77,6 +77,16 @@ export default function Home(): ReactNode {
               <span className={styles.cardTitle}>Java ♨️ Q&A</span>
             </span>
           </Link>
+
+          <Link
+            className={styles.card}
+            style={{ backgroundImage: `url(${cardBgUrl})` }}
+            to="/dsa/01-queue/01-queue-introduction"
+          >
+            <span className={styles.cardOverlay}>
+              <span className={styles.cardTitle}>DSA 📊</span>
+            </span>
+          </Link>
         </div>
       </main>
     </Layout>
