@@ -22,11 +22,46 @@ function classifyPath(relPath: string): StagedFile['kind'] {
   return 'other';
 }
 
+function buildUniqueManifestFileName(zipName: string, previousName: string): string {
+  const now = new Date();
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const stamp = [
+    now.getFullYear(),
+    pad2(now.getMonth() + 1),
+    pad2(now.getDate()),
+    '-',
+    pad2(now.getHours()),
+    pad2(now.getMinutes()),
+    pad2(now.getSeconds()),
+  ].join('');
+
+  const zipStem = zipName
+    .replace(/\.zip$/i, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 32);
+
+  const prefix = zipStem ? `genx-merge-manifest-${zipStem}` : 'genx-merge-manifest';
+  let candidate = `${prefix}-${stamp}.json`;
+
+  if (candidate === previousName) {
+    const ms = String(now.getMilliseconds()).padStart(3, '0');
+    candidate = `${prefix}-${stamp}-${ms}.json`;
+  }
+  if (candidate === previousName) {
+    const rand = Math.random().toString(36).slice(2, 6);
+    candidate = `${prefix}-${stamp}-${rand}.json`;
+  }
+  return candidate;
+}
+
 export default function GenXMergePage(): JSX.Element {
   const [zipName, setZipName] = useState<string>('');
   const [files, setFiles] = useState<StagedFile[]>([]);
   const [status, setStatus] = useState<string>('Upload a Gen-X Docusaurus ZIP to inspect all files before merging.');
   const [overwriteCategories, setOverwriteCategories] = useState<boolean>(false);
+  const [lastManifestFileName, setLastManifestFileName] = useState<string>('');
   const [error, setError] = useState<string>('');
 
   const handleZipUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -34,6 +69,7 @@ export default function GenXMergePage(): JSX.Element {
     setError('');
     if (!file) return;
     setZipName(file.name);
+    setLastManifestFileName('');
     setStatus(`Inspecting ${file.name}...`);
 
     try {
@@ -114,10 +150,12 @@ export default function GenXMergePage(): JSX.Element {
   const selectedFiles = files.filter((f) => f.selected);
 
   const handleDownloadMergeManifest = () => {
+    setError('');
     if (!selectedFiles.length) {
       setError('Select at least one file to generate a merge manifest.');
       return;
     }
+    const fileName = buildUniqueManifestFileName(zipName, lastManifestFileName);
     const manifest = {
       sourceZip: zipName || 'genx-export.zip',
       createdAt: new Date().toISOString(),
@@ -134,14 +172,23 @@ export default function GenXMergePage(): JSX.Element {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'genx-merge-manifest.json';
+    a.download = fileName;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus(`Downloaded genx-merge-manifest.json (${selectedFiles.length} file(s)). Run: npm run genx:merge:manifest`);
+    setLastManifestFileName(fileName);
+    setStatus(
+      `Downloaded ${fileName} (${selectedFiles.length} file(s)). Run: npm run genx:merge:manifest -- ~/Downloads/${fileName}`
+    );
   };
 
   const handleCopyManifestCommand = async () => {
-    const cmd = 'npm run genx:merge:manifest -- ~/Downloads/genx-merge-manifest.json';
+    if (!lastManifestFileName && files.length > 0) {
+      setError('Click "Merge (Download Manifest)" first to download a manifest and update the CLI command.');
+      return;
+    }
+    setError('');
+    const fileName = lastManifestFileName || 'genx-merge-manifest.json';
+    const cmd = `npm run genx:merge:manifest -- ~/Downloads/${fileName}`;
     try {
       await navigator.clipboard.writeText(cmd);
       setStatus(`Copied command: ${cmd}`);
