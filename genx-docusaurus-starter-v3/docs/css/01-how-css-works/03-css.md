@@ -10,4 +10,8 @@ last_update:
 
 ## How CSS Works
 
-![01-how-css-works](/img/css/01-how-css-works/css-03.jpg)
+![01-how-css-works — part 1](/img/css/01-how-css-works/css-03-1.jpg)
+
+---
+
+![01-how-css-works — part 2](/img/css/01-how-css-works/css-03-2.jpg)

@@ -10,4 +10,8 @@ last_update:
 
 ## Rapid Fire Favorites
 
-![13-rapid-fire-favorites](/img/css/13-rapid-fire-favorites/css-29.jpg)
+![13-rapid-fire-favorites — part 1](/img/css/13-rapid-fire-favorites/css-29-1.jpg)
+
+---
+
+![13-rapid-fire-favorites — part 2](/img/css/13-rapid-fire-favorites/css-29-2.jpg)

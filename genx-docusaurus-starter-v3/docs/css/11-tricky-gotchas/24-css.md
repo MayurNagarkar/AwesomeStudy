@@ -10,4 +10,8 @@ last_update:
 
 ## Tricky Gotchas
 
-![11-tricky-gotchas](/img/css/11-tricky-gotchas/css-24.jpg)
+![11-tricky-gotchas — part 1](/img/css/11-tricky-gotchas/css-24-1.jpg)
+
+---
+
+![11-tricky-gotchas — part 2](/img/css/11-tricky-gotchas/css-24-2.jpg)

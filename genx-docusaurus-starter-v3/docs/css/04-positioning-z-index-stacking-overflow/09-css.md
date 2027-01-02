@@ -10,4 +10,8 @@ last_update:
 
 ## Positioning, Z-Index, Stacking, and Overflow
 
-![04-positioning-z-index-stacking-overflow](/img/css/04-positioning-z-index-stacking-overflow/css-09.jpg)
+![04-positioning-z-index-stacking-overflow — part 1](/img/css/04-positioning-z-index-stacking-overflow/css-09-1.jpg)
+
+---
+
+![04-positioning-z-index-stacking-overflow — part 2](/img/css/04-positioning-z-index-stacking-overflow/css-09-2.jpg)

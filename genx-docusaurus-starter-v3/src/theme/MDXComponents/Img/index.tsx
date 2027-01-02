@@ -1,18 +1,74 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useLocation} from '@docusaurus/router';
+import {usePluginData} from '@docusaurus/useGlobalData';
 import clsx from 'clsx';
 import type {Props} from '@theme/MDXComponents/Img';
+import {useImageMode, type ImageMode} from '@site/src/contexts/ImageModeContext';
 
 import styles from './styles.module.css';
 
-type ImageMode = 'fit' | 'original';
+interface SectionImageItem {
+  src: string;
+  alt: string;
+  pageTitle: string;
+  pagePermalink: string;
+}
+
+interface SectionGallery {
+  sectionLabel: string;
+  images: SectionImageItem[];
+}
+
+interface SectionImagesPluginData {
+  sections: Record<string, SectionGallery>;
+  permalinkToSection: Record<string, string>;
+}
+
+function normalizePath(value: string): string {
+  if (!value) {
+    return '/';
+  }
+  let decoded = value;
+  try {
+    decoded = decodeURI(value);
+  } catch {
+    decoded = value;
+  }
+  const stripped = decoded.replace(/\/+$/, '');
+  return stripped || '/';
+}
+
+function normalizeSrcForMatch(src: string | undefined): string {
+  if (!src) {
+    return '';
+  }
+  try {
+    return decodeURI(src);
+  } catch {
+    return src;
+  }
+}
+
+function stripWebpackImageHash(src: string): string {
+  const clean = normalizeSrcForMatch(src).split(/[?#]/)[0];
+  const fileName = clean.split('/').pop() ?? '';
+  // Docusaurus mdx-loader emits /assets/images/<name>-<32-hex-hash>.<ext>
+  return fileName.replace(/-[0-9a-f]{8,}(?=\.[^.]+$)/i, '').toLowerCase();
+}
 
 export default function MDXImg(props: Props): JSX.Element {
+  const {globalMode, version: globalModeVersion} = useImageMode();
+  const sectionImagesData = usePluginData('section-images-plugin') as
+    | SectionImagesPluginData
+    | undefined;
   const [isOpen, setIsOpen] = useState(false);
+  const [modalItems, setModalItems] = useState<SectionImageItem[]>([]);
+  const [modalIndex, setModalIndex] = useState(0);
+  const [modalSectionLabel, setModalSectionLabel] = useState('');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState('');
-  const [mode, setMode] = useState<ImageMode>('original');
+  const [mode, setMode] = useState<ImageMode>(globalMode);
   const [isToolbarPinned, setIsToolbarPinned] = useState(false);
   const [isToolbarHovered, setIsToolbarHovered] = useState(false);
   const [isHoverSuppressed, setIsHoverSuppressed] = useState(false);
@@ -28,7 +84,11 @@ export default function MDXImg(props: Props): JSX.Element {
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const globalModeRef = useRef<ImageMode>(globalMode);
+  const lastAppliedGlobalVersionRef = useRef<number>(globalModeVersion);
   const {pathname} = useLocation();
+
+  globalModeRef.current = globalMode;
 
   const isToolbarOpen =
     isToolbarPinned ||
@@ -55,9 +115,9 @@ export default function MDXImg(props: Props): JSX.Element {
     setIsOpen(false);
   }, []);
 
-  // Default to "original" and close any open modal/toolbar on page or image change.
+  // Sync with the global image mode and close any open modal/toolbar on page or image change.
   useEffect(() => {
-    setMode('original');
+    setMode(globalModeRef.current);
     resetToolbar();
     closeModal();
     if (viewportRef.current) {
@@ -65,6 +125,19 @@ export default function MDXImg(props: Props): JSX.Element {
       viewportRef.current.scrollLeft = 0;
     }
   }, [pathname, props.src, closeModal, resetToolbar]);
+
+  // Apply global navbar mode changes immediately across every image on the page.
+  useEffect(() => {
+    if (lastAppliedGlobalVersionRef.current === globalModeVersion) {
+      return;
+    }
+    lastAppliedGlobalVersionRef.current = globalModeVersion;
+    setMode(globalMode);
+    if (globalMode === 'fit' && viewportRef.current) {
+      viewportRef.current.scrollTop = 0;
+      viewportRef.current.scrollLeft = 0;
+    }
+  }, [globalMode, globalModeVersion]);
 
   useEffect(() => {
     if (!isToolbarOpen) {
@@ -125,6 +198,14 @@ export default function MDXImg(props: Props): JSX.Element {
           return;
         }
         closeModal();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setModalIndex((prev) => (prev > 0 ? prev - 1 : prev));
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setModalIndex((prev) =>
+          prev < modalItems.length - 1 ? prev + 1 : prev,
+        );
       }
     };
     const handleFullscreenChange = () => {
@@ -151,7 +232,20 @@ export default function MDXImg(props: Props): JSX.Element {
         lastFocusedRef.current.focus({preventScroll: true});
       }
     };
-  }, [isOpen, closeModal]);
+  }, [isOpen, closeModal, modalItems.length]);
+
+  useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') {
+      return;
+    }
+    const neighbors = [modalItems[modalIndex - 1], modalItems[modalIndex + 1]];
+    for (const neighbor of neighbors) {
+      if (neighbor?.src) {
+        const preloader = new window.Image();
+        preloader.src = neighbor.src;
+      }
+    }
+  }, [isOpen, modalIndex, modalItems]);
 
   const toggleFullscreen = async () => {
     const modal = modalRef.current;
@@ -206,13 +300,126 @@ export default function MDXImg(props: Props): JSX.Element {
       }
     };
 
+  const openModalGallery = (focusTarget: HTMLElement | null) => {
+    lastFocusedRef.current = focusTarget;
+    resetToolbar();
+    setFullscreenError('');
+
+    const currentPath = normalizePath(pathname);
+    const targetSrc = normalizeSrcForMatch(imageProps.src);
+    const targetBaseName = stripWebpackImageHash(targetSrc);
+    const fallbackItem: SectionImageItem = {
+      src: imageProps.src ?? '',
+      alt: alt ?? '',
+      pageTitle: '',
+      pagePermalink: currentPath,
+    };
+
+    const pageDomImgs =
+      typeof document !== 'undefined'
+        ? Array.from(
+            document.querySelectorAll<HTMLImageElement>(
+              'img[data-mdx-img="true"]',
+            ),
+          )
+        : [];
+    const domIndex = imageRef.current
+      ? pageDomImgs.indexOf(imageRef.current)
+      : -1;
+
+    const sectionId = sectionImagesData?.permalinkToSection?.[currentPath];
+    const gallery = sectionId
+      ? sectionImagesData?.sections?.[sectionId]
+      : undefined;
+
+    if (gallery && gallery.images.length > 0) {
+      const currentPageIndices: number[] = [];
+      for (let i = 0; i < gallery.images.length; i++) {
+        if (normalizePath(gallery.images[i].pagePermalink) === currentPath) {
+          currentPageIndices.push(i);
+        }
+      }
+
+      let matchedIndex = -1;
+
+      // 1. Primary: exact DOM order on the current page (handles Webpack-hashed /assets/images/... URLs)
+      if (domIndex >= 0 && domIndex < currentPageIndices.length) {
+        matchedIndex = currentPageIndices[domIndex];
+      }
+
+      // 2. Fallback: match exact URL or unhashed filename on the current page
+      if (matchedIndex === -1 && currentPageIndices.length > 0) {
+        for (const idx of currentPageIndices) {
+          const itemSrc = normalizeSrcForMatch(gallery.images[idx].src);
+          if (
+            itemSrc === targetSrc ||
+            (targetBaseName &&
+              stripWebpackImageHash(itemSrc) === targetBaseName)
+          ) {
+            matchedIndex = idx;
+            break;
+          }
+        }
+      }
+
+      // 3. Fallback: match anywhere in the section gallery
+      if (matchedIndex === -1) {
+        matchedIndex = gallery.images.findIndex((item) => {
+          const itemSrc = normalizeSrcForMatch(item.src);
+          return (
+            itemSrc === targetSrc ||
+            (targetBaseName &&
+              stripWebpackImageHash(itemSrc) === targetBaseName)
+          );
+        });
+      }
+
+      if (matchedIndex >= 0) {
+        setModalItems(gallery.images);
+        setModalIndex(matchedIndex);
+        setModalSectionLabel(gallery.sectionLabel);
+        setIsOpen(true);
+        return;
+      }
+    }
+
+    // Fallback when outside a section (or before plugin reload): browse all MDX images on the current page
+    if (pageDomImgs.length > 1 && domIndex >= 0) {
+      const domItems: SectionImageItem[] = pageDomImgs.map((el) => ({
+        src: el.getAttribute('src') ?? '',
+        alt: el.getAttribute('alt') ?? '',
+        pageTitle: '',
+        pagePermalink: currentPath,
+      }));
+      setModalItems(domItems);
+      setModalIndex(domIndex);
+      setModalSectionLabel('');
+      setIsOpen(true);
+      return;
+    }
+
+    setModalItems([fallbackItem]);
+    setModalIndex(0);
+    setModalSectionLabel('');
+    setIsOpen(true);
+  };
+
   const openModal = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     event.stopPropagation();
-    lastFocusedRef.current = toolbarTriggerRef.current ?? event.currentTarget;
-    resetToolbar();
-    setFullscreenError('');
-    setIsOpen(true);
+    openModalGallery(toolbarTriggerRef.current ?? event.currentTarget);
+  };
+
+  const goToPrevImage = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setModalIndex((prev) => (prev > 0 ? prev - 1 : prev));
+  };
+
+  const goToNextImage = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setModalIndex((prev) => (prev < modalItems.length - 1 ? prev + 1 : prev));
   };
 
   const toggleToolbar = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -265,9 +472,7 @@ export default function MDXImg(props: Props): JSX.Element {
     }
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      lastFocusedRef.current = imageRef.current;
-      setFullscreenError('');
-      setIsOpen(true);
+      openModalGallery(imageRef.current);
     }
   };
 
@@ -354,6 +559,7 @@ export default function MDXImg(props: Props): JSX.Element {
         <img
           decoding="async"
           loading="lazy"
+          data-mdx-img="true"
           {...imageProps}
           alt={alt}
           className={clsx(
@@ -370,9 +576,7 @@ export default function MDXImg(props: Props): JSX.Element {
           onDoubleClick={(event) => {
             onDoubleClick?.(event);
             if (!event.defaultPrevented) {
-              lastFocusedRef.current = imageRef.current;
-              setFullscreenError('');
-              setIsOpen(true);
+              openModalGallery(imageRef.current);
             }
           }}
           onKeyDown={openOnKeyDown}
@@ -380,6 +584,19 @@ export default function MDXImg(props: Props): JSX.Element {
       </span>
     </span>
   );
+
+  const activeModalImage = modalItems[modalIndex] ?? {
+    src: imageProps.src ?? '',
+    alt: alt ?? '',
+    pageTitle: '',
+    pagePermalink: normalizePath(pathname),
+  };
+  const hasMultipleImages = modalItems.length > 1;
+  const canGoPrev = modalIndex > 0;
+  const canGoNext = modalIndex < modalItems.length - 1;
+  const modalCaption = [modalSectionLabel, activeModalImage.pageTitle]
+    .filter((part, idx, arr) => Boolean(part) && arr.indexOf(part) === idx)
+    .join(' · ');
 
   return (
     <>
@@ -392,7 +609,7 @@ export default function MDXImg(props: Props): JSX.Element {
             className={styles.overlay}
             role="dialog"
             aria-modal="true"
-            aria-label={alt || 'Image preview'}
+            aria-label={activeModalImage.alt || 'Image preview'}
             onKeyDown={(event) => {
               if (event.key !== 'Tab') {
                 return;
@@ -428,6 +645,16 @@ export default function MDXImg(props: Props): JSX.Element {
               event.stopPropagation();
             }}
           >
+            {hasMultipleImages && (
+              <div className={styles.modalMeta} aria-live="polite">
+                <span className={styles.modalCounter}>
+                  {modalIndex + 1} / {modalItems.length}
+                </span>
+                {modalCaption && (
+                  <span className={styles.modalPageTitle}>{modalCaption}</span>
+                )}
+              </div>
+            )}
             <div className={styles.toolbar}>
               <button
                 type="button"
@@ -446,11 +673,35 @@ export default function MDXImg(props: Props): JSX.Element {
                 Close
               </button>
             </div>
+            {hasMultipleImages && (
+              <button
+                type="button"
+                className={clsx(styles.navButton, styles.navPrev)}
+                onClick={goToPrevImage}
+                disabled={!canGoPrev}
+                aria-label="Previous image"
+                title="Previous image (Left Arrow)"
+              >
+                <span aria-hidden="true">&#8249;</span>
+              </button>
+            )}
             <img
               className={styles.preview}
-              src={imageProps.src}
-              alt={alt ?? ''}
+              src={activeModalImage.src}
+              alt={activeModalImage.alt ?? ''}
             />
+            {hasMultipleImages && (
+              <button
+                type="button"
+                className={clsx(styles.navButton, styles.navNext)}
+                onClick={goToNextImage}
+                disabled={!canGoNext}
+                aria-label="Next image"
+                title="Next image (Right Arrow)"
+              >
+                <span aria-hidden="true">&#8250;</span>
+              </button>
+            )}
             {fullscreenError && (
               <p className={styles.error} role="alert">
                 {fullscreenError}

@@ -38,6 +38,8 @@ const config: Config = {
     ],
   ],
 
+  plugins: ['./plugins/section-images-plugin.js'],
+
   themeConfig: {
     docs: {
       sidebar: {
@@ -102,6 +104,10 @@ const config: Config = {
               label: 'DSA 📊',
             }
           ],
+        },
+        {
+          type: 'custom-globalImageControls',
+          position: 'right',
         },
         {
           to: '/genx-studio',

@@ -231,7 +231,7 @@
   width: 100vw;
   height: 100vh;
   height: 100dvh;
-  padding: 4.25rem 1rem 1rem;
+  padding: 3.25rem 4.75rem 1rem;
   box-sizing: border-box;
   background: rgba(0, 0, 0, 0.88);
 }
@@ -243,6 +243,37 @@
   background: #000000;
 }
 
+.modalMeta {
+  position: absolute;
+  top: 0.75rem;
+  left: 1rem;
+  right: 15rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.modalCounter {
+  flex-shrink: 0;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  background: rgba(24, 24, 24, 0.85);
+}
+
+.modalPageTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.88;
+}
+
 .toolbar {
   position: absolute;
   top: 0.75rem;
@@ -251,6 +282,61 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 999px;
+  background: rgba(24, 24, 24, 0.85);
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.navPrev {
+  left: 1rem;
+}
+
+.navNext {
+  right: 1rem;
+}
+
+.navButton:hover:not(:disabled) {
+  background: rgba(55, 55, 55, 0.95);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.navButton:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.navButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.navButton:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 .control {
@@ -280,7 +366,7 @@
   display: block;
   flex: 0 1 auto;
   min-height: 0;
-  max-width: calc(100vw - 2rem);
+  max-width: calc(100vw - 9.5rem);
   max-height: calc(100vh - 5.5rem);
   max-height: calc(100dvh - 5.5rem);
   width: auto;
@@ -310,5 +396,33 @@
   .inlineViewportOriginal {
     overflow: visible;
     max-height: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .overlay {
+    padding: 4.25rem 0.75rem 1rem;
+  }
+
+  .preview {
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .modalPageTitle {
+    display: none;
+  }
+
+  .navButton {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 1.5rem;
+  }
+
+  .navPrev {
+    left: 0.5rem;
+  }
+
+  .navNext {
+    right: 0.5rem;
   }
 }

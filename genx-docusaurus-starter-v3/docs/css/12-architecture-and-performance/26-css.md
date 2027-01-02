@@ -10,4 +10,8 @@ last_update:
 
 ## Architecture and Performance
 
-![12-architecture-and-performance](/img/css/12-architecture-and-performance/css-26.jpg)
+![12-architecture-and-performance — part 1](/img/css/12-architecture-and-performance/css-26-1.jpg)
+
+---
+
+![12-architecture-and-performance — part 2](/img/css/12-architecture-and-performance/css-26-2.jpg)

@@ -10,4 +10,8 @@ last_update:
 
 ## Typography, Colors, and Backgrounds
 
-![05-typography-colors-backgrounds](/img/css/05-typography-colors-backgrounds/css-13.jpg)
+![05-typography-colors-backgrounds — part 1](/img/css/05-typography-colors-backgrounds/css-13-1.jpg)
+
+---
+
+![05-typography-colors-backgrounds — part 2](/img/css/05-typography-colors-backgrounds/css-13-2.jpg)

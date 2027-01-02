@@ -10,4 +10,8 @@ last_update:
 
 ## Modern CSS
 
-![10-modern-css](/img/css/10-modern-css/css-23.jpg)
+![10-modern-css — part 1](/img/css/10-modern-css/css-23-1.jpg)
+
+---
+
+![10-modern-css — part 2](/img/css/10-modern-css/css-23-2.jpg)

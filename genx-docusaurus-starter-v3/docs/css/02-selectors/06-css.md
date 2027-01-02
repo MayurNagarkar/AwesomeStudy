@@ -10,4 +10,8 @@ last_update:
 
 ## Selectors
 
-![02-selectors](/img/css/02-selectors/css-06.jpg)
+![02-selectors — part 1](/img/css/02-selectors/css-06-1.jpg)
+
+---
+
+![02-selectors — part 2](/img/css/02-selectors/css-06-2.jpg)

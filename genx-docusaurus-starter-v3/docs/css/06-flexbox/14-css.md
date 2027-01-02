@@ -10,4 +10,8 @@ last_update:
 
 ## Flexbox
 
-![06-flexbox](/img/css/06-flexbox/css-14.jpg)
+![06-flexbox — part 1](/img/css/06-flexbox/css-14-1.jpg)
+
+---
+
+![06-flexbox — part 2](/img/css/06-flexbox/css-14-2.jpg)

@@ -10,4 +10,8 @@ last_update:
 
 ## Grid
 
-![07-grid](/img/css/07-grid/css-16.jpg)
+![07-grid — part 1](/img/css/07-grid/css-16-1.jpg)
+
+---
+
+![07-grid — part 2](/img/css/07-grid/css-16-2.jpg)

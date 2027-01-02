@@ -10,4 +10,8 @@ last_update:
 
 ## Box Model and Display
 
-![03-box-model-and-display](/img/css/03-box-model-and-display/css-07.jpg)
+![03-box-model-and-display — part 1](/img/css/03-box-model-and-display/css-07-1.jpg)
+
+---
+
+![03-box-model-and-display — part 2](/img/css/03-box-model-and-display/css-07-2.jpg)

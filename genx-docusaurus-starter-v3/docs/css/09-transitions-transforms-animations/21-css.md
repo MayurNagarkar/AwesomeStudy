@@ -10,4 +10,8 @@ last_update:
 
 ## Transitions, Transforms, and Animations
 
-![09-transitions-transforms-animations](/img/css/09-transitions-transforms-animations/css-21.jpg)
+![09-transitions-transforms-animations — part 1](/img/css/09-transitions-transforms-animations/css-21-1.jpg)
+
+---
+
+![09-transitions-transforms-animations — part 2](/img/css/09-transitions-transforms-animations/css-21-2.jpg)

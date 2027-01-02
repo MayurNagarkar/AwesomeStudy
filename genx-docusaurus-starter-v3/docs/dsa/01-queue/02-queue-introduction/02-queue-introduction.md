@@ -11,5 +11,9 @@ last_update:
 
 ## Queue Introduction - II
 
-![Queue — image 1](/img/dsa/01-queue/02-queue-introduction/02-queue-introduction-img-01.jpg)
+![Queue — image 1](/img/dsa/01-queue/02-queue-introduction/02-queue-1.jpg)
+
+---
+
+![Queue — image 1](/img/dsa/01-queue/02-queue-introduction/02-queue-2.jpg)
 
