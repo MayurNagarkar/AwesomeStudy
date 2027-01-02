@@ -231,9 +231,10 @@
   width: 100vw;
   height: 100vh;
   height: 100dvh;
-  padding: 3.25rem 4.75rem 1rem;
+  padding: 3.25rem 1rem 1rem;
   box-sizing: border-box;
   background: rgba(0, 0, 0, 0.88);
+  touch-action: pan-y pinch-zoom;
 }
 
 .overlay:fullscreen {
@@ -284,11 +285,29 @@
   gap: 0.5rem;
 }
 
-.navButton {
+.navZone {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 3.5rem;
+  bottom: 1rem;
+  width: clamp(4.5rem, 14vw, 9rem);
   z-index: 3;
+  display: flex;
+  align-items: center;
+}
+
+.navZonePrev {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 1rem;
+}
+
+.navZoneNext {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 1rem;
+}
+
+.navButton {
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -305,19 +324,32 @@
   font-size: 1.85rem;
   font-weight: 600;
   line-height: 1;
+  opacity: 0;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    opacity 0.15s ease,
-    transform 0.15s ease;
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .navPrev {
-  left: 1rem;
+  transform: translateX(-6px);
 }
 
 .navNext {
-  right: 1rem;
+  transform: translateX(6px);
+}
+
+@media (hover: hover) {
+  .navZone:hover .navButton:not(:disabled) {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .navZone:hover .navButton:disabled {
+    opacity: 0.3;
+    transform: translateX(0);
+  }
 }
 
 .navButton:hover:not(:disabled) {
@@ -326,16 +358,17 @@
 }
 
 .navButton:active:not(:disabled) {
-  transform: translateY(-50%) scale(0.95);
+  transform: scale(0.95);
 }
 
 .navButton:focus-visible {
+  opacity: 1;
+  transform: translateX(0);
   outline: 2px solid #ffffff;
   outline-offset: 2px;
 }
 
 .navButton:disabled {
-  opacity: 0.3;
   cursor: not-allowed;
 }
 
@@ -366,12 +399,19 @@
   display: block;
   flex: 0 1 auto;
   min-height: 0;
-  max-width: calc(100vw - 9.5rem);
+  max-width: calc(100vw - 2rem);
   max-height: calc(100vh - 5.5rem);
   max-height: calc(100dvh - 5.5rem);
   width: auto;
   height: auto;
   object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.18s ease-out;
+}
+
+.previewSwiping {
+  transition: none;
 }
 
 .error {
@@ -401,7 +441,7 @@
 
 @media (max-width: 640px) {
   .overlay {
-    padding: 4.25rem 0.75rem 1rem;
+    padding: 3.25rem 0.75rem 1rem;
   }
 
   .preview {
@@ -412,17 +452,27 @@
     display: none;
   }
 
+  .navZone {
+    width: 3.5rem;
+  }
+
+  .navZonePrev {
+    padding-left: 0.5rem;
+  }
+
+  .navZoneNext {
+    padding-right: 0.5rem;
+  }
+
   .navButton {
     width: 2.4rem;
     height: 2.4rem;
     font-size: 1.5rem;
   }
+}
 
-  .navPrev {
-    left: 0.5rem;
-  }
-
-  .navNext {
-    right: 0.5rem;
+@media (hover: none) and (pointer: coarse) {
+  .navZone {
+    display: none;
   }
 }

@@ -66,6 +66,8 @@ export default function MDXImg(props: Props): JSX.Element {
   const [modalItems, setModalItems] = useState<SectionImageItem[]>([]);
   const [modalIndex, setModalIndex] = useState(0);
   const [modalSectionLabel, setModalSectionLabel] = useState('');
+  const [swipeOffsetX, setSwipeOffsetX] = useState(0);
+  const [isSwiping, setIsSwiping] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState('');
   const [mode, setMode] = useState<ImageMode>(globalMode);
@@ -84,6 +86,8 @@ export default function MDXImg(props: Props): JSX.Element {
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const touchStartRef = useRef<{x: number; y: number} | null>(null);
+  const swipeDirectionRef = useRef<'horizontal' | 'vertical' | null>(null);
   const globalModeRef = useRef<ImageMode>(globalMode);
   const lastAppliedGlobalVersionRef = useRef<number>(globalModeVersion);
   const {pathname} = useLocation();
@@ -112,6 +116,10 @@ export default function MDXImg(props: Props): JSX.Element {
     }
     setIsFullscreen(false);
     setFullscreenError('');
+    setSwipeOffsetX(0);
+    setIsSwiping(false);
+    touchStartRef.current = null;
+    swipeDirectionRef.current = null;
     setIsOpen(false);
   }, []);
 
@@ -422,6 +430,87 @@ export default function MDXImg(props: Props): JSX.Element {
     setModalIndex((prev) => (prev < modalItems.length - 1 ? prev + 1 : prev));
   };
 
+  const resetSwipe = () => {
+    touchStartRef.current = null;
+    swipeDirectionRef.current = null;
+    setIsSwiping(false);
+    setSwipeOffsetX(0);
+  };
+
+  const handleModalTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (modalItems.length <= 1 || event.touches.length !== 1) {
+      resetSwipe();
+      return;
+    }
+    const touch = event.touches[0];
+    touchStartRef.current = {x: touch.clientX, y: touch.clientY};
+    swipeDirectionRef.current = null;
+    setIsSwiping(false);
+    setSwipeOffsetX(0);
+  };
+
+  const handleModalTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (
+      modalItems.length <= 1 ||
+      !touchStartRef.current ||
+      event.touches.length !== 1
+    ) {
+      resetSwipe();
+      return;
+    }
+
+    const touch = event.touches[0];
+    const dx = touch.clientX - touchStartRef.current.x;
+    const dy = touch.clientY - touchStartRef.current.y;
+
+    if (swipeDirectionRef.current === null) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+        return;
+      }
+      swipeDirectionRef.current =
+        Math.abs(dx) > Math.abs(dy) ? 'horizontal' : 'vertical';
+    }
+
+    if (swipeDirectionRef.current !== 'horizontal') {
+      return;
+    }
+
+    const isAtEdge =
+      (dx > 0 && modalIndex <= 0) ||
+      (dx < 0 && modalIndex >= modalItems.length - 1);
+    const damped = isAtEdge ? dx * 0.25 : dx * 0.65;
+    const clamped = Math.max(-140, Math.min(140, damped));
+    setIsSwiping(true);
+    setSwipeOffsetX(clamped);
+  };
+
+  const handleModalTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    const direction = swipeDirectionRef.current;
+    resetSwipe();
+
+    if (modalItems.length <= 1 || !start || direction !== 'horizontal') {
+      return;
+    }
+
+    const touch = event.changedTouches[0];
+    if (!touch) {
+      return;
+    }
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0 && modalIndex < modalItems.length - 1) {
+        setModalIndex((prev) =>
+          prev < modalItems.length - 1 ? prev + 1 : prev,
+        );
+      } else if (dx > 0 && modalIndex > 0) {
+        setModalIndex((prev) => (prev > 0 ? prev - 1 : prev));
+      }
+    }
+  };
+
   const toggleToolbar = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     event.stopPropagation();
@@ -644,6 +733,10 @@ export default function MDXImg(props: Props): JSX.Element {
             onDoubleClick={(event) => {
               event.stopPropagation();
             }}
+            onTouchStart={handleModalTouchStart}
+            onTouchMove={handleModalTouchMove}
+            onTouchEnd={handleModalTouchEnd}
+            onTouchCancel={resetSwipe}
           >
             {hasMultipleImages && (
               <div className={styles.modalMeta} aria-live="polite">
@@ -674,33 +767,52 @@ export default function MDXImg(props: Props): JSX.Element {
               </button>
             </div>
             {hasMultipleImages && (
-              <button
-                type="button"
-                className={clsx(styles.navButton, styles.navPrev)}
-                onClick={goToPrevImage}
-                disabled={!canGoPrev}
-                aria-label="Previous image"
-                title="Previous image (Left Arrow)"
+              <div
+                className={clsx(styles.navZone, styles.navZonePrev)}
+                onClick={(event) => event.stopPropagation()}
               >
-                <span aria-hidden="true">&#8249;</span>
-              </button>
+                <button
+                  type="button"
+                  className={clsx(styles.navButton, styles.navPrev)}
+                  onClick={goToPrevImage}
+                  disabled={!canGoPrev}
+                  aria-label="Previous image"
+                  title="Previous image (Left Arrow)"
+                >
+                  <span aria-hidden="true">&#8249;</span>
+                </button>
+              </div>
             )}
             <img
-              className={styles.preview}
+              className={clsx(
+                styles.preview,
+                isSwiping && styles.previewSwiping,
+              )}
+              style={
+                swipeOffsetX !== 0
+                  ? {transform: `translateX(${swipeOffsetX}px)`}
+                  : undefined
+              }
               src={activeModalImage.src}
               alt={activeModalImage.alt ?? ''}
+              draggable={false}
             />
             {hasMultipleImages && (
-              <button
-                type="button"
-                className={clsx(styles.navButton, styles.navNext)}
-                onClick={goToNextImage}
-                disabled={!canGoNext}
-                aria-label="Next image"
-                title="Next image (Right Arrow)"
+              <div
+                className={clsx(styles.navZone, styles.navZoneNext)}
+                onClick={(event) => event.stopPropagation()}
               >
-                <span aria-hidden="true">&#8250;</span>
-              </button>
+                <button
+                  type="button"
+                  className={clsx(styles.navButton, styles.navNext)}
+                  onClick={goToNextImage}
+                  disabled={!canGoNext}
+                  aria-label="Next image"
+                  title="Next image (Right Arrow)"
+                >
+                  <span aria-hidden="true">&#8250;</span>
+                </button>
+              </div>
             )}
             {fullscreenError && (
               <p className={styles.error} role="alert">
