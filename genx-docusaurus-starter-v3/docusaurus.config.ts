@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import vsCodeLightModern from './src/theme/prism/vsCodeLightModern';
 
 const config: Config = {
   title: 'Gen-X Docs Hub',
@@ -122,7 +123,7 @@ const config: Config = {
       ]
     },
     prism: {
-      theme: prismThemes.github,
+      theme: vsCodeLightModern,
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['java', 'bash', 'json', 'sql', 'yaml'],
     },

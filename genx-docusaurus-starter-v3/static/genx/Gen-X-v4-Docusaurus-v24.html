@@ -2040,6 +2040,10 @@ public class OrderController {
  <input type="text" id="docCategoryLabel" value="" placeholder="Auto-formatted from Section">
  </div>
  <div class="control-group">
+ <label style="cursor:pointer; justify-content:flex-start; gap:8px;" title="Skip transcription and keep only the main image in the generated .md file (no EOF duplicate)">
+ <input type="checkbox" id="docDontTranscribeOnlyMainImage" style="width:auto; height:auto;">
+ Don't transcribe, only keep main image
+ </label>
  <label style="cursor:pointer; justify-content:flex-start; gap:8px;" title="Append a Markdown image line at EOF pointing to the full source image (card PNG / uploaded image / PDF page)">
  <input type="checkbox" id="docShowSourceImageEof" checked style="width:auto; height:auto;">
  Show source full image at EOF in <code>.md</code>
@@ -2513,6 +2517,7 @@ public class OrderController {
  const docTags = document.getElementById('docTags');
  const docDescription = document.getElementById('docDescription');
  const docCategoryLabel = document.getElementById('docCategoryLabel');
+ const docDontTranscribeOnlyMainImage = document.getElementById('docDontTranscribeOnlyMainImage');
  const docShowSourceImageEof = document.getElementById('docShowSourceImageEof');
  const docIncludeCardPng = document.getElementById('docIncludeCardPng');
  const docIncludeCategoryJson = document.getElementById('docIncludeCategoryJson');
@@ -4462,6 +4467,7 @@ public class OrderController {
  book, section, lecture, sublecture, folderPath, slugDir, baseName, imgBaseName, imgSectionPrefix, id, slug,
  mdFile, imgFile, imgPublicPath, docsFolder, staticFolder,
  title, sidebarPosition, tags, description, categoryLabel,
+ dontTranscribeOnlyMainImage: docDontTranscribeOnlyMainImage ? docDontTranscribeOnlyMainImage.checked : false,
  showSourceImageEof: docShowSourceImageEof ? docShowSourceImageEof.checked : true,
  includeCardPng: docIncludeCardPng.checked,
  includeCategoryJson: docIncludeCategoryJson.checked,
@@ -5315,8 +5321,6 @@ public class OrderController {
 
  function buildDocusaurusDocument() {
  const meta = buildDocusaurusMeta();
- const { clone, assets } = extractCanvasImages(meta);
- const { markdown: bodyMarkdown, usesTabs } = convertNodeToMarkdown(clone, meta);
  const today = new Date().toISOString().slice(0, 10);
  const tagsYaml = meta.tags.length ? `\ntags:\n${meta.tags.map(t => `  - ${t}`).join('\n')}` : '';
  const safeTitle = meta.title.replace(/"/g, '\\"');
@@ -5335,6 +5339,14 @@ public class OrderController {
  '---'
  ].join('\n');
 
+ if (meta.dontTranscribeOnlyMainImage) {
+ const bodyMarkdown = `![${meta.title}](${meta.imgPublicPath})`;
+ const mdContent = [frontmatter, '', `# ${meta.title}`, '', bodyMarkdown, ''].join('\n');
+ return { meta, assets: [], mdContent, bodyMarkdown, usesTabs: false };
+ }
+
+ const { clone, assets } = extractCanvasImages(meta);
+ const { markdown: bodyMarkdown, usesTabs } = convertNodeToMarkdown(clone, meta);
  const mdxImports = usesTabs ? "import Tabs from '@theme/Tabs';\nimport TabItem from '@theme/TabItem';\n" : '';
  const eofSourceBlock = meta.showSourceImageEof ? `\n\n${buildEofSourceImageBlock(meta.title, meta.imgPublicPath)}` : '';
  const mdContent = [frontmatter, mdxImports, `# ${meta.title}`, '', `${bodyMarkdown}${eofSourceBlock}`, ''].filter(s => s !== undefined).join('\n');
@@ -5344,6 +5356,7 @@ public class OrderController {
 
  function buildMissingPointsBanner(meta, assets, usesTabs, bodyMarkdown) {
  const notes = [];
+ if (meta.dontTranscribeOnlyMainImage) notes.push('Image-only mode (no transcription; keeps only main image)');
  if (assets.length > 0) notes.push(`Externalized ${assets.length} inline image(s) to static/img/${meta.slugDir}/`);
  if (usesTabs) notes.push('Grouped adjacent code blocks into <Tabs> with @theme/Tabs imports');
  if (!meta.description || meta.description === meta.title) notes.push('Tip: Add a custom SEO description in Docusaurus Export');
@@ -5819,7 +5832,20 @@ public class OrderController {
  const sections = [];
 
  if (!imageToMdAsset) {
- sections.push('<!-- Upload an image above to transcribe it with Gemini AI into Docusaurus Markdown -->');
+ sections.push(
+ meta.dontTranscribeOnlyMainImage
+ ? '<!-- Upload an image above to keep only the main image in Docusaurus Markdown -->'
+ : '<!-- Upload an image above to transcribe it with Gemini AI into Docusaurus Markdown -->'
+ );
+ } else if (meta.dontTranscribeOnlyMainImage) {
+ sections.push(`![${rawAlt}](${imgPublicPath})`);
+ assets.push({
+ filename: imgFilename,
+ publicPath: imgPublicPath,
+ diskPath: imgDiskPath,
+ blob: imageToMdAsset.blob,
+ previewUrl: imageToMdAsset.dataUrl
+ });
  } else {
  const extractedFigures = Array.isArray(imageToMdAsset.extractedFigures) ? imageToMdAsset.extractedFigures : [];
 
@@ -6403,7 +6429,8 @@ public class OrderController {
  const tags = (docTags.value || '').split(',').map(t => t.trim()).filter(Boolean);
  const tagsYaml = tags.length ? `\ntags:\n${tags.map(t => `  - ${t}`).join('\n')}` : '';
  const safeTitle = p.titleTextRaw.replace(/"/g, '\\"');
- const isKeepAsImage = !!page.keepAsImage;
+ const globalOnlyMainImage = docDontTranscribeOnlyMainImage ? docDontTranscribeOnlyMainImage.checked : false;
+ const isKeepAsImage = globalOnlyMainImage || !!page.keepAsImage;
  const showSourceEof = isKeepAsImage ? false : ((page.includeSourceEof !== null && page.includeSourceEof !== undefined)
  ? !!page.includeSourceEof
  : (docShowSourceImageEof ? docShowSourceImageEof.checked : true));
@@ -6626,6 +6653,24 @@ public class OrderController {
  showStatusMessage('Upload a PDF file first.');
  return;
  }
+ const globalOnlyMainImage = docDontTranscribeOnlyMainImage ? docDontTranscribeOnlyMainImage.checked : false;
+ if (globalOnlyMainImage) {
+ abortActiveGeminiTranscription();
+ setImageToMdProgress(true, `Preparing ${pdfPages.length} high-res PDF page image(s) (no transcription)...`, 0, false);
+ for (let i = 0; i < pdfPages.length; i++) {
+ const page = pdfPages[i];
+ page.status = 'image-only';
+ page.errorMessage = '';
+ page.extractedFigures = [];
+ await ensureHighResPdfPageImage(page);
+ setImageToMdProgress(true, `Prepared Page ${page.pageNum} as main image (${i + 1}/${pdfPages.length})...`, Math.round(((i + 1) / pdfPages.length) * 100), false);
+ }
+ setImageToMdProgress(false);
+ renderPdfPageStrip();
+ renderPdfCarouselView();
+ showStatusMessage(`Don't transcribe mode ON — kept ${pdfPages.length} main page image(s) with no AI transcription.`, 4500);
+ return;
+ }
  abortActiveGeminiTranscription();
  const reqId = ++geminiRequestSeq;
  const controller = new AbortController();
@@ -6751,6 +6796,12 @@ public class OrderController {
  }
  if (!imageToMdAsset) {
  showStatusMessage('Upload an image or click "Use Current Image" first.');
+ return;
+ }
+ if (docDontTranscribeOnlyMainImage && docDontTranscribeOnlyMainImage.checked) {
+ abortActiveGeminiTranscription();
+ regenerateImageToMd(true);
+ showStatusMessage("Don't transcribe mode is ON — kept only the main image (no AI transcription).", 4000);
  return;
  }
  // Abort any previous in-flight Gemini request before starting a new one
@@ -6923,6 +6974,58 @@ public class OrderController {
  const pdfName = loadedPdfFileName || 'uploaded-document.pdf';
  const safePdfName = sanitizeFilename(pdfName.replace(/\.pdf$/i, '')) || sectionPrefix;
  const pageCount = pdfPages.length ? `${pdfPages.length} page(s)` : 'all pages';
+ if (meta.dontTranscribeOnlyMainImage) {
+ return [
+ `You are a Docusaurus v3 documentation packager. I am attaching a PDF file: "${pdfName}" (${pageCount}).`,
+ '',
+ 'Task: **DO NOT TRANSCRIBE ANY TEXT OR CODE.** Convert EVERY page of the PDF in exact sequential order into an image-only Docusaurus `.md` file that embeds ONLY the high-resolution main page image, and generate a single downloadable `.zip` archive containing `docs/` (with `_category_.json` files), `static/img/`, and `static/pdf/`.',
+ '',
+ '### MANDATORY ZIP Directory Structure',
+ '```text',
+ `${meta.baseName}-pdf-docusaurus.zip`,
+ '├── docs/',
+ `│   └── ${meta.folderPath}/`,
+ '│       ├── 01-<page-title-slug>.md',
+ '│       ├── 02-<page-title-slug>.md',
+ meta.includeCategoryJson ? '│       └── _category_.json (plus parent book/section/lecture `_category_.json` files listed below)' : null,
+ '└── static/',
+ '    ├── img/',
+ `    │   └── ${meta.slugDir}/`,
+ '    │       ├── 01-<page-title-slug>/',
+ `    │       │   └── ${sectionPrefix}_page-0001.jpg (high-quality JPG main page image, NO cropped sub-figures, NO EOF duplicate)`,
+ '    │       └── 02-<page-title-slug>/',
+ `    │           └── ${sectionPrefix}_page-0002.jpg`,
+ '    └── pdf/',
+ `        └── ${meta.slugDir}/`,
+ `            └── ${safePdfName}.pdf`,
+ '```',
+ categoryJsonBlock,
+ '',
+ '### Frontmatter & Body Template (for each page N = 1, 2, ...)',
+ '```markdown',
+ '---',
+ 'id: 01-<page-title-slug>',
+ 'title: "<Page Title>"',
+ 'sidebar_label: "<Page Title>"',
+ 'sidebar_position: 1',
+ `slug: /${meta.slugDir}/01-<page-title-slug>`,
+ 'description: "<Page Title>"',
+ ...tagsYamlLines,
+ 'last_update:',
+ `  date: ${today}`,
+ '---',
+ '',
+ '## <Page Title>',
+ '',
+ `![<Page Title>](/img/${meta.slugDir}/01-<page-title-slug>/${sectionPrefix}_page-0001.jpg)`,
+ '```',
+ '',
+ '### Strict Image-Only Rules',
+ '1. **DO NOT TRANSCRIBE:** Do NOT transcribe text, bullet points, tables, or code blocks into Markdown.',
+ '2. **ONLY KEEP MAIN IMAGE:** Extract ONLY the full high-resolution page image per page as a high-quality `.jpg` (3x / 300 DPI, JPEG quality 92–95%, NEVER `.png` or `.webp`). Do NOT crop extra sub-figures and do NOT append an EOF `<details>` Source Image block.',
+ `3. **ZIP Verification:** Verify that BOTH \`docs/\` and \`static/img/\` exist inside the archive${categoryVerifyNote}, every image is a high-quality \`.jpg\`, and every \`/img/...\` link in every \`.md\` file matches a physical file in \`static/img/...\`.`
+ ].filter(Boolean).join('\n');
+ }
  const keepImagePages = pdfPages.filter(p => p.keepAsImage).map(p => `Page ${p.pageNum}`);
  const keepImageRule = keepImagePages.length
  ? `**IMAGE-ONLY PAGES (DO NOT TRANSCRIBE, NO EOF IMAGE):** For ${keepImagePages.join(', ')}, do NOT transcribe the text. Extract the high-resolution page image directly from the PDF as a high-quality \`.jpg\` (JPEG quality 92–95%, crisp & non-blurry) into \`static/img/${meta.slugDir}/<NN>-<page-title-slug>/${sectionPrefix}_page-<XXXX>.jpg\` (e.g. \`${sectionPrefix}_page-0002.jpg\`) and embed ONLY that image in the page's \`.md\` file (NO EOF source image).`
@@ -6984,6 +7087,51 @@ public class OrderController {
 
  const imgName = imageToMdAsset ? imageToMdAsset.originalName : 'uploaded-image.jpg';
  const imgFile = `${meta.lecture}.jpg`;
+ if (meta.dontTranscribeOnlyMainImage) {
+ return [
+ `You are a Docusaurus v3 documentation packager. I am attaching an image: "${imgName}".`,
+ '',
+ 'Task: **DO NOT TRANSCRIBE ANY TEXT OR CODE.** Create an image-only Docusaurus `.md` file that embeds ONLY the full attached main image, and generate a single downloadable `.zip` archive containing BOTH `docs/` (with `_category_.json` files) AND `static/img/`.',
+ '',
+ '### MANDATORY ZIP Directory Structure',
+ '```text',
+ `${meta.baseName}-docusaurus.zip`,
+ '├── docs/',
+ `│   └── ${meta.folderPath}/`,
+ `│       ├── ${meta.mdFile}`,
+ meta.includeCategoryJson ? '│       └── _category_.json (plus parent book/section/lecture `_category_.json` files listed below)' : null,
+ '└── static/',
+ '    └── img/',
+ `        └── ${meta.slugDir}/`,
+ `            └── ${imgFile} (high-quality JPG full attached main image — ONLY this image, no sub-figures)`,
+ '```',
+ categoryJsonBlock,
+ '',
+ '### Required `.md` File Content',
+ '```markdown',
+ '---',
+ `id: ${meta.id}`,
+ `title: "${meta.title.replace(/"/g, '\\"')}"`,
+ `sidebar_label: "${meta.title.replace(/"/g, '\\"')}"`,
+ `sidebar_position: ${meta.sidebarPosition}`,
+ `slug: ${meta.slug}`,
+ `description: "${meta.description.replace(/"/g, '\\"')}"`,
+ ...tagsYamlLines,
+ 'last_update:',
+ `  date: ${today}`,
+ '---',
+ '',
+ `## ${meta.title}`,
+ '',
+ `![${meta.title}](/img/${meta.slugDir}/${imgFile})`,
+ '```',
+ '',
+ '### Strict Image-Only Rules',
+ '1. **DO NOT TRANSCRIBE:** Do NOT transcribe text, bullet points, tables, or code blocks from the image.',
+ `2. **ONLY KEEP MAIN IMAGE:** Save ONLY the full attached image as a high-quality \`.jpg\` (JPEG quality 92–95%, NEVER \`.png\` or \`.webp\`) at \`static/img/${meta.slugDir}/${imgFile}\`. Do NOT crop extra sub-figures and do NOT append a duplicate EOF \`<details>\` Source Image block.`,
+ `3. **ZIP Verification:** Verify that BOTH \`docs/\` and \`static/img/\` exist inside the archive${categoryVerifyNote}, and \`/img/${meta.slugDir}/${imgFile}\` matches \`static/img/${meta.slugDir}/${imgFile}\`.`
+ ].filter(Boolean).join('\n');
+ }
  const singleEofNote = meta.showSourceImageEof
  ? `YES — you MUST save the full source image as a high-quality \`.jpg\` file (\`${imgFile}\`) under \`static/img/${meta.slugDir}/\` AND append \`---\` followed by the EOF image wrapped in \`<details className="accr"><summary>Source Image</summary>\` (with blank lines around \`![<title>](/img/${meta.slugDir}/${imgFile})\`) and \`</details>\` at the very end (EOF) of the \`.md\` file.`
  : 'NO — do NOT append the full source image at EOF.';
@@ -7216,9 +7364,11 @@ public class OrderController {
  if (isImgToMd && imgToMdSource === 'upload-pdf') {
  if (!pdfPages.length) { showStatusMessage('Upload a PDF first.'); return; }
  const defaultShowEof = docShowSourceImageEof ? docShowSourceImageEof.checked : true;
+ const globalOnlyMainImage = docDontTranscribeOnlyMainImage ? docDontTranscribeOnlyMainImage.checked : false;
  const hiResPages = pdfPages.filter(p => {
- const needsEof = !p.keepAsImage && ((p.includeSourceEof !== null && p.includeSourceEof !== undefined) ? !!p.includeSourceEof : defaultShowEof);
- return (p.keepAsImage || needsEof) && !p.highResBlob;
+ const keepImg = globalOnlyMainImage || !!p.keepAsImage;
+ const needsEof = !keepImg && ((p.includeSourceEof !== null && p.includeSourceEof !== undefined) ? !!p.includeSourceEof : defaultShowEof);
+ return (keepImg || needsEof) && !p.highResBlob;
  });
  if (hiResPages.length) {
  setImageToMdProgress(true, `Rendering ${hiResPages.length} high-res PDF page image(s)...`, 35, true);
@@ -7260,7 +7410,7 @@ public class OrderController {
 
  let cardRenderWarn = '';
  let cardImgCount = 0;
- if (!isImgToMd && (meta.includeCardPng || meta.showSourceImageEof)) {
+ if (!isImgToMd && (meta.includeCardPng || meta.showSourceImageEof || meta.dontTranscribeOnlyMainImage)) {
  try {
  const c = await generateExportCanvas();
  if (c) {
@@ -7930,6 +8080,7 @@ public class OrderController {
  book: docBook.value, section: docSection.value, lecture: docLecture.value,
  sublecture: docSublecture.value, slug: docSlug ? docSlug.value : '', position: docPosition.value, tags: docTags.value,
  description: docDescription.value, categoryLabel: docCategoryLabel.value,
+ dontTranscribeOnlyMainImage: docDontTranscribeOnlyMainImage ? docDontTranscribeOnlyMainImage.checked : false,
  showSourceImageEof: docShowSourceImageEof ? docShowSourceImageEof.checked : true, includeCardPng: docIncludeCardPng.checked, includeCategoryJson: docIncludeCategoryJson.checked, groupTabs: docGroupTabs.checked
  },
  settings: {
@@ -7961,6 +8112,7 @@ public class OrderController {
  if (d.tags !== undefined) docTags.value = d.tags;
  if (d.description !== undefined) docDescription.value = d.description;
  if (d.categoryLabel !== undefined) docCategoryLabel.value = d.categoryLabel;
+ if (d.dontTranscribeOnlyMainImage !== undefined && docDontTranscribeOnlyMainImage) docDontTranscribeOnlyMainImage.checked = !!d.dontTranscribeOnlyMainImage;
  if (d.showSourceImageEof !== undefined && docShowSourceImageEof) docShowSourceImageEof.checked = !!d.showSourceImageEof;
  if (d.includeCardPng !== undefined) docIncludeCardPng.checked = !!d.includeCardPng;
  if (d.includeCategoryJson !== undefined) docIncludeCategoryJson.checked = !!d.includeCategoryJson;
@@ -8016,6 +8168,7 @@ public class OrderController {
  docBook.value = ''; docSection.value = ''; docLecture.value = '';
  docSublecture.value = ''; if (docSlug) docSlug.value = ''; docPosition.value = '1'; docTags.value = '';
  docDescription.value = ''; docCategoryLabel.value = '';
+ if (docDontTranscribeOnlyMainImage) docDontTranscribeOnlyMainImage.checked = false;
  if (docShowSourceImageEof) docShowSourceImageEof.checked = true;
  docIncludeCardPng.checked = true; docIncludeCategoryJson.checked = true; docGroupTabs.checked = true;
  updateDocPathPreview(); scheduleAutoSave();
@@ -8252,7 +8405,7 @@ public class OrderController {
  scheduleAutoSave();
  });
  }
- [docPosition, docTags, docDescription, docShowSourceImageEof, docIncludeCardPng, docIncludeCategoryJson, docGroupTabs].filter(Boolean).forEach(el => {
+ [docPosition, docTags, docDescription, docDontTranscribeOnlyMainImage, docShowSourceImageEof, docIncludeCardPng, docIncludeCategoryJson, docGroupTabs].filter(Boolean).forEach(el => {
  el.addEventListener('input', () => { updateDocPathPreview(); scheduleAutoSave(); });
  el.addEventListener('change', () => { updateDocPathPreview(); scheduleAutoSave(); });
  });
